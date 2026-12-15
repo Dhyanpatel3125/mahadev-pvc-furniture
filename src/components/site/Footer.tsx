@@ -1,0 +1,156 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { CATEGORIES } from "@/lib/catalog";
+import { ADDRESS, BRAND_LOGO, BRAND_NAME, EMAIL, MAPS_URL, PHONE, PHONE_HREF, whatsappLink } from "@/lib/site";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-[#40342A] bg-[#292724] text-[#F7F4EF]">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-2 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Link to="/" className="inline-flex items-center gap-3.5">
+            <img
+              src={BRAND_LOGO}
+              alt={BRAND_NAME}
+              className="h-12 w-12 shrink-0 rounded-lg bg-[#F7EFE7] object-contain shadow-xs ring-1 ring-[#D99A28]/70"
+            />
+            <p className="font-display text-xl tracking-wide text-[#F7F4EF] sm:text-2xl">
+              {BRAND_NAME}
+            </p>
+          </Link>
+          <p className="mt-6 max-w-sm font-sans text-sm leading-relaxed text-[#D8C7B1]">
+            CNC partitions, PVC furniture, aluminium doors, wooden doors, and modular wooden
+            kitchens crafted with precision in Keshod, Gujarat.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 border border-[#C5A46D] bg-[#6B4935] px-5 py-2.5 font-sans text-xs font-medium tracking-[0.18em] text-[#F7F4EF] uppercase transition-colors hover:bg-[#C5A46D] hover:text-[#292724]"
+            >
+              <span>WhatsApp Enquiry</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <div className="flex gap-3">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#49423B] text-[#D8C7B1] transition-colors hover:border-[#C5A46D] hover:text-[#C5A46D]"
+              >
+                <Instagram className="h-4 w-4" />
+              </a>
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#49423B] text-[#D8C7B1] transition-colors hover:border-[#C5A46D] hover:text-[#C5A46D]"
+              >
+                <Facebook className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="font-sans text-sm lg:col-span-2">
+          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#C5A46D] uppercase">
+            QUICK LINKS
+          </p>
+          <ul className="space-y-3 text-[#D8C7B1]">
+            <li>
+              <Link to="/" className="link-underline transition-colors hover:text-[#F7F4EF]">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="link-underline transition-colors hover:text-[#F7F4EF]">
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/collections"
+                className="link-underline transition-colors hover:text-[#F7F4EF]"
+              >
+                Collections
+              </Link>
+            </li>
+            <li>
+              <Link to="/gallery" className="link-underline transition-colors hover:text-[#F7F4EF]">
+                Gallery
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="link-underline transition-colors hover:text-[#F7F4EF]">
+                Contact
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="font-sans text-sm lg:col-span-3">
+          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#C5A46D] uppercase">
+            COLLECTIONS
+          </p>
+          <ul className="space-y-2.5 text-[#D8C7B1]">
+            {CATEGORIES.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  to="/collections/$category"
+                  params={{ category: c.slug }}
+                  className="link-underline transition-colors hover:text-[#F7F4EF]"
+                >
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="font-sans text-sm text-[#D8C7B1] lg:col-span-3">
+          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#C5A46D] uppercase">
+            VISIT SHOWROOM
+          </p>
+          <p className="flex items-start gap-3 leading-relaxed">
+            <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#C5A46D]" />
+            <span>{ADDRESS}</span>
+          </p>
+          <a
+            href={PHONE_HREF}
+            className="mt-4 flex items-center gap-3 transition-colors hover:text-[#F7F4EF]"
+          >
+            <Phone className="h-4 w-4 shrink-0 text-[#C5A46D]" />
+            <span>{PHONE}</span>
+          </a>
+          <a
+            href={`mailto:${EMAIL}`}
+            className="mt-3.5 flex items-center gap-3 break-all transition-colors hover:text-[#F7F4EF]"
+          >
+            <Mail className="h-4 w-4 shrink-0 text-[#C5A46D]" />
+            <span>{EMAIL}</span>
+          </a>
+          <a
+            href={MAPS_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.18em] text-[#F7F4EF] uppercase transition-colors hover:text-[#C5A46D]"
+          >
+            <span>Google Maps Directions</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+
+      <div className="border-t border-[#40342A] bg-[#211F1C] py-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 text-center text-xs text-[#A79E92] sm:flex-row">
+          <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
+          <p className="tracking-widest uppercase">Keshod, Gujarat, India</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
