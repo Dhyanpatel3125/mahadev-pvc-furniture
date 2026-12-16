@@ -9,6 +9,7 @@ import {
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
+import { FortunerCar } from "./FortunerCar";
 import { GLTFModel, LUXURY_PALETTE } from "./ShowroomFurniture";
 import { HERO_HOTSPOTS, type HotspotData } from "./tourData";
 import {
@@ -1000,6 +1001,17 @@ function ShowroomWorld({
       <ArchitecturalTree position={[11.8, -0.34, 9.2]} height={6.8} radius={1.35} />
       <ArchitecturalTree position={[-15.5, -0.34, 2.0]} height={7.4} radius={1.4} />
       <ArchitecturalTree position={[15.5, -0.34, 2.5]} height={7.1} radius={1.35} />
+
+      {/* Travertine Car Parking Pad & Parked Toyota Fortuner SUV to the Right of the Home */}
+      <mesh position={[8.2, -0.26, 12.6]} receiveShadow>
+        <boxGeometry args={[5.3, 0.1, 6.9]} />
+        <meshStandardMaterial map={textures.travertine} color="#c5b49b" roughness={0.78} />
+      </mesh>
+      <mesh position={[8.2, -0.205, 12.6]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[5.0, 6.6]} />
+        <meshStandardMaterial map={textures.travertine} color="#d6c6af" roughness={0.72} />
+      </mesh>
+      <FortunerCar position={[8.2, -0.205, 12.6]} rotationY={-0.38} castShadow={preset.shadows} />
 
       {/* House Exterior Facade, Cantilevered Upper Glass Balcony & Olive Planters */}
       <group position={[0, 0, 0]}>
