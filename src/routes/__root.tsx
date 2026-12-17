@@ -83,18 +83,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MAHADEV P.V.C FURNITURE — CNC Partition, PVC & Wooden Furniture" },
+      { title: "MAHADEV P.V.C. FURNITURE — Kitchen Point & Aluminium Furniture, Vadodara" },
       {
         name: "description",
         content:
-          "MAHADEV P.V.C FURNITURE in Keshod, Gujarat — CNC Partition, PVC Furniture, Aluminium Door, Wooden Door, Wooden Kitchen, and luxury home interiors.",
+          "MAHADEV P.V.C. FURNITURE owned by Shivlal Gurjar in Manjalpur, Vadodara — Kitchen Point & Aluminium Furniture, Wooden Furniture, PVC Modular Kitchen, CNC Partitions, and All Fabrication Works.",
       },
-      { name: "author", content: "MAHADEV P.V.C FURNITURE" },
-      { property: "og:title", content: "MAHADEV P.V.C FURNITURE — CNC Partition, PVC & Wooden Furniture" },
+      { name: "author", content: "MAHADEV P.V.C. FURNITURE — Shivlal Gurjar" },
+      {
+        property: "og:title",
+        content: "MAHADEV P.V.C. FURNITURE — Kitchen Point & Aluminium Furniture, Vadodara",
+      },
       {
         property: "og:description",
         content:
-          "MAHADEV P.V.C FURNITURE in Keshod, Gujarat — CNC Partition, PVC Furniture, Aluminium Door, Wooden Door, and Wooden Kitchen.",
+          "PVC Furniture, PVC Modular Kitchen, Aluminium Doors & Windows, Wooden Furniture, CNC Partitions, and Steel Fabrication in Manjalpur, Vadodara, Gujarat.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

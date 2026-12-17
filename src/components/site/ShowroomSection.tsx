@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { ADDRESS, BRAND_NAME, EMAIL, MAPS_URL, PHONE, PHONE_HREF, whatsappLink } from "@/lib/site";
+import { ADDRESS, BRAND_NAME, EMAIL, MAPS_URL, OWNER_NAME, PHONE, PHONE_HREF, TAGLINE_PRIMARY, whatsappLink } from "@/lib/site";
 
 /**
- * Reusable luxury showroom highlight with actual showroom photography,
- * verified Keshod address, phone/email, Google Maps directions, and WhatsApp enquiry.
+ * Reusable luxury showroom highlight with showroom photography,
+ * Manjalpur Vadodara address, Call Now, Google Maps directions, and WhatsApp enquiry.
  */
 export function ShowroomSection({ compact = false }: { compact?: boolean }) {
   return (
@@ -21,7 +21,7 @@ export function ShowroomSection({ compact = false }: { compact?: boolean }) {
             <img
               data-col-parallax
               src="/images/tour-exterior.webp"
-              alt={`Entrance to the ${BRAND_NAME} showroom in Keshod, Gujarat`}
+              alt={`Entrance to the ${BRAND_NAME} showroom in Manjalpur, Vadodara`}
               loading="lazy"
               className="h-[115%] w-full object-cover"
             />
@@ -40,8 +40,9 @@ export function ShowroomSection({ compact = false }: { compact?: boolean }) {
               Experience Furniture in Person.
             </h2>
             <p className="mt-5 font-sans text-base leading-relaxed text-[#6D645A]">
-              Visit {BRAND_NAME} in Keshod to experience our timber finishes, upholstery textures,
-              and custom sizing options firsthand.
+              Visit {BRAND_NAME} ({TAGLINE_PRIMARY}) owned by {OWNER_NAME} in Manjalpur, Vadodara
+              to explore PVC modular kitchens, aluminium furniture, wooden doors, and custom
+              fabrication works in person.
             </p>
 
             <div className="mt-8 space-y-3.5 font-sans text-sm text-[#25221E]">
@@ -66,6 +67,13 @@ export function ShowroomSection({ compact = false }: { compact?: boolean }) {
             </div>
 
             <div className="mt-9 flex flex-wrap gap-4">
+              <a
+                href={PHONE_HREF}
+                className="inline-flex items-center gap-2.5 bg-[#6B4935] px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors duration-300 hover:bg-[#25221E]"
+              >
+                <Phone className="h-4 w-4" />
+                <span>Call Now</span>
+              </a>
               <a
                 href={MAPS_URL}
                 target="_blank"

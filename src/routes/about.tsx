@@ -6,15 +6,15 @@ import { useCollectionsMotion } from "@/components/collections/useCollectionsMot
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
 import { ShowroomSection } from "@/components/site/ShowroomSection";
-import { BRAND_NAME, whatsappLink } from "@/lib/site";
+import { ADDRESS, BRAND_NAME, OWNER_NAME, PROFILE_PARTNER, TAGLINE_PRIMARY, TAGLINE_SECONDARY, whatsappLink } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: `About Us — ${BRAND_NAME}, Keshod` },
+      { title: `About Us — ${BRAND_NAME}, Manjalpur, Vadodara` },
       {
         name: "description",
-        content: `Discover the story, craftsmanship, brand philosophy, and custom furniture solutions at ${BRAND_NAME} in Keshod, Gujarat.`,
+        content: `${BRAND_NAME} owned by ${OWNER_NAME} in Manjalpur, Vadodara — ${TAGLINE_PRIMARY}. ${TAGLINE_SECONDARY}.`,
       },
     ],
   }),
@@ -85,11 +85,12 @@ function AboutPage() {
                 ABOUT {BRAND_NAME}
               </p>
               <h1 className="mt-4 font-display text-4xl leading-[1.06] sm:text-6xl md:text-7xl">
-                More Than Furniture. It&apos;s a Way of Living.
+                {TAGLINE_PRIMARY}
               </h1>
               <p className="mt-5 font-sans text-lg leading-relaxed text-[#EAE4DA]/90">
-                Rooted in Keshod, Gujarat, we curate and craft furniture that brings warmth, quiet
-                architecture, and lasting comfort to homes and workspaces.
+                {BRAND_NAME} is a furniture and fabrication business owned by {OWNER_NAME} in
+                Manjalpur, Vadodara — specializing in PVC furniture, kitchen furniture, aluminium
+                furniture, wooden furniture, and all fabrication works.
               </p>
             </div>
           </div>
@@ -118,13 +119,14 @@ function AboutPage() {
                 Thoughtful Proportions. Honest Materials.
               </h2>
               <p className="mt-6 font-sans text-base leading-relaxed text-[#5D554C] md:text-lg">
-                At {BRAND_NAME}, we believe furniture is more than an addition to a room—it shapes
-                how you rest, gather, work, and feel every day. Our carefully curated collection
-                brings together natural wood grain, tactile fabrics, and enduring joinery.
+                {BRAND_NAME} is owned and led by {OWNER_NAME} at {ADDRESS} We specialize in
+                waterproof PVC furniture, PVC modular kitchens, aluminium doors and windows,
+                wooden furniture, CNC partitions, and steel railing fabrication using quality{" "}
+                {PROFILE_PARTNER} materials.
               </p>
               <p className="mt-4 font-sans text-base leading-relaxed text-[#5D554C] md:text-lg">
-                Whether furnishing a serene master suite, a welcoming dining hall, or an executive
-                studio, every piece is guided by human comfort and architectural calm.
+                {TAGLINE_SECONDARY} — tailored to residential homes, kitchens, and commercial
+                interiors across Vadodara.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">

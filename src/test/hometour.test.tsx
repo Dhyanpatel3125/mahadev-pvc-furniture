@@ -42,10 +42,10 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 describe("Steps 1–3: Complete 10-Scene 3D House Exterior & Interior Walkthrough", () => {
-  it("renders Scenes 1 through 10 overlays, CTAs, and Bedroom / Living / Kitchen hotspot metadata", () => {
+  it("renders Scenes 1 through 10 overlays, CTAs, and Living / Kitchen / Custom Interiors hotspot metadata without beds", () => {
     render(<HomeTour />);
 
-    expect(screen.getAllByText("MAHADEV P.V.C FURNITURE").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("MAHADEV P.V.C. FURNITURE").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText("Where Luxury Meets Living")).toBeInTheDocument();
     expect(
       screen.getByText("Experience the art of beautifully designed spaces."),
@@ -58,8 +58,8 @@ describe("Steps 1–3: Complete 10-Scene 3D House Exterior & Interior Walkthroug
     expect(screen.getByText("The Heart of Every Home.")).toBeInTheDocument();
     expect(screen.getByText("Seamless Architectural Flow.")).toBeInTheDocument();
     expect(screen.getByText("Ascending in Natural Oak & Glass.")).toBeInTheDocument();
-    expect(screen.getByText("Stepping Into Sanctuary.")).toBeInTheDocument();
-    expect(screen.getByText("Serene Architectural Comfort.")).toBeInTheDocument();
+    expect(screen.getByText("Stepping Into Custom Interiors.")).toBeInTheDocument();
+    expect(screen.getByText("Serene Architectural Craft.")).toBeInTheDocument();
     expect(screen.getByText("Designed for Comfort.")).toBeInTheDocument();
     expect(screen.getByText("Crafted for Living.")).toBeInTheDocument();
     expect(
@@ -75,8 +75,10 @@ describe("Steps 1–3: Complete 10-Scene 3D House Exterior & Interior Walkthroug
     expect(HERO_HOTSPOTS["marble-table"]?.title).toBe("Carrara Marble Coffee Table");
     expect(HERO_HOTSPOTS["tv-unit"]?.title).toBe("Fluted Walnut Luxury TV Unit");
     expect(HERO_HOTSPOTS["kitchen-island"]?.title).toBe("Beige & Walnut Modular Kitchen Island");
-    expect(HERO_HOTSPOTS["king-bed"]?.title).toBe("King-Size Upholstered Sanctuary Bed");
-    expect(HERO_HOTSPOTS["bedroom-vanity"]?.title).toBe("Walnut Dressing Console & Wardrobes");
+    expect(HERO_HOTSPOTS["fluted-interiors"]?.title).toBe("Custom Fluted Wall Panels & Lounge");
+    expect(HERO_HOTSPOTS["wardrobe-vanity"]?.title).toBe("Fluted Walnut Wardrobes & Vanity");
+    const serialized = JSON.stringify({ TOUR_SCENES, HERO_HOTSPOTS });
+    expect(serialized).not.toMatch(/\b(bed|beds|bedroom|bedrooms|bedside|headboard|mattress|daybed|nightstand)\b/i);
   });
 
   it("hides the floating walkthrough chapter rail cleanly while keeping 10 TOUR_SCENES defined", () => {

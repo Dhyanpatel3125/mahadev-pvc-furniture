@@ -11,10 +11,10 @@ import { BRAND_NAME, whatsappLink } from "@/lib/site";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: `Interior Gallery — ${BRAND_NAME}, Keshod` },
+      { title: `Interior Gallery — ${BRAND_NAME}, Vadodara` },
       {
         name: "description",
-        content: `Browse luxury living room interiors, bedrooms, dining spaces, furniture details, and showroom photography from ${BRAND_NAME}.`,
+        content: `Browse luxury modular kitchens, PVC furniture, CNC partitions, aluminium doors, dining spaces, and custom interior photography from ${BRAND_NAME}.`,
       },
     ],
   }),
@@ -22,7 +22,12 @@ export const Route = createFileRoute("/gallery")({
 });
 
 type GalleryCategory =
-  "All" | "Home Interiors" | "Kitchens" | "Bedrooms" | "Dining & Tables" | "Office & Craft";
+  | "All"
+  | "Home Interiors"
+  | "Kitchens"
+  | "Doors & Partitions"
+  | "Dining & Tables"
+  | "Office & Craft";
 
 interface GalleryPhoto {
   id: string;
@@ -37,7 +42,7 @@ const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
   "All",
   "Home Interiors",
   "Kitchens",
-  "Bedrooms",
+  "Doors & Partitions",
   "Dining & Tables",
   "Office & Craft",
 ];
@@ -92,34 +97,34 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     linkTo: "/collections/kitchen-furniture",
   },
   {
-    id: "bedroom-master",
-    src: "/images/luxury-bedroom.webp",
-    title: "King-Size Sanctuary Suite",
-    category: "Bedrooms",
+    id: "cnc-partition-jaali",
+    src: "/images/service-cnc-partition.png",
+    title: "Backlit CNC Jali Partition",
+    category: "Doors & Partitions",
     aspect: "aspect-[16/10]",
-    linkTo: "/collections/beds",
+    linkTo: "/collections/home-interiors",
   },
   {
-    id: "bedroom-channel",
-    src: "/images/bed.webp",
-    title: "Channel-Tufted Upholstered Bed",
-    category: "Bedrooms",
+    id: "aluminium-glass-door",
+    src: "/images/service-aluminium-door.png",
+    title: "Aluminium & Fluted Glass Door",
+    category: "Doors & Partitions",
     aspect: "aspect-[4/5]",
-    linkTo: "/collections/beds",
+    linkTo: "/collections/home-interiors",
   },
   {
-    id: "bedroom-walnut",
-    src: "/images/bedroom.webp",
-    title: "Warm Walnut Queen Bedroom",
-    category: "Bedrooms",
+    id: "wooden-flush-door",
+    src: "/images/service-wooden-door.png",
+    title: "Wooden Panel & Flush Door",
+    category: "Doors & Partitions",
     aspect: "aspect-[4/5]",
-    linkTo: "/collections/beds",
+    linkTo: "/collections/home-interiors",
   },
   {
-    id: "bedroom-wardrobe",
+    id: "interior-wardrobe",
     src: "/images/col-wardrobe-dressing.jpg",
     title: "Fluted Walnut Wardrobe & Dressing Console",
-    category: "Bedrooms",
+    category: "Home Interiors",
     aspect: "aspect-[3/4]",
     linkTo: "/collections/home-interiors",
   },
@@ -256,8 +261,8 @@ function GalleryPage() {
               </h1>
             </div>
             <p className="font-sans text-base leading-relaxed text-[#6D645A] lg:col-span-4">
-              Explore living rooms, serene bedrooms, dining spaces, timber joinery close-ups, and
-              photographs from inside our Keshod showroom.
+              Explore modular kitchens, PVC cabinetry, CNC partitions, aluminium doors, dining
+              spaces, and custom interior craftsmanship from {BRAND_NAME} in Manjalpur, Vadodara.
             </p>
           </div>
 

@@ -62,9 +62,9 @@ const MOBILE_FALLBACK_FRAMES = [
     alt: "Natural oak wooden staircase with glass railing and architectural courtyard windows",
   },
   {
-    cls: "mob-frame-bedroom",
-    img: "/images/luxury-bedroom.webp",
-    alt: "Luxury master bedroom with king-size bed, upholstered headboard, walnut bedside tables, and ambient lighting",
+    cls: "mob-frame-interiors",
+    img: "/images/col-wardrobe-dressing.jpg",
+    alt: "Custom fluted walnut wardrobes, dressing console, and luxury home interior showcase",
   },
 ] as const;
 
@@ -76,8 +76,8 @@ function getSceneIndexForProgress(p: number): number {
   if (p < 0.56) return 4; // Scene 5: Turn Right Into Kitchen
   if (p < 0.63) return 5; // Scene 6: Return to Living Room
   if (p < 0.74) return 6; // Scene 7: Move Toward & Climb Staircase
-  if (p < 0.82) return 7; // Scene 8: Approach & Open Bedroom Door
-  if (p < 0.94) return 8; // Scene 9: Luxury Master Bedroom
+  if (p < 0.82) return 7; // Scene 8: Approach & Open Private Suite Door
+  if (p < 0.94) return 8; // Scene 9: Custom Home Interiors Showcase
   return 9; // Scene 10: Final Experience
 }
 
@@ -85,8 +85,8 @@ function getSceneIndexForProgress(p: number): number {
  * Steps 1–3 Continuous 3D Luxury Home Walkthrough:
  * 01. Main Road & House -> 02. Approach Entrance -> 03. Open Main Door ->
  * 04. Enter Living Room -> 05. Turn 90° Right Into Kitchen -> 06. Return to Living Room ->
- * 07. Ascend Oak & Glass Staircase -> 08. Open Bedroom Door ->
- * 09. Luxury Master Bedroom -> 10. Final Experience.
+ * 07. Ascend Oak & Glass Staircase -> 08. Open Private Suite Door ->
+ * 09. Custom Home Interiors -> 10. Final Experience.
  */
 export function HomeTour() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -194,14 +194,14 @@ export function HomeTour() {
           ".tour-scene-kitchen",
           ".tour-scene-return",
           ".tour-scene-staircase",
-          ".tour-scene-bedroom-door",
-          ".tour-scene-bedroom",
+          ".tour-scene-suite-door",
+          ".tour-scene-interiors",
           ".tour-scene-finale",
           ".mob-frame-living",
           ".mob-frame-kitchen",
           ".mob-frame-return",
           ".mob-frame-stairs",
-          ".mob-frame-bedroom",
+          ".mob-frame-interiors",
         ].join(", "),
         { autoAlpha: 0 },
       );
@@ -283,7 +283,7 @@ export function HomeTour() {
         )
         .to(".mob-frame-stairs", { autoAlpha: 0, duration: 0.045 }, 0.775)
         .fromTo(
-          ".mob-frame-bedroom",
+          ".mob-frame-interiors",
           { autoAlpha: 0, scale: 1.04 },
           { autoAlpha: 1, scale: 1, duration: 0.055 },
           0.79,
@@ -346,23 +346,23 @@ export function HomeTour() {
         )
         .to(".tour-scene-staircase", { autoAlpha: 0, y: -20, duration: 0.025 }, 0.725)
 
-        // 08: Approach & Open Bedroom Door (0.74 - 0.82)
+        // 08: Approach & Open Private Suite Door (0.74 - 0.82)
         .fromTo(
-          ".tour-scene-bedroom-door",
+          ".tour-scene-suite-door",
           { autoAlpha: 0, y: 20 },
           { autoAlpha: 1, y: 0, duration: 0.025 },
           0.745,
         )
-        .to(".tour-scene-bedroom-door", { autoAlpha: 0, y: -20, duration: 0.025 }, 0.805)
+        .to(".tour-scene-suite-door", { autoAlpha: 0, y: -20, duration: 0.025 }, 0.805)
 
-        // 09: Explore Luxury Master Bedroom (0.82 - 0.94)
+        // 09: Explore Custom Home Interiors (0.82 - 0.94)
         .fromTo(
-          ".tour-scene-bedroom",
+          ".tour-scene-interiors",
           { autoAlpha: 0, y: 20 },
           { autoAlpha: 1, y: 0, duration: 0.03 },
           0.825,
         )
-        .to(".tour-scene-bedroom", { autoAlpha: 0, y: -20, duration: 0.025 }, 0.92)
+        .to(".tour-scene-interiors", { autoAlpha: 0, y: -20, duration: 0.025 }, 0.92)
 
         // Continuous Scroll Progress Indicator
         .fromTo(".tour-progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0)
@@ -670,38 +670,38 @@ export function HomeTour() {
           </p>
         </div>
 
-        {/* ================= SCENE 8: APPROACH & OPEN BEDROOM DOOR ================= */}
-        <div className="tour-scene-bedroom-door pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-4xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
+        {/* ================= SCENE 8: APPROACH & OPEN SUITE DOOR ================= */}
+        <div className="tour-scene-suite-door pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-4xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
           <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.34em]">
             08 — PRIVATE SUITE ENTRANCE
           </p>
           <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.08] sm:mt-3 sm:text-6xl md:text-7xl">
-            Stepping Into Sanctuary.
+            Stepping Into Custom Interiors.
           </h2>
           <p className="mt-3 max-w-xl font-sans text-sm text-[#D8C7B1] sm:mt-4 sm:text-base md:text-lg">
             The solid fluted walnut suite door pivots inward, welcoming you into the calm upper
-            master bedroom.
+            interior showcase.
           </p>
         </div>
 
-        {/* ================= SCENE 9: LUXURY MASTER BEDROOM ================= */}
-        <div className="tour-scene-bedroom pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-5xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
+        {/* ================= SCENE 9: CUSTOM HOME INTERIORS ================= */}
+        <div className="tour-scene-interiors pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-5xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
           <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.34em]">
-            09 — MASTER BEDROOM
+            09 — CUSTOM HOME INTERIORS
           </p>
           <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.08] sm:mt-3 sm:text-6xl md:text-7xl">
-            Serene Architectural Comfort.
+            Serene Architectural Craft.
           </h2>
           <p className="mt-3 max-w-2xl font-sans text-sm text-[#D8C7B1] sm:mt-4 sm:text-base md:text-lg">
-            King-size bed with channeled cream headboard, beige bedding, walnut bedside tables,
-            cylindrical stone lamps, fluted wall panels, and warm chandelier glow.
+            Fluted walnut wardrobes, custom wall paneling, designer lounge seating, dressing
+            console, and warm chandelier glow.
           </p>
           <Link
             to="/collections/$category"
-            params={{ category: "beds" }}
+            params={{ category: "home-interiors" }}
             className="pointer-events-auto mt-4 inline-flex min-h-10 items-center gap-2 border-b border-[#D8C7B1]/60 pb-1 font-sans text-xs font-medium tracking-[0.2em] text-[#F7F4EF] uppercase hover:border-[#C5A46D] hover:text-[#C5A46D] sm:mt-5"
           >
-            <span>Explore Bed Collection</span>
+            <span>Explore Home Interiors</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>

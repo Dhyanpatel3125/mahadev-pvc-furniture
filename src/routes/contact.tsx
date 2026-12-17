@@ -6,22 +6,22 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
-import { ADDRESS, BRAND_NAME, EMAIL, MAPS_URL, PHONE, PHONE_HREF, whatsappLink } from "@/lib/site";
+import { ADDRESS, BRAND_NAME, EMAIL, MAPS_URL, OWNER_NAME, PHONE, PHONE_HREF, TAGLINE_PRIMARY, WHATSAPP_NUMBER, whatsappLink } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (s: Record<string, unknown>): { product?: string } =>
     typeof s["product"] === "string" ? { product: s["product"] } : {},
   head: () => ({
     meta: [
-      { title: `Contact — ${BRAND_NAME}, Keshod` },
+      { title: `Contact — ${BRAND_NAME}, Manjalpur, Vadodara` },
       {
         name: "description",
-        content: `Call, email or WhatsApp ${BRAND_NAME}, or send us an enquiry about any furniture or custom order.`,
+        content: `Call or WhatsApp ${OWNER_NAME} at ${PHONE} — ${BRAND_NAME}, ${ADDRESS}`,
       },
-      { property: "og:title", content: `Contact ${BRAND_NAME}` },
+      { property: "og:title", content: `Contact ${BRAND_NAME} — Vadodara` },
       {
         property: "og:description",
-        content: "Get in touch about furniture, custom orders and showroom visits.",
+        content: `${TAGLINE_PRIMARY} at ${ADDRESS}`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -59,7 +59,7 @@ function Contact() {
     setErrors({});
     const text = `Hello ${BRAND_NAME},\nName: ${r.data.name}\nEmail: ${r.data.email}\nPhone: ${r.data.phone}\n${r.data.message}`;
     window.open(
-      `https://wa.me/919408584557?text=${encodeURIComponent(text)}`,
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
       "_blank",
       "noopener,noreferrer",
     );
@@ -85,8 +85,8 @@ function Contact() {
               Let&apos;s talk furniture.
             </h1>
             <p className="mt-6 font-sans text-base leading-relaxed text-[#6D645A] md:text-lg">
-              Tell us about your room, desired finishes, or custom dimensions—our Keshod showroom
-              team will guide you promptly.
+              Reach out to {OWNER_NAME} at {BRAND_NAME} ({TAGLINE_PRIMARY}) in Manjalpur, Vadodara
+              for measurements, estimates, and custom furniture or fabrication orders.
             </p>
 
             <div className="mt-10 space-y-4 font-sans text-sm sm:text-base">
@@ -112,12 +112,19 @@ function Contact() {
 
             <div className="mt-9 flex flex-wrap gap-3.5">
               <a
+                href={PHONE_HREF}
+                className="inline-flex items-center gap-2 bg-[#6B4935] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors hover:bg-[#25221E]"
+              >
+                <Phone className="h-4 w-4" />
+                <span>Call Now</span>
+              </a>
+              <a
                 href={whatsappLink(product)}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 bg-[#25221E] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors hover:bg-[#A47C54]"
               >
-                <span>WhatsApp Contact</span>
+                <span>WhatsApp</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
@@ -126,7 +133,7 @@ function Contact() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 border border-[#25221E] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#25221E] uppercase transition-colors hover:bg-[#25221E] hover:text-[#F6F3ED]"
               >
-                <span>Get Directions</span>
+                <span>Google Maps Directions</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
@@ -135,7 +142,7 @@ function Contact() {
               <div className="aspect-[16/10] overflow-hidden rounded-xl">
                 <img
                   src="/images/tour-exterior.webp"
-                  alt={`${BRAND_NAME} showroom exterior in Keshod`}
+                  alt={`${BRAND_NAME} workshop exterior in Manjalpur, Vadodara`}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />

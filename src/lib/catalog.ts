@@ -1,5 +1,5 @@
 export type CategorySlug =
-  "chairs" | "tables" | "kitchen-furniture" | "office-furniture" | "beds" | "home-interiors";
+  "chairs" | "tables" | "kitchen-furniture" | "office-furniture" | "home-interiors";
 
 export interface ProductItem {
   slug: string;
@@ -97,7 +97,7 @@ export const CATEGORIES: CategoryCollection[] = [
         ],
         materials: ["Solid timber frame", "Hand-woven natural cane", "Linen cushions"],
         customizationNote:
-          "Tailor timber stain and cushion fabric swatches at our Keshod showroom.",
+          "Tailor timber stain and cushion fabric swatches at our Manjalpur, Vadodara studio.",
       },
       {
         slug: "curved-designer-chair",
@@ -194,7 +194,7 @@ export const CATEGORIES: CategoryCollection[] = [
         categoryName: "Table Collection",
         tagline: "Side Tables",
         description:
-          "Compact three-legged turned walnut side tables proportioned for reading chairs, bedside nooks, and quiet living corners.",
+          "Compact three-legged turned walnut side tables proportioned for reading chairs, study nooks, and quiet living corners.",
         img: "/images/hero-table.webp",
         alt: "Round turned walnut side table topped with a stoneware vase",
         gallery: [
@@ -367,80 +367,8 @@ export const CATEGORIES: CategoryCollection[] = [
     ],
   },
   {
-    slug: "beds",
-    number: "05",
-    name: "Bed Collection",
-    navLabel: "Beds",
-    headline: "Comfort Begins at Home.",
-    subtitle: "King, Queen, Wooden, Upholstered & Bedside Tables",
-    description:
-      "Well-built king-size, queen-size, solid wood, and upholstered beds paired with warm bedside tables for quiet, restorative nights.",
-    bannerImg: "/images/luxury-bedroom.webp",
-    bannerAlt:
-      "Master bedroom suite with king-size upholstered bed, walnut bedside tables, and wardrobe",
-    theme: "beige",
-    layout: "grid",
-    products: [
-      {
-        slug: "king-size-sanctuary-bed",
-        name: "King-Size Sanctuary Beds",
-        categorySlug: "beds",
-        categoryName: "Bed Collection",
-        tagline: "King-Size Beds & Bedside Tables",
-        description:
-          "Expansive king-size upholstered headboards set on solid timber frames, flanked by warm walnut bedside tables.",
-        img: "/images/luxury-bedroom.webp",
-        alt: "King-size upholstered bed with walnut platform and matching bedside tables",
-        gallery: [
-          { src: "/images/luxury-bedroom.webp", alt: "King-Size Sanctuary Bed" },
-          { src: "/images/bed.webp", alt: "Channel-tufted upholstered headboard" },
-          { src: "/images/bedroom.webp", alt: "Queen-size walnut bed suite" },
-        ],
-        materials: ["Upholstered headboard", "Solid timber platform frame"],
-        customizationNote:
-          "Customizable mattress dimensions, optional under-bed storage, and headboard fabrics.",
-      },
-      {
-        slug: "channel-tufted-upholstered-bed",
-        name: "Channel-Tufted Upholstered Beds",
-        categorySlug: "beds",
-        categoryName: "Bed Collection",
-        tagline: "Upholstered Beds",
-        description:
-          "Soft vertical channel-tufted linen headboards and padded frames paired cleanly with wooden bedside tables.",
-        img: "/images/bed.webp",
-        alt: "Cream channel-tufted upholstered bed with solid timber nightstands",
-        gallery: [
-          { src: "/images/bed.webp", alt: "Channel-Tufted Upholstered Bed" },
-          { src: "/images/luxury-bedroom.webp", alt: "Master bedroom arrangement" },
-        ],
-        materials: ["Woven linen upholstery", "Kiln-dried inner frame"],
-        customizationNote:
-          "Available in king, queen, and custom dimensions with stain-resistant fabric choices.",
-      },
-      {
-        slug: "tapered-walnut-queen-bed",
-        name: "Wooden Queen-Size Beds",
-        categorySlug: "beds",
-        categoryName: "Bed Collection",
-        tagline: "Queen-Size & Wooden Beds",
-        description:
-          "Clean-lined solid wood headboards and tapered walnut legs built for enduring strength and calm bedroom warmth.",
-        img: "/images/bedroom.webp",
-        alt: "Warm walnut wooden queen-size bed with matching bedside tables",
-        gallery: [
-          { src: "/images/bedroom.webp", alt: "Wooden Queen-Size Bed" },
-          { src: "/images/bed.webp", alt: "Upholstered headboard styling" },
-        ],
-        materials: ["Warm walnut timber finish", "Solid wood frame"],
-        customizationNote:
-          "Order with matching two-drawer bedside tables and coordinated bedroom wardrobes.",
-      },
-    ],
-  },
-  {
     slug: "home-interiors",
-    number: "06",
+    number: "05",
     name: "Home Interiors",
     navLabel: "Home Interiors",
     headline: "Spaces Made Beautiful.",
@@ -478,7 +406,7 @@ export const CATEGORIES: CategoryCollection[] = [
         categoryName: "Home Interiors",
         tagline: "Wall Panels & Custom Interior Furniture",
         description:
-          "Architectural fluted walnut wall paneling, custom daybeds, and cohesive room joinery tailored to contemporary homes.",
+          "Architectural fluted walnut wall paneling, CNC partitions, and cohesive room joinery tailored to contemporary homes.",
         img: "/images/col-interior-foyer.jpg",
         alt: "Double-height luxury home interior with tall fluted walnut wall paneling",
         gallery: [
@@ -487,7 +415,7 @@ export const CATEGORIES: CategoryCollection[] = [
         ],
         materials: ["Fluted walnut wall paneling", "Oak & stone architectural finishes"],
         customizationNote:
-          "Bring your architectural drawings to our Keshod studio for complete turnkey interior joinery.",
+          "Bring your architectural drawings to our Manjalpur, Vadodara studio for complete turnkey interior joinery.",
       },
       {
         slug: "tv-units-and-decorative-consoles",
@@ -523,8 +451,8 @@ export function getProductBySlug(slug: string): ProductItem | undefined {
 
 export const HOMEPAGE_FEATURED_LINKS: Record<string, string> = {
   "Tables & Chairs": "pedestal-dining-table",
-  "Bedroom Furniture": "fluted-walnut-wardrobes-and-vanity",
-  Beds: "channel-tufted-upholstered-bed",
+  "Wardrobes & Storage": "fluted-walnut-wardrobes-and-vanity",
+  "Kitchen Furniture": "modular-fluted-kitchen-units",
   "Dining Tables": "sculpted-center-table",
   Chairs: "woven-cane-accent-chair",
   "Center Tables": "turned-walnut-side-table",

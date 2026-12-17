@@ -15,14 +15,14 @@ export const Route = createFileRoute("/products/$slug")({
       meta: [
         {
           title: product
-            ? `${product.name} — MAHADEV P.V.C FURNITURE, Keshod`
-            : "Product Not Found — MAHADEV P.V.C FURNITURE",
+            ? `${product.name} — MAHADEV P.V.C. FURNITURE, Vadodara`
+            : "Product Not Found — MAHADEV P.V.C. FURNITURE",
         },
         {
           name: "description",
           content:
             product?.description ??
-            "Explore handcrafted furniture pieces at MAHADEV P.V.C FURNITURE.",
+            "Explore handcrafted furniture pieces at MAHADEV P.V.C. FURNITURE in Manjalpur, Vadodara.",
         },
       ],
     };

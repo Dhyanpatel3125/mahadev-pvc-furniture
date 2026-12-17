@@ -51,8 +51,8 @@ interface CameraKeyframe {
  * 05. Turn 90° Right -> Open Kitchen Door -> Explore Kitchen & Island (0.44 - 0.56)
  * 06. Exit Kitchen & Return to Same Living Room (0.56 - 0.63)
  * 07. Approach Oak & Glass Staircase -> Climb to Upper Floor (0.63 - 0.74)
- * 08. Approach Walnut Bedroom Door -> Open Door Inward (0.74 - 0.82)
- * 09. Enter Master Bedroom -> Move to Bed & Pan Complete Room (0.82 - 0.94)
+ * 08. Approach Walnut Suite Door -> Open Door Inward (0.74 - 0.82)
+ * 09. Enter Upper Interior Lounge -> Pan Wardrobes, Vanity & Custom Cabinetry (0.82 - 0.94)
  * 10. Wide-Angle Final Experience Showcase (0.94 - 1.00)
  */
 const WALKTHROUGH_KEYFRAMES: readonly CameraKeyframe[] = [
@@ -92,11 +92,11 @@ const WALKTHROUGH_KEYFRAMES: readonly CameraKeyframe[] = [
   { t: 0.715, pos: [0, 3.68, -19.2], look: [0, 4.95, -24.0], fov: 46 },
   { t: 0.745, pos: [0, 5.56, -24.6], look: [0, 5.48, -28.0], fov: 45 },
 
-  // Scene 8: Approach Bedroom Door -> Door Slowly Opens Inward
+  // Scene 8: Approach Suite Door -> Door Slowly Opens Inward
   { t: 0.775, pos: [0, 5.58, -26.2], look: [0, 5.48, -28.6], fov: 43 },
   { t: 0.81, pos: [0, 5.58, -26.9], look: [0, 5.42, -32.2], fov: 44 },
 
-  // Scene 9: Enter Master Bedroom -> Move Toward Bed -> Pan Across Room, Vanity & Wardrobes
+  // Scene 9: Enter Upper Interior Lounge -> Pan Custom Furniture, Vanity & Wardrobes
   { t: 0.84, pos: [0, 5.56, -29.6], look: [0, 5.26, -35.8], fov: 46 },
   { t: 0.875, pos: [-1.15, 5.54, -31.8], look: [-0.2, 5.2, -35.8], fov: 47 },
   { t: 0.915, pos: [1.35, 5.56, -31.8], look: [-0.1, 5.22, -35.8], fov: 48 },
@@ -630,7 +630,7 @@ function ShowroomWorld({
   const leftDoorRef = useRef<THREE.Group>(null);
   const rightDoorRef = useRef<THREE.Group>(null);
   const kitchenDoorRef = useRef<THREE.Group>(null);
-  const bedroomDoorRef = useRef<THREE.Group>(null);
+  const suiteDoorRef = useRef<THREE.Group>(null);
   const readyFired = useRef(false);
 
   const [qualityTier, setQualityTier] = useState<QualityTier>(initialTier);
@@ -639,7 +639,7 @@ function ShowroomWorld({
   // Progressive room loading: entrance renders immediately, interior rooms stream in stages
   const [livingLoaded, setLivingLoaded] = useState(!isMobile);
   const [kitchenLoaded, setKitchenLoaded] = useState(false);
-  const [bedroomLoaded, setBedroomLoaded] = useState(false);
+  const [upperSuiteLoaded, setUpperSuiteLoaded] = useState(false);
 
   // Rolling FPS monitor for dynamic quality adaptation without interrupting camera
   const fpsMonitor = useRef({
@@ -671,11 +671,11 @@ function ShowroomWorld({
   useEffect(() => {
     const tLiving = window.setTimeout(() => setLivingLoaded(true), isMobile ? 160 : 0);
     const tKitchen = window.setTimeout(() => setKitchenLoaded(true), isMobile ? 1400 : 650);
-    const tBedroom = window.setTimeout(() => setBedroomLoaded(true), isMobile ? 2800 : 1400);
+    const tUpperSuite = window.setTimeout(() => setUpperSuiteLoaded(true), isMobile ? 2800 : 1400);
     return () => {
       window.clearTimeout(tLiving);
       window.clearTimeout(tKitchen);
-      window.clearTimeout(tBedroom);
+      window.clearTimeout(tUpperSuite);
     };
   }, [isMobile]);
 
@@ -748,7 +748,7 @@ function ShowroomWorld({
     preset.anisotropy,
   );
   const diningWallMat = useLoadedTexture("/images/dining.webp", kitchenLoaded, preset.anisotropy);
-  const bedroomArtMat = useLoadedTexture("/images/bedroom.webp", bedroomLoaded, preset.anisotropy);
+  const suiteArtMat = useLoadedTexture("/images/col-interior-foyer.jpg", upperSuiteLoaded, preset.anisotropy);
 
   const scratchPos = useMemo(() => new THREE.Vector3(), []);
   const scratchLook = useMemo(() => new THREE.Vector3(), []);
@@ -766,7 +766,7 @@ function ShowroomWorld({
     // Unlock downstream room assets immediately if the user scrubs ahead quickly
     if (p >= 0.04 && !livingLoaded) setLivingLoaded(true);
     if (p >= 0.22 && !kitchenLoaded) setKitchenLoaded(true);
-    if (p >= 0.48 && !bedroomLoaded) setBedroomLoaded(true);
+    if (p >= 0.48 && !upperSuiteLoaded) setUpperSuiteLoaded(true);
 
     // Measure FPS after 3s warmup and step down quality tier if sustained < 26 FPS
     const fm = fpsMonitor.current;
@@ -825,13 +825,13 @@ function ShowroomWorld({
       );
     }
 
-    // Scene 8: Bedroom door slowly opens inward (0.76..0.812) before entering Master Bedroom
-    const bedroomDoorRatio = THREE.MathUtils.smoothstep(p, 0.76, 0.812);
-    const bedroomDoorAngle = bedroomDoorRatio * 1.56;
-    if (bedroomDoorRef.current) {
-      bedroomDoorRef.current.rotation.y = THREE.MathUtils.lerp(
-        bedroomDoorRef.current.rotation.y,
-        bedroomDoorAngle,
+    // Scene 8: Suite door slowly opens inward (0.76..0.812) before entering Upper Interior Lounge
+    const suiteDoorRatio = THREE.MathUtils.smoothstep(p, 0.76, 0.812);
+    const suiteDoorAngle = suiteDoorRatio * 1.56;
+    if (suiteDoorRef.current) {
+      suiteDoorRef.current.rotation.y = THREE.MathUtils.lerp(
+        suiteDoorRef.current.rotation.y,
+        suiteDoorAngle,
         Math.min(1, delta * 7.5),
       );
     }
@@ -891,7 +891,7 @@ function ShowroomWorld({
 
   const showLivingHotspots = activeScene === 3 || activeScene === 5;
   const showKitchenHotspots = activeScene === 4;
-  const showBedroomHotspots = activeScene === 8 || activeScene === 9;
+  const showUpperSuiteHotspots = activeScene === 8 || activeScene === 9;
 
   return (
     <>
@@ -1849,7 +1849,7 @@ function ShowroomWorld({
         ))}
       </group>
 
-      {/* ================= SCENE 8: BEDROOM ENTRANCE PARTITION WALL & SOLID WOOD DOOR (z = -28.0, y = 3.92) ================= */}
+      {/* ================= SCENE 8: SUITE ENTRANCE PARTITION WALL & SOLID WOOD DOOR (z = -28.0, y = 3.92) ================= */}
       <group position={[0, 3.92, -28.0]}>
         <mesh position={[-3.45, 2.28, 0]} receiveShadow>
           <boxGeometry args={[5.2, 4.6, 0.24]} />
@@ -1878,8 +1878,8 @@ function ShowroomWorld({
           <meshStandardMaterial map={textures.doorWood} roughness={0.44} />
         </mesh>
 
-        {/* Solid Vertical-Plank Wooden Bedroom Door (pivots INWARD into Master Bedroom) */}
-        <group ref={bedroomDoorRef} position={[-0.84, 1.54, 0]}>
+        {/* Solid Vertical-Plank Wooden Suite Door (pivots INWARD into Upper Interior Lounge) */}
+        <group ref={suiteDoorRef} position={[-0.84, 1.54, 0]}>
           <mesh position={[0.84, 0, 0]} castShadow receiveShadow>
             <boxGeometry args={[1.66, 3.06, 0.09]} />
             <meshStandardMaterial map={textures.doorWood} roughness={0.42} metalness={0.05} />
@@ -1897,7 +1897,7 @@ function ShowroomWorld({
         </group>
       </group>
 
-      {/* ================= SCENE 9 & 10: LUXURY MASTER BEDROOM (y_floor = 3.92, z = -28.0..-39.8) ================= */}
+      {/* ================= SCENE 9 & 10: CUSTOM HOME INTERIORS LOUNGE & WARDROBE SUITE (y_floor = 3.92, z = -28.0..-39.8) ================= */}
       <group position={[0, 3.92, 0]}>
         {/* Natural Oak Floor, Plaster Walls & Cove Ceiling */}
         <mesh position={[0, 0, -33.9]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
@@ -1921,7 +1921,7 @@ function ShowroomWorld({
           <meshStandardMaterial map={textures.plaster} roughness={0.86} />
         </mesh>
 
-        {/* Luxury Fluted Walnut Wall Panels Flanking Headboard + Serene Art Panel */}
+        {/* Luxury Fluted Walnut Wall Panels + Architectural Showcase Frame */}
         {[-4.2, 4.2].map((wx) => (
           <mesh key={wx} position={[wx, 2.28, -39.52]} receiveShadow>
             <planeGeometry args={[3.4, 4.4]} />
@@ -1930,14 +1930,14 @@ function ShowroomWorld({
         ))}
         <mesh position={[0, 2.75, -39.52]}>
           <planeGeometry args={[2.2, 1.55]} />
-          <meshStandardMaterial ref={bedroomArtMat} color="#ffffff" roughness={0.82} />
+          <meshStandardMaterial ref={suiteArtMat} color="#ffffff" roughness={0.82} />
         </mesh>
         <mesh position={[0, 4.42, -39.42]}>
           <boxGeometry args={[11.2, 0.04, 0.08]} />
           <meshStandardMaterial color="#ffe4b5" emissive="#ffd088" emissiveIntensity={1.0} />
         </mesh>
 
-        {/* Large Sunlit Bedroom Window & Premium Linen Curtains (Left Wall) */}
+        {/* Large Sunlit Suite Window & Premium Linen Curtains (Left Wall) */}
         <CourtyardWindowWithCurtains
           position={[-5.85, 2.28, -34.2]}
           rotationY={Math.PI / 2}
@@ -1946,7 +1946,7 @@ function ShowroomWorld({
           plasterTex={textures.plaster}
         />
 
-        {/* Luxury Cream/Beige Textured Bedroom Carpet */}
+        {/* Luxury Cream/Beige Textured Lounge Carpet */}
         <mesh position={[0, 0.012, -35.2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
           <planeGeometry args={[5.8, 5.0]} />
           <meshStandardMaterial map={textures.carpet} roughness={0.96} />
@@ -1965,73 +1965,66 @@ function ShowroomWorld({
           />
         )}
 
-        {/* KING-SIZE LUXURY BED (Clean Walnut Plinth, Channeled Cream Headboard & Beige/Cream Bedding) */}
-        <group position={[0, 0, -36.2]}>
-          {/* Tapered Walnut Platform Base & Plinth */}
-          <mesh position={[0, 0.16, 0]} castShadow receiveShadow>
-            <boxGeometry args={[2.68, 0.24, 2.32]} />
-            <meshStandardMaterial map={textures.doorWood} roughness={0.44} />
-          </mesh>
-          {/* Premium Channeled Cream Upholstered Headboard (luxury-bedroom.webp reference) */}
-          {Array.from({ length: 7 }).map((_, i) => (
-            <mesh key={i} position={[-1.08 + i * 0.36, 0.88, -1.1]} castShadow receiveShadow>
-              <boxGeometry args={[0.34, 1.38, 0.14]} />
-              <meshPhysicalMaterial
-                map={textures.plaster}
-                color="#efe6d8"
-                roughness={0.88}
-                sheen={0.7}
-                sheenColor="#f5eee3"
-              />
-            </mesh>
-          ))}
-          {/* Cream Linen Mattress & Soft Draped Beige Duvet */}
-          <mesh position={[0, 0.38, 0.02]} castShadow receiveShadow>
-            <boxGeometry args={[2.5, 0.28, 2.16]} />
-            <meshStandardMaterial map={textures.plaster} color="#f5efe6" roughness={0.9} />
-          </mesh>
-          {/* Wide Folded Warm Beige Blanket Throw */}
-          <mesh position={[0, 0.525, 0.62]} castShadow receiveShadow>
-            <boxGeometry args={[2.54, 0.055, 0.78]} />
-            <meshStandardMaterial map={textures.carpet} color="#cdbba3" roughness={0.92} />
-          </mesh>
-          {/* Layered Cream & Warm Beige Sleeping + Accent Pillows */}
-          {[-0.64, 0.64].map((px) => (
-            <mesh key={px} position={[px, 0.66, -0.82]} rotation={[-0.22, 0, 0]} castShadow>
-              <boxGeometry args={[0.78, 0.36, 0.14]} />
-              <meshStandardMaterial map={textures.plaster} color="#f7f1e7" roughness={0.9} />
-            </mesh>
-          ))}
-          {[-0.56, 0.56].map((px) => (
-            <mesh key={px} position={[px, 0.63, -0.66]} rotation={[-0.32, 0, 0]} castShadow>
-              <boxGeometry args={[0.62, 0.28, 0.12]} />
-              <meshStandardMaterial map={textures.carpet} color="#dfd1bd" roughness={0.9} />
-            </mesh>
-          ))}
-          <mesh position={[0, 0.6, -0.52]} rotation={[-0.35, 0, 0]} castShadow>
-            <boxGeometry args={[0.48, 0.22, 0.1]} />
-            <meshStandardMaterial color="#b49d82" roughness={0.88} />
-          </mesh>
-        </group>
-
-        {/* Real Poly Haven GLTF Bedroom Furniture (stage 4): Nightstands, Lamps, Dressing Vanity, Mirror, Ottoman, Wardrobes, Chandelier */}
-        {bedroomLoaded && (
+        {/* Real Poly Haven GLTF Custom Interior Lounge, Cabinetry, Dressing Vanity, Mirror & Chandelier (Zero Beds) */}
+        {upperSuiteLoaded && (
           <Suspense fallback={null}>
-            {/* Designer Walnut Bedside Tables (ClassicNightstand_01) & Cylindrical Travertine/Linen Table Lamps */}
-            {[-1.95, 1.95].map((nx) => (
-              <group key={nx} position={[nx, 0, -36.8]}>
+            {/* Centerpiece Marble Coffee Table + Sculpted Designer Chairs Lounge Group */}
+            <group position={[0, 0, -35.6]}>
+              <GLTFModel
+                url="/models/coffee_table_round_01/coffee_table_round_01_1k.gltf"
+                targetHeight={0.46}
+                metalnessOverride={0.08}
+                envMapIntensity={1.35}
+              />
+              <GLTFModel
+                url="/models/tea_set_01/tea_set_01_1k.gltf"
+                position={[-0.14, 0.46, 0.08]}
+                targetHeight={0.11}
+              />
+              <GLTFModel
+                url="/models/ceramic_vase_02/ceramic_vase_02_1k.gltf"
+                position={[0.22, 0.46, -0.12]}
+                targetHeight={0.24}
+              />
+              <GLTFModel
+                url="/models/ArmChair_01/ArmChair_01_1k.gltf"
+                position={[-1.45, 0, -0.45]}
+                rotationY={1.15}
+                targetHeight={0.95}
+                metalnessOverride={0.02}
+                envMapIntensity={1.28}
+              />
+              <GLTFModel
+                url="/models/GreenChair_01/GreenChair_01_1k.gltf"
+                position={[1.45, 0, -0.45]}
+                rotationY={-1.15}
+                targetHeight={0.94}
+                metalnessOverride={0.02}
+                envMapIntensity={1.3}
+              />
+            </group>
+
+            {/* Back Wall Walnut Credenza & Side Accent Tables + Cylindrical Stone Lamps */}
+            <GLTFModel
+              url="/models/modern_wooden_cabinet/modern_wooden_cabinet_1k.gltf"
+              position={[0, 0, -38.7]}
+              targetWidth={2.4}
+              metalnessOverride={0.02}
+              envMapIntensity={1.25}
+            />
+            {[-2.05, 2.05].map((nx) => (
+              <group key={nx} position={[nx, 0, -37.2]}>
                 <GLTFModel
-                  url="/models/ClassicNightstand_01/ClassicNightstand_01_1k.gltf"
-                  targetHeight={0.62}
+                  url="/models/side_table_01/side_table_01_1k.gltf"
+                  targetHeight={0.58}
                   metalnessOverride={0.04}
                   envMapIntensity={1.25}
                 />
-                {/* Cylinder Stone & Linen Decorative Bedroom Lamp (luxury-bedroom.webp reference) */}
-                <mesh position={[0, 0.78, 0]} castShadow>
+                <mesh position={[0, 0.74, 0]} castShadow>
                   <cylinderGeometry args={[0.058, 0.068, 0.32, 18]} />
                   <meshStandardMaterial map={textures.travertine} roughness={0.68} />
                 </mesh>
-                <mesh position={[0, 1.04, 0]} castShadow>
+                <mesh position={[0, 1.0, 0]} castShadow>
                   <cylinderGeometry args={[0.16, 0.18, 0.26, 24]} />
                   <meshStandardMaterial
                     color="#fff6e7"
@@ -2044,8 +2037,8 @@ function ShowroomWorld({
             ))}
             <GLTFModel
               url="/models/potted_plant_04/potted_plant_04_1k.gltf"
-              position={[-1.95, 0.62, -36.55]}
-              targetHeight={0.22}
+              position={[-0.65, 0.63, -38.65]}
+              targetHeight={0.26}
             />
 
             {/* Dressing Table Vanity Corner on Left Wall */}
@@ -2079,7 +2072,7 @@ function ShowroomWorld({
               />
             </group>
 
-            {/* Tall Walnut Wardrobe Bays on Right Bedroom Wall */}
+            {/* Tall Walnut Wardrobe Bays on Right Wall */}
             <group position={[5.15, 0, -33.6]} rotation={[0, -Math.PI / 2, 0]}>
               <GLTFModel
                 url="/models/drawer_cabinet/drawer_cabinet_1k.gltf"
@@ -2103,7 +2096,7 @@ function ShowroomWorld({
               targetHeight={1.08}
             />
 
-            {/* Elegant Ceiling Chandelier above Master Bed */}
+            {/* Elegant Ceiling Chandelier above Lounge */}
             <group position={[0, 3.82, -34.2]}>
               <mesh position={[0, 0.4, 0]}>
                 <cylinderGeometry args={[0.012, 0.012, 0.78, 10]} />
@@ -2123,20 +2116,20 @@ function ShowroomWorld({
           </Suspense>
         )}
 
-        {/* Interactive Bedroom Hotspots */}
+        {/* Interactive Upper Suite Hotspots */}
         <HotspotPin
-          position={[0, 1.35, -36.0]}
-          spot={HERO_HOTSPOTS["king-bed"]!}
-          visible={showBedroomHotspots}
-          active={activeHotspot?.id === "king-bed"}
+          position={[0, 1.35, -35.8]}
+          spot={HERO_HOTSPOTS["fluted-interiors"]!}
+          visible={showUpperSuiteHotspots}
+          active={activeHotspot?.id === "fluted-interiors"}
           onHover={onHoverHotspot}
           onSelect={onSelectHotspot}
         />
         <HotspotPin
           position={[4.4, 1.45, -33.6]}
-          spot={HERO_HOTSPOTS["bedroom-vanity"]!}
-          visible={showBedroomHotspots}
-          active={activeHotspot?.id === "bedroom-vanity"}
+          spot={HERO_HOTSPOTS["wardrobe-vanity"]!}
+          visible={showUpperSuiteHotspots}
+          active={activeHotspot?.id === "wardrobe-vanity"}
           onHover={onHoverHotspot}
           onSelect={onSelectHotspot}
         />

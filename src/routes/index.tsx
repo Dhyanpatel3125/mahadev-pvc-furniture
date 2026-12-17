@@ -1,21 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
   CookingPot,
   DoorClosed,
   DoorOpen,
   Gem,
   Hammer,
   HeartHandshake,
+  Home,
   Layers,
   LayoutGrid,
   Mail,
   MapPin,
+  PanelTop,
   Phone,
   Ruler,
+  Wrench,
 } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -32,22 +35,34 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ALL_PRODUCTS, CATEGORIES } from "@/lib/catalog";
-import { ADDRESS, BRAND_NAME, EMAIL, MAPS_URL, PHONE, PHONE_HREF, SERVICES, whatsappLink } from "@/lib/site";
+import {
+  ADDRESS,
+  BRAND_NAME,
+  EMAIL,
+  MAPS_URL,
+  OWNER_NAME,
+  PHONE,
+  PHONE_HREF,
+  PROFILE_PARTNER,
+  SERVICES,
+  TAGLINE_PRIMARY,
+  TAGLINE_SECONDARY,
+  WHATSAPP_NUMBER,
+  whatsappLink,
+} from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `${BRAND_NAME} — Beautiful Furniture in Keshod, Gujarat` },
+      { title: `${BRAND_NAME} — ${TAGLINE_PRIMARY} | Manjalpur, Vadodara` },
       {
         name: "description",
-        content:
-          `${BRAND_NAME} in Keshod, Gujarat — CNC Partition, PVC Furniture, Aluminium Door, Wooden Door, Wooden Kitchen, and interactive 3D home interiors.`,
+        content: `${BRAND_NAME} by ${OWNER_NAME} in Manjalpur, Vadodara, Gujarat — ${TAGLINE_PRIMARY}. ${TAGLINE_SECONDARY}: PVC Furniture, PVC Modular Kitchen, Aluminium Doors & Windows, CNC Partitions, and Steel Fabrication.`,
       },
-      { property: "og:title", content: `${BRAND_NAME} — A Home. A Feeling. A Lifestyle.` },
+      { property: "og:title", content: `${BRAND_NAME} — ${TAGLINE_PRIMARY} | Vadodara` },
       {
         property: "og:description",
-        content:
-          `${BRAND_NAME} — CNC Partition, PVC Furniture, Aluminium Door, Wooden Door, and Wooden Kitchen showroom in Keshod, Gujarat.`,
+        content: `${BRAND_NAME} in Manjalpur, Vadodara — ${TAGLINE_PRIMARY} & ${TAGLINE_SECONDARY}.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -77,7 +92,6 @@ function Index() {
         <CraftsmanshipSection />
         <InteriorGallerySection />
         <WhyChooseUsSection />
-        <ReviewsSection />
         <FaqSection />
         <HomeContactSection />
       </main>
@@ -101,7 +115,7 @@ function AboutSection() {
         <div className="photo-hover-layer h-full w-full">
           <img
             src="/images/tour-exterior.webp"
-            alt={`${BRAND_NAME} showroom exterior in golden daylight`}
+            alt={`${BRAND_NAME} showroom in Manjalpur, Vadodara`}
             loading="lazy"
             className="h-full w-full object-cover"
           />
@@ -110,20 +124,42 @@ function AboutSection() {
       <div data-reveal className="lg:col-span-6">
         <p className={eyebrow}>01 — ABOUT US</p>
         <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl md:text-6xl">
-          More Than Furniture. It&apos;s a Way of Living.
+          {TAGLINE_PRIMARY}
         </h2>
-        <p className="mt-7 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
-          At {BRAND_NAME} in Keshod, Gujarat, we craft and curate furniture that reflects your
-          home&apos;s architecture, warmth, and daily rhythm. From precision CNC partitions and PVC
-          furniture to aluminium and wooden doors, modular wooden kitchens, and home interiors,
-          every piece balances enduring materials with quiet elegance.
+        <p className="mt-3 font-sans text-xs font-semibold tracking-[0.22em] text-[#6B4935] uppercase">
+          {TAGLINE_SECONDARY}
         </p>
-        <div className="mt-9 flex flex-wrap gap-4">
+        <p className="mt-6 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
+          {BRAND_NAME} is a furniture and fabrication business owned by{" "}
+          <span className="font-medium text-[#292724]">{OWNER_NAME}</span> in Manjalpur, Vadodara.
+          We specialize in PVC furniture, PVC modular kitchens, aluminium furniture, wooden
+          furniture, and all fabrication works crafted for lasting durability and everyday comfort.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-2xl border border-[#D8C7B1] bg-[#FCFBF8] p-4">
+            <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#6B4935] uppercase">
+              Proprietor
+            </p>
+            <p className="mt-1 font-display text-xl text-[#292724]">{OWNER_NAME}</p>
+            <p className="mt-0.5 font-sans text-xs text-[#5C5349]">Manjalpur, Vadodara</p>
+          </div>
+          <div className="rounded-2xl border border-[#D8C7B1] bg-[#FCFBF8] p-4">
+            <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#6B4935] uppercase">
+              Profile Partner
+            </p>
+            <p className="mt-1 flex items-center gap-1.5 font-display text-xl text-[#292724]">
+              <BadgeCheck className="h-4 w-4 shrink-0 text-[#C5A46D]" />
+              <span>{PROFILE_PARTNER}</span>
+            </p>
+            <p className="mt-0.5 font-sans text-xs text-[#5C5349]">Waterproof PVC &amp; Hardware</p>
+          </div>
+        </div>
+        <div className="mt-8 flex flex-wrap gap-4">
           <Link to="/about" className={btnLine}>
-            Our Story &amp; Showroom <ArrowRight className="h-4 w-4" />
+            Our Story &amp; Details <ArrowRight className="h-4 w-4" />
           </Link>
           <a href={MAPS_URL} target="_blank" rel="noreferrer" className={btnDark}>
-            Visit Showroom <ArrowUpRight className="h-4 w-4" />
+            Google Maps Directions <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
       </div>
@@ -132,14 +168,19 @@ function AboutSection() {
 }
 
 const SERVICE_ICONS = {
-  cnc: LayoutGrid,
   pvc: Layers,
-  aluminium: DoorOpen,
-  "wooden-door": DoorClosed,
   kitchen: CookingPot,
+  "aluminium-furniture": PanelTop,
+  "aluminium-door": DoorOpen,
+  "wooden-furniture": Hammer,
+  cnc: LayoutGrid,
+  doors: DoorClosed,
+  steel: Wrench,
+  interior: Home,
+  custom: Ruler,
 } as const;
 
-/* SERVICE OF MAHADEV P.V.C FURNITURE */
+/* 02. SERVICES SECTION (10 SERVICES) */
 function ServicesSection() {
   return (
     <section
@@ -150,25 +191,33 @@ function ServicesSection() {
         <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="font-sans text-xs font-semibold tracking-[0.3em] text-[#D99A28] uppercase">
-              SERVICE OF {BRAND_NAME}
+              {BRAND_NAME} • {TAGLINE_PRIMARY}
             </p>
             <h2 className="mt-4 font-display text-4xl text-[#351B0B] sm:text-5xl md:text-6xl">
-              Our Specialized Services
+              Our Services &amp; Fabrication Works
             </h2>
             <p className="mt-4 font-sans text-base text-[#351B0B]/80 md:text-lg">
-              Custom CNC partitions, waterproof PVC furniture, aluminium doors, wooden doors, and
-              modular wooden kitchens built to fit your space.
+              {TAGLINE_SECONDARY} — featuring {PROFILE_PARTNER} materials in Manjalpur, Vadodara.
             </p>
           </div>
-          <a
-            href={whatsappLink("Custom Service Consultation")}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 border border-[#351B0B] bg-[#351B0B] px-7 py-4 font-sans text-xs font-semibold tracking-[0.18em] text-[#F7EFE7] uppercase transition-colors duration-300 hover:border-[#D99A28] hover:bg-[#D99A28] hover:text-[#171717]"
-          >
-            <span>Enquire on WhatsApp</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={PHONE_HREF}
+              className="inline-flex shrink-0 items-center gap-2 border border-[#351B0B] px-6 py-4 font-sans text-xs font-semibold tracking-[0.18em] text-[#351B0B] uppercase transition-colors duration-300 hover:bg-[#351B0B] hover:text-[#F7EFE7]"
+            >
+              <Phone className="h-4 w-4" />
+              <span>Call Now</span>
+            </a>
+            <a
+              href={whatsappLink("Furniture & Fabrication Services")}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 border border-[#351B0B] bg-[#351B0B] px-6 py-4 font-sans text-xs font-semibold tracking-[0.18em] text-[#F7EFE7] uppercase transition-colors duration-300 hover:border-[#D99A28] hover:bg-[#D99A28] hover:text-[#171717]"
+            >
+              <span>WhatsApp Enquiry</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
@@ -192,7 +241,7 @@ function ServicesSection() {
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F7EFE7] text-[#D99A28] ring-1 ring-[#D99A28]/50 transition-colors duration-300 group-hover:bg-[#351B0B] group-hover:text-[#D99A28]">
                     <Icon className="h-4 w-4" strokeWidth={1.8} />
                   </span>
-                  <h3 className="font-sans text-sm font-bold tracking-[0.08em] text-[#351B0B]">
+                  <h3 className="font-sans text-sm font-bold tracking-[0.04em] text-[#351B0B]">
                     {service.name}
                   </h3>
                 </div>
@@ -288,13 +337,13 @@ function CollectionsSection() {
   );
 }
 
-/* 3. FEATURED PRODUCTS (1 FROM EACH OF THE 6 CATEGORIES, ZERO SOFAS) */
+/* 3. FEATURED PRODUCTS (CURATED ACROSS ALL 5 CATEGORIES, ZERO SOFAS OR BEDS) */
 const featuredSlugs = [
   "woven-cane-accent-chair",
   "pedestal-dining-table",
   "modular-fluted-kitchen-units",
   "executive-walnut-desk-suite",
-  "king-size-sanctuary-bed",
+  "fluted-wall-panels-and-custom-interiors",
   "fluted-walnut-wardrobes-and-vanity",
 ];
 
@@ -349,9 +398,9 @@ function CraftsmanshipSection() {
             Honest Timber, Stone &amp; Hand-Rubbed Finishes.
           </h2>
           <p className="mt-6 font-sans text-base leading-relaxed text-[#D8C7B1] md:text-lg">
-            Every chair, table, bed frame, and wardrobe begins with seasoned hardwood, precision
-            joinery, and hand-sanded edges. Our finishers apply matte oils and breathable upholstery
-            designed to age gracefully over years of daily use.
+            Every chair, table, modular kitchen, and wardrobe begins with seasoned timber, PVC
+            profiles, precision joinery, and hand-sanded edges. Our finishers apply matte oils and
+            durable architectural finishes designed to age gracefully over years of daily use.
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
             {[
@@ -402,7 +451,7 @@ function CraftsmanshipSection() {
 const galleryShowcase = [
   { img: "/images/tour-living.webp", title: "Home Hall & Designer Chairs", cat: "chairs" },
   { img: "/images/col-kitchen.jpg", title: "Modular Walnut Kitchen", cat: "kitchen-furniture" },
-  { img: "/images/luxury-bedroom.webp", title: "Master Bedroom Suite", cat: "beds" },
+  { img: "/images/col-interior-foyer.jpg", title: "Fluted Wall Panels & Custom Interiors", cat: "home-interiors" },
   { img: "/images/office.webp", title: "Executive Office & Storage", cat: "office-furniture" },
 ] as const;
 
@@ -499,89 +548,27 @@ function WhyChooseUsSection() {
   );
 }
 
-/* 7. CUSTOMER REVIEWS */
-const reviews = [
-  `I had a great experience with ${BRAND_NAME}. The staff was very helpful and friendly, and the furniture I ordered was delivered on time and in perfect condition.`,
-  `I would highly recommend ${BRAND_NAME} to anyone looking for high-quality furniture at a great price. I was very happy with my purchase.`,
-  `The customer service at ${BRAND_NAME} was outstanding. I had a few questions about my order, and they were very responsive and helpful.`,
-  `I was very impressed with the quality of the furniture I ordered from ${BRAND_NAME}. It is exactly what I was looking for.`,
-];
-
-function ReviewsSection() {
-  const [i, setI] = useState(0);
-  const go = (d: number) => setI((v) => (v + d + reviews.length) % reviews.length);
-  return (
-    <section className="bg-[#D8C7B1]/30 py-28">
-      <div className="mx-auto max-w-4xl px-6 text-center">
-        <p className={eyebrow}>07 — CUSTOMER REVIEWS</p>
-        <h2 className="mt-4 font-display text-4xl sm:text-5xl md:text-6xl">
-          What Our Customers Say
-        </h2>
-        <div className="relative mt-14 min-h-52" aria-live="polite">
-          <AnimatePresence mode="wait">
-            <motion.blockquote
-              key={i}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -18 }}
-              transition={{ duration: 0.5 }}
-            >
-              <p className="font-display text-2xl italic leading-relaxed md:text-4xl">
-                “{reviews[i]}”
-              </p>
-              <footer className="mt-8 font-sans text-xs tracking-widest text-[#6B4935] uppercase">
-                MAHADEV P.V.C FURNITURE CUSTOMER
-              </footer>
-            </motion.blockquote>
-          </AnimatePresence>
-        </div>
-        <div className="mt-10 flex items-center justify-center gap-6">
-          <button
-            type="button"
-            aria-label="Previous review"
-            onClick={() => go(-1)}
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-[#292724] transition-colors hover:bg-[#292724] hover:text-[#F7F4EF]"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <span className="font-sans text-sm font-medium">
-            {i + 1} / {reviews.length}
-          </span>
-          <button
-            type="button"
-            aria-label="Next review"
-            onClick={() => go(1)}
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-[#292724] transition-colors hover:bg-[#292724] hover:text-[#F7F4EF]"
-          >
-            <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 8. FAQ */
+/* 7. FAQ */
 const faqs = [
   {
     q: `How can I contact ${BRAND_NAME}?`,
-    a: `You can reach us by phone at ${PHONE}, by email at ${EMAIL}, on WhatsApp, or by visiting our showroom in Keshod.`,
+    a: `You can reach ${OWNER_NAME} by phone or WhatsApp at ${PHONE}, by email at ${EMAIL}, or by visiting us at ${ADDRESS}`,
   },
   {
-    q: "Can I order furniture over the phone?",
-    a: "Yes. Call us at +91 9408584557 during business hours and our team will guide you, answer your questions and make sure your order is placed accurately.",
+    q: "Can I enquire or book measurements over the phone?",
+    a: `Yes. Call or WhatsApp ${PHONE} and our team will guide you on PVC furniture, modular kitchens, aluminium doors, wooden furniture, and site measurements in Vadodara.`,
   },
   {
-    q: "Do you accept bulk orders?",
-    a: "Certainly. We welcome bulk orders for homes, commercial spaces and events, and offer special pricing for large quantities.",
+    q: "Do you undertake residential and commercial fabrication projects?",
+    a: "Yes. We handle residential homes, modular kitchens, aluminium doors and windows, CNC partitions, steel railings, and custom fabrication works.",
   },
   {
-    q: "Can I customize furniture?",
-    a: "Yes. Talk to us about sizes, finishes and fabrics, and we'll help you create pieces that suit your space.",
+    q: "Can furniture and PVC kitchens be customized?",
+    a: `Yes. We build custom sizes, finishes, and layouts using quality materials including ${PROFILE_PARTNER} tailored to your room.`,
   },
   {
-    q: "Where is your showroom located?",
-    a: "Giriraj Udhyog Nagar – 2, Veraval Road, Sondarda, Keshod, Gujarat, India.",
+    q: "Where is MAHADEV P.V.C. FURNITURE located?",
+    a: ADDRESS,
   },
 ];
 
@@ -589,7 +576,7 @@ function FaqSection() {
   return (
     <section className="mx-auto grid max-w-7xl gap-12 px-6 py-28 lg:grid-cols-12">
       <div data-reveal className="lg:col-span-4">
-        <p className={eyebrow}>08 — FAQ</p>
+        <p className={eyebrow}>07 — FAQ</p>
         <h2 className="mt-4 font-display text-4xl sm:text-5xl">Questions, answered.</h2>
       </div>
       <Accordion type="single" collapsible className="lg:col-span-8">
@@ -608,7 +595,7 @@ function FaqSection() {
   );
 }
 
-/* 9. CONTACT US */
+/* 8. CONTACT US */
 const homeContactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name"),
   email: z.string().trim().email("Please enter a valid email address"),
@@ -635,7 +622,7 @@ function HomeContactSection() {
     setErrors({});
     const text = `Hello ${BRAND_NAME},\nName: ${parsed.data.name}\nEmail: ${parsed.data.email}\nPhone: ${parsed.data.phone}\n${parsed.data.message}`;
     window.open(
-      `https://wa.me/919408584557?text=${encodeURIComponent(text)}`,
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
       "_blank",
       "noopener,noreferrer",
     );
@@ -649,13 +636,13 @@ function HomeContactSection() {
     >
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
         <div data-reveal className="lg:col-span-5">
-          <p className={eyebrow}>09 — CONTACT US &amp; SHOWROOM</p>
+          <p className={eyebrow}>08 — CONTACT US &amp; WORKSHOP</p>
           <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
             Let&apos;s Create a Space You&apos;ll Love.
           </h2>
           <p className="mt-5 font-sans text-base leading-relaxed text-[#5C5349]">
-            Visit our Keshod showroom or send us a message about custom dimensions, finishes, or
-            bulk orders.
+            Contact {OWNER_NAME} at our Manjalpur, Vadodara workshop or send us a message about PVC
+            furniture, modular kitchens, aluminium doors, wooden furniture, or fabrication works.
           </p>
 
           <div className="mt-8 space-y-4 font-sans text-sm">
@@ -677,11 +664,14 @@ function HomeContactSection() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3.5">
-            <a href={MAPS_URL} target="_blank" rel="noreferrer" className={btnDark}>
-              Directions <ArrowUpRight className="h-4 w-4" />
+            <a href={PHONE_HREF} className={btnDark}>
+              <Phone className="h-4 w-4" /> Call Now
             </a>
             <a href={whatsappLink()} target="_blank" rel="noreferrer" className={btnLine}>
-              WhatsApp Enquiry <ArrowUpRight className="h-4 w-4" />
+              WhatsApp <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a href={MAPS_URL} target="_blank" rel="noreferrer" className={btnLine}>
+              Google Maps Directions <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
         </div>

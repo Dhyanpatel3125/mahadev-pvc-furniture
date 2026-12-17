@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { CategoryRail } from "@/components/collections/CategoryRail";
 import { CollectionSections } from "@/components/collections/CollectionSections";
 import { CollectionsHero } from "@/components/collections/CollectionsHero";
+import { ServicesShowcase } from "@/components/collections/ServicesShowcase";
 import { useCollectionsMotion } from "@/components/collections/useCollectionsMotion";
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
@@ -11,19 +12,20 @@ import { Navbar } from "@/components/site/Navbar";
 export const Route = createFileRoute("/collections/")({
   head: () => ({
     meta: [
-      { title: "Collections — MAHADEV P.V.C FURNITURE, Keshod" },
+      { title: "Services & Collections — MAHADEV P.V.C. FURNITURE, Vadodara" },
       {
         name: "description",
         content:
-          "Explore 6 curated furniture collections at MAHADEV P.V.C FURNITURE: Chairs, Tables, Kitchen Furniture, Office Furniture, Beds, and Home Interiors.",
+          "Explore PVC Furniture, PVC Modular Kitchen, Aluminium Doors & Windows, Wooden Furniture, CNC Partitions, Flush Doors, and Fabrication Works by MAHADEV P.V.C. FURNITURE in Manjalpur, Vadodara.",
       },
       {
         property: "og:title",
-        content: "Explore Our Collections — MAHADEV P.V.C FURNITURE",
+        content: "Services & Collections — MAHADEV P.V.C. FURNITURE",
       },
       {
         property: "og:description",
-        content: "Thoughtfully designed furniture for every corner of your life.",
+        content:
+          "Editorial architectural furniture, waterproof PVC interiors, kitchens, doors, and precision fabrication in Vadodara.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -38,8 +40,8 @@ function CollectionsPage() {
   useCollectionsMotion(rootRef);
 
   return (
-    <div ref={rootRef} className="min-h-screen overflow-x-clip bg-[#F6F3ED] text-[#25221E]">
-      <Navbar overHero />
+    <div ref={rootRef} className="min-h-screen overflow-x-clip bg-[#F6F3ED] text-[#351B0B]">
+      <Navbar />
       <motion.main
         initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -47,6 +49,7 @@ function CollectionsPage() {
       >
         <CollectionsHero />
         <CategoryRail />
+        <ServicesShowcase />
         <CollectionSections />
       </motion.main>
       <Footer />

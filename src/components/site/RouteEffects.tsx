@@ -57,10 +57,10 @@ export function RouteEffects() {
             className="pointer-events-none fixed inset-0 z-[65] flex flex-col items-center justify-center bg-[#28231E] text-[#F6F3ED]"
           >
             <p className="text-center font-display text-2xl tracking-wider sm:text-4xl">
-              MAHADEV P.V.C FURNITURE
+              MAHADEV P.V.C. FURNITURE
             </p>
             <p className="mt-1 font-nav text-[10px] tracking-[0.32em] text-[#D99A28] uppercase">
-              CNC PARTITION • PVC FURNITURE • DOORS • KITCHEN
+              KITCHEN POINT &amp; ALUMINIUM FURNITURE
             </p>
           </motion.div>
         )}

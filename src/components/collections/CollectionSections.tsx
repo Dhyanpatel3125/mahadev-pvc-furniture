@@ -1,9 +1,44 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { CATEGORIES, type CategoryCollection } from "@/lib/catalog";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { CATEGORIES, type CategoryCollection, type ProductItem } from "@/lib/catalog";
 import { BRAND_NAME, whatsappLink } from "@/lib/site";
 import { HorizontalGallery } from "./HorizontalGallery";
 import { ProductCard } from "./ProductCard";
+
+const SAFE_EDITORIAL_IMAGE_MAP: Record<string, { img: string; alt?: string }> = {
+  "/images/col-coffee-table.jpg": {
+    img: "/images/diningtable.webp",
+    alt: "Solid wood centerpiece dining and living table crafted in warm natural finish",
+  },
+  "/images/col-travertine-table.jpg": {
+    img: "/images/tour-living.webp",
+    alt: "Solid walnut center table framed by sculptural curved timber armchairs",
+  },
+  "/images/col-interior-foyer.jpg": {
+    img: "/images/service-editorial-pvc.jpg",
+    alt: "Bespoke fluted walnut and matte cream modular wall cabinetry with warm lighting",
+  },
+};
+
+function sanitizeProductForServicesPage(product: ProductItem): ProductItem {
+  const mapped = SAFE_EDITORIAL_IMAGE_MAP[product.img];
+  if (!mapped) return product;
+  return {
+    ...product,
+    img: mapped.img,
+    alt: mapped.alt ?? product.alt,
+  };
+}
+
+function sanitizeCategoryForServicesPage(category: CategoryCollection): CategoryCollection {
+  const mappedBanner = SAFE_EDITORIAL_IMAGE_MAP[category.bannerImg];
+  return {
+    ...category,
+    bannerImg: mappedBanner ? mappedBanner.img : category.bannerImg,
+    bannerAlt: mappedBanner?.alt ?? category.bannerAlt,
+    products: category.products.map(sanitizeProductForServicesPage),
+  };
+}
 
 const THEME_STYLES: Record<
   CategoryCollection["theme"],
@@ -17,19 +52,19 @@ const THEME_STYLES: Record<
   }
 > = {
   ivory: {
-    section: "bg-[#F7F4EF] text-[#292724]",
-    heading: "text-[#292724]",
-    lead: "text-[#6E655B]",
-    num: "text-[#292724]/[0.06]",
-    btn: "border-[#6B4935] bg-[#6B4935] text-[#F7F4EF] hover:bg-[#C5A46D] hover:border-[#C5A46D] hover:text-[#292724]",
+    section: "bg-[#F6F3ED] text-[#351B0B]",
+    heading: "text-[#351B0B]",
+    lead: "text-[#5C5349]",
+    num: "text-[#351B0B]/[0.06]",
+    btn: "border-[#351B0B] bg-[#351B0B] text-[#FAF7F2] hover:bg-[#6B4935] hover:border-[#6B4935]",
     dark: false,
   },
   beige: {
-    section: "bg-[#D8C7B1]/35 text-[#292724]",
-    heading: "text-[#292724]",
+    section: "bg-[#EFE8DC]/65 text-[#351B0B]",
+    heading: "text-[#351B0B]",
     lead: "text-[#5C5349]",
-    num: "text-[#292724]/[0.06]",
-    btn: "border-[#6B4935] bg-[#6B4935] text-[#F7F4EF] hover:bg-[#C5A46D] hover:border-[#C5A46D] hover:text-[#292724]",
+    num: "text-[#351B0B]/[0.06]",
+    btn: "border-[#351B0B] bg-[#351B0B] text-[#FAF7F2] hover:bg-[#6B4935] hover:border-[#6B4935]",
     dark: false,
   },
   walnut: {
@@ -43,77 +78,76 @@ const THEME_STYLES: Record<
 };
 
 function CategorySection({ category }: { category: CategoryCollection }) {
-  const theme = THEME_STYLES[category.theme];
+  const safeCategory = sanitizeCategoryForServicesPage(category);
+  const theme = THEME_STYLES[safeCategory.theme];
 
   return (
     <section
-      id={category.slug}
-      className={`relative scroll-mt-36 overflow-hidden py-24 sm:py-32 ${theme.section}`}
+      id={safeCategory.slug}
+      className={`relative scroll-mt-36 overflow-hidden border-t border-current/10 py-20 sm:py-28 ${theme.section}`}
     >
       <div className="mx-auto max-w-7xl px-6">
-        {/* Section Header with animated category number & Playfair Display heading */}
         <div className="relative">
           <span
             data-col-num
             aria-hidden="true"
             className={`pointer-events-none select-none font-display text-[7.5rem] leading-none font-normal sm:text-[10rem] lg:text-[12rem] absolute -top-10 right-0 hidden md:block ${theme.num}`}
           >
-            {category.number}
+            {safeCategory.number}
           </span>
 
           <div data-col-reveal className="relative z-10 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#A47C54] uppercase">
-                {category.number} — {category.name}
+              <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#9A7148] uppercase">
+                {safeCategory.number} — {safeCategory.name}
               </p>
               <h2
                 className={`mt-4 font-display text-4xl leading-[1.06] sm:text-5xl md:text-6xl ${theme.heading}`}
               >
-                {category.headline}
+                {safeCategory.headline}
               </h2>
-              <p className="mt-2 font-nav text-xs font-medium tracking-[0.22em] text-[#A47C54] uppercase">
-                {category.subtitle}
+              <p className="mt-2 font-nav text-xs font-medium tracking-[0.22em] text-[#9A7148] uppercase">
+                {safeCategory.subtitle}
               </p>
             </div>
 
             <div className="lg:col-span-5">
-              <p className={`font-sans text-base leading-relaxed md:text-lg ${theme.lead}`}>
-                {category.description}
+              <p className={`font-nav text-base leading-relaxed md:text-lg ${theme.lead}`}>
+                {safeCategory.description}
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-5">
+              <div className="mt-7 flex flex-wrap items-center gap-4">
                 <Link
                   to="/collections/$category"
-                  params={{ category: category.slug }}
-                  className={`inline-flex items-center gap-3 border px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 ${theme.btn}`}
+                  params={{ category: safeCategory.slug }}
+                  className={`inline-flex items-center gap-3 rounded-full border px-6 py-3 font-nav text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300 ${theme.btn}`}
                 >
-                  <span>Explore {category.name}</span>
+                  <span>Explore {safeCategory.name}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/contact"
-                  search={{ product: category.name }}
+                  search={{ product: safeCategory.name }}
                   className={`link-underline inline-flex items-center gap-1.5 font-nav text-xs font-semibold tracking-[0.18em] uppercase ${theme.heading}`}
                 >
                   <span>Enquire</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#A47C54]" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#9A7148]" />
                 </Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Large Cinematic Category Banner */}
         <div data-col-reveal className="mt-14">
           <Link
             to="/collections/$category"
-            params={{ category: category.slug }}
+            params={{ category: safeCategory.slug }}
             className="group relative block overflow-hidden rounded-3xl border border-current/10"
           >
             <div data-col-clip className="relative aspect-[16/10] overflow-hidden md:aspect-[21/9]">
               <img
                 data-col-parallax
-                src={category.bannerImg}
-                alt={category.bannerAlt}
+                src={safeCategory.bannerImg}
+                alt={safeCategory.bannerAlt}
                 loading="lazy"
                 className="h-[115%] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
@@ -124,15 +158,15 @@ function CategorySection({ category }: { category: CategoryCollection }) {
               <div className="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-end sm:p-10">
                 <div>
                   <p className="font-nav text-[11px] font-semibold tracking-[0.26em] text-[#EAE4DA]/80 uppercase">
-                    {category.products.length} Curated{" "}
-                    {category.products.length === 1 ? "Piece" : "Pieces"}
+                    {safeCategory.products.length} Curated{" "}
+                    {safeCategory.products.length === 1 ? "Piece" : "Pieces"}
                   </p>
                   <h3 className="mt-1 font-display text-3xl text-[#F6F3ED] sm:text-4xl">
-                    {category.name} Collection
+                    {safeCategory.name}
                   </h3>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#F6F3ED]/30 bg-[#25221E]/65 px-5 py-2.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase backdrop-blur-sm transition-colors group-hover:border-[#A47C54] group-hover:bg-[#A47C54]">
-                  <span>Open {category.name} Page</span>
+                  <span>View Collection</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </div>
@@ -140,17 +174,16 @@ function CategorySection({ category }: { category: CategoryCollection }) {
           </Link>
         </div>
 
-        {/* Alternating Product Grid & Horizontal Furniture Showcase */}
-        {category.layout === "horizontal" ? (
-          <HorizontalGallery products={category.products} dark={theme.dark} />
+        {safeCategory.layout === "horizontal" ? (
+          <HorizontalGallery products={safeCategory.products} dark={theme.dark} />
         ) : (
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {category.products.map((product, idx) => (
+            {safeCategory.products.map((product, idx) => (
               <ProductCard
                 key={product.slug}
                 product={product}
                 dark={theme.dark}
-                className={idx === 1 && category.products.length >= 3 ? "lg:mt-10" : ""}
+                className={idx === 1 && safeCategory.products.length >= 3 ? "lg:mt-10" : ""}
               />
             ))}
           </div>
@@ -163,6 +196,21 @@ function CategorySection({ category }: { category: CategoryCollection }) {
 export function CollectionSections() {
   return (
     <>
+      <div className="border-t border-[#DDD4C7] bg-[#EFE8DC]/55 py-16 text-center text-[#351B0B]">
+        <div data-col-reveal className="mx-auto max-w-3xl px-6">
+          <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#9A7148] uppercase">
+            CURATED PRODUCT CATALOG
+          </p>
+          <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">
+            Explore Signature Furniture Categories
+          </h2>
+          <p className="mt-3 font-nav text-sm leading-relaxed text-[#5C5349] sm:text-base">
+            Browse made-to-order chairs, tables, modular kitchens, workspace systems, and fitted
+            wardrobes alongside our core architectural services above.
+          </p>
+        </div>
+      </div>
+
       {CATEGORIES.map((category) => (
         <CategorySection key={category.slug} category={category} />
       ))}
@@ -170,33 +218,34 @@ export function CollectionSections() {
       {/* Bespoke Showroom Consultation Closing Band */}
       <section className="border-t border-[#DDD4C7] bg-[#F6F3ED] py-24 sm:py-28">
         <div data-col-reveal className="mx-auto max-w-4xl px-6 text-center">
-          <p className="font-nav text-xs font-semibold tracking-[0.32em] text-[#A47C54] uppercase">
+          <p className="font-nav text-xs font-semibold tracking-[0.32em] text-[#9A7148] uppercase">
             BESPOKE CONSULTATION
           </p>
-          <h2 className="mt-4 font-display text-4xl leading-tight text-[#25221E] sm:text-5xl md:text-6xl">
-            Tailored Dimensions, Woods &amp; Fabrics for Your Space.
+          <h2 className="mt-4 font-display text-4xl leading-tight text-[#351B0B] sm:text-5xl md:text-6xl">
+            Tailored Dimensions, Woods &amp; Profiles for Your Space.
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-[#82796E] md:text-lg">
-            Every collection piece can be customized to your room proportions and material palette.
-            Visit our Keshod showroom or speak directly with our design team.
+          <p className="mx-auto mt-5 max-w-2xl font-nav text-base leading-relaxed text-[#5C5349] md:text-lg">
+            Every PVC cabinet, aluminium door, CNC partition, and custom piece is fabricated to
+            your exact site measurements. Visit our Manjalpur, Vadodara workshop or chat with our
+            team.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              search={{ product: "Custom Furniture Consultation" }}
-              className="inline-flex items-center gap-2.5 bg-[#25221E] px-8 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors duration-300 hover:bg-[#A47C54]"
+              search={{ product: "Custom Furniture & Fabrication Consultation" }}
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#351B0B] px-8 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#FAF7F2] uppercase transition-colors duration-300 hover:bg-[#6B4935]"
             >
               <span>Request Custom Quote</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
-              href={whatsappLink(`${BRAND_NAME} Collections`)}
+              href={whatsappLink(`${BRAND_NAME} Services`)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2.5 border border-[#25221E] px-8 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#25221E] uppercase transition-colors duration-300 hover:bg-[#25221E] hover:text-[#F6F3ED]"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#351B0B] px-8 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#351B0B] uppercase transition-colors duration-300 hover:bg-[#351B0B] hover:text-[#FAF7F2]"
             >
+              <MessageCircle className="h-4 w-4 text-[#9A7148]" />
               <span>Chat on WhatsApp</span>
-              <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
         </div>

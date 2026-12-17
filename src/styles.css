@@ -314,7 +314,7 @@ body {
     transition: opacity 0.6s;
   }
 }
-.homepage-hero .bedroom-hover-layer {
+.homepage-hero .hero-hover-layer {
   transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -332,7 +332,7 @@ body {
     transform: scale(1.045);
     filter: brightness(1.04) saturate(1.05);
   }
-  .homepage-hero:hover .bedroom-hover-layer {
+  .homepage-hero:hover .hero-hover-layer {
     transform: scale(1.025);
   }
 }
@@ -341,7 +341,7 @@ body {
   .photo-hover-layer,
   .hover-fx::before,
   .hover-fx::after,
-  .homepage-hero .bedroom-hover-layer {
+  .homepage-hero .hero-hover-layer {
     transition: none;
   }
 }

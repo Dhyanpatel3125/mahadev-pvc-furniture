@@ -17,14 +17,14 @@ export const Route = createFileRoute("/collections/$category")({
       meta: [
         {
           title: cat
-            ? `${cat.name} — MAHADEV P.V.C FURNITURE, Keshod`
-            : "Collection Not Found — MAHADEV P.V.C FURNITURE",
+            ? `${cat.name} — MAHADEV P.V.C. FURNITURE, Vadodara`
+            : "Collection Not Found — MAHADEV P.V.C. FURNITURE",
         },
         {
           name: "description",
           content:
             cat?.description ??
-            "Explore luxury handcrafted furniture collections at MAHADEV P.V.C FURNITURE.",
+            "Explore luxury handcrafted furniture collections at MAHADEV P.V.C. FURNITURE in Manjalpur, Vadodara.",
         },
       ],
     };
@@ -49,7 +49,7 @@ function CategoryDetailPage() {
           </p>
           <h1 className="mt-4 font-display text-5xl">Category not found</h1>
           <p className="mt-4 font-sans text-base text-[#82796E]">
-            The collection you requested isn&apos;t available. Browse all 6 furniture collections
+            The collection you requested isn&apos;t available. Browse all 5 furniture collections
             below.
           </p>
           <Link

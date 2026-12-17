@@ -1,7 +1,21 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { CATEGORIES } from "@/lib/catalog";
-import { ADDRESS, BRAND_LOGO, BRAND_NAME, EMAIL, MAPS_URL, PHONE, PHONE_HREF, whatsappLink } from "@/lib/site";
+import {
+  ADDRESS,
+  BRAND_LOGO,
+  BRAND_NAME,
+  EMAIL,
+  MAPS_URL,
+  OWNER_NAME,
+  PHONE,
+  PHONE_HREF,
+  PROFILE_PARTNER,
+  SERVICES,
+  TAGLINE_PRIMARY,
+  TAGLINE_SECONDARY,
+  whatsappLink,
+} from "@/lib/site";
 
 export function Footer() {
   return (
@@ -14,13 +28,21 @@ export function Footer() {
               alt={BRAND_NAME}
               className="h-12 w-12 shrink-0 rounded-lg bg-[#F7EFE7] object-contain shadow-xs ring-1 ring-[#D99A28]/70"
             />
-            <p className="font-display text-xl tracking-wide text-[#F7F4EF] sm:text-2xl">
-              {BRAND_NAME}
-            </p>
+            <div>
+              <p className="font-display text-xl tracking-wide text-[#F7F4EF] sm:text-2xl">
+                {BRAND_NAME}
+              </p>
+              <p className="mt-0.5 text-[11px] tracking-[0.18em] text-[#C5A46D] uppercase">
+                {TAGLINE_PRIMARY}
+              </p>
+            </div>
           </Link>
-          <p className="mt-6 max-w-sm font-sans text-sm leading-relaxed text-[#D8C7B1]">
-            CNC partitions, PVC furniture, aluminium doors, wooden doors, and modular wooden
-            kitchens crafted with precision in Keshod, Gujarat.
+          <p className="mt-5 max-w-sm font-sans text-sm leading-relaxed text-[#D8C7B1]">
+            {TAGLINE_SECONDARY}. Owned by {OWNER_NAME} in Manjalpur, Vadodara.
+          </p>
+          <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#C5A46D]/40 bg-[#332E29] px-3 py-1 font-sans text-[11px] tracking-[0.14em] text-[#F7F4EF] uppercase">
+            <BadgeCheck className="h-3.5 w-3.5 text-[#C5A46D]" />
+            <span>Featuring {PROFILE_PARTNER}</span>
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -94,10 +116,21 @@ export function Footer() {
 
         <div className="font-sans text-sm lg:col-span-3">
           <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#C5A46D] uppercase">
-            COLLECTIONS
+            SERVICES &amp; COLLECTIONS
           </p>
-          <ul className="space-y-2.5 text-[#D8C7B1]">
-            {CATEGORIES.map((c) => (
+          <ul className="space-y-2 text-[#D8C7B1]">
+            {SERVICES.slice(0, 5).map((s) => (
+              <li key={s.name}>
+                <Link
+                  to="/"
+                  hash="services"
+                  className="link-underline transition-colors hover:text-[#F7F4EF]"
+                >
+                  {s.name}
+                </Link>
+              </li>
+            ))}
+            {CATEGORIES.slice(0, 3).map((c) => (
               <li key={c.slug}>
                 <Link
                   to="/collections/$category"
@@ -148,7 +181,7 @@ export function Footer() {
       <div className="border-t border-[#40342A] bg-[#211F1C] py-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 text-center text-xs text-[#A79E92] sm:flex-row">
           <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
-          <p className="tracking-widest uppercase">Keshod, Gujarat, India</p>
+          <p className="tracking-widest uppercase">Manjalpur, Vadodara, Gujarat, India</p>
         </div>
       </div>
     </footer>

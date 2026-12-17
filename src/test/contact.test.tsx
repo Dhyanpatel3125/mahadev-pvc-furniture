@@ -69,7 +69,7 @@ describe("Contact page form & studio info", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Send Enquiry/i }));
     expect(openSpy).toHaveBeenCalledTimes(1);
-    expect(openSpy.mock.calls[0]?.[0]).toContain("wa.me/919408584557");
+    expect(openSpy.mock.calls[0]?.[0]).toContain("wa.me/919998752458");
     expect(openSpy.mock.calls[0]?.[0]).toContain("aarav%40example.com");
     openSpy.mockRestore();
   });

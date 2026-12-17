@@ -9,19 +9,18 @@ import {
   HOMEPAGE_FEATURED_LINKS,
 } from "@/lib/catalog";
 
-describe("6 Furniture Categories & Zero-Sofa Integrity", () => {
-  it("defines the 6 required furniture categories and excludes sofas completely", () => {
+describe("5 Furniture Categories & Zero-Sofa / Zero-Bed Integrity", () => {
+  it("defines the 5 required furniture categories and excludes sofas and beds completely", () => {
     expect(CATEGORIES.map((c) => c.name)).toEqual([
       "Chair Collection",
       "Table Collection",
       "Kitchen Furniture",
       "Office Furniture",
-      "Bed Collection",
       "Home Interiors",
     ]);
 
-    const serialized = JSON.stringify(CATEGORIES).toLowerCase();
-    expect(serialized).not.toContain("sofa");
+    const serialized = JSON.stringify(CATEGORIES);
+    expect(serialized).not.toMatch(/\b(sofa|sofas|bed|beds|bedroom|bedrooms|bedside|headboard|mattress|daybed|nightstand)\b/i);
   });
 
   it("verifies every image file exists on disk in public/images", () => {

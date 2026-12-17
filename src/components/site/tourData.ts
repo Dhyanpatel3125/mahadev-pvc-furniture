@@ -8,7 +8,6 @@ export interface HotspotData {
     | "tables"
     | "kitchen-furniture"
     | "office-furniture"
-    | "beds"
     | "home-interiors";
   material: string;
   productSlug: string;
@@ -30,8 +29,8 @@ export const TOUR_SCENES: readonly TourSceneMeta[] = [
   { id: "kitchen", num: "05", label: "Modular Kitchen", progress: 0.48 },
   { id: "return-living", num: "06", label: "Return to Living Room", progress: 0.57 },
   { id: "staircase", num: "07", label: "Oak Staircase", progress: 0.67 },
-  { id: "bedroom-door", num: "08", label: "Bedroom Door", progress: 0.77 },
-  { id: "master-bedroom", num: "09", label: "Master Bedroom", progress: 0.87 },
+  { id: "suite-door", num: "08", label: "Private Suite Door", progress: 0.77 },
+  { id: "custom-interiors", num: "09", label: "Custom Home Interiors", progress: 0.87 },
   { id: "final-experience", num: "10", label: "Final Experience", progress: 0.99 },
 ] as const;
 
@@ -91,25 +90,25 @@ export const HERO_HOTSPOTS: Record<string, HotspotData> = {
     productSlug: "modular-fluted-kitchen-units",
     img: "/images/col-kitchen.jpg",
   },
-  "king-bed": {
-    id: "king-bed",
-    title: "King-Size Upholstered Sanctuary Bed",
+  "fluted-interiors": {
+    id: "fluted-interiors",
+    title: "Custom Fluted Wall Panels & Lounge",
     description:
-      "Solid walnut platform frame with vertical-channeled cream headboard and breathable layered beige linen bedding.",
-    category: "Bed Collection",
-    categorySlug: "beds",
-    material: "Cream upholstered headboard, walnut rails & woven linen",
-    productSlug: "king-size-sanctuary-bed",
-    img: "/images/luxury-bedroom.webp",
-  },
-  "bedroom-vanity": {
-    id: "bedroom-vanity",
-    title: "Walnut Dressing Console & Wardrobes",
-    description:
-      "Carved walnut vanity table paired with champagne gold mirror, cream ottoman, and full-height bedroom storage.",
+      "Full-height fluted walnut wall paneling paired with sculpted lounge chairs and Carrara marble center table.",
     category: "Home Interiors",
     categorySlug: "home-interiors",
-    material: "Solid walnut, champagne gold frame & cream linen",
+    material: "Fluted walnut wall paneling, marble & carved hardwood",
+    productSlug: "fluted-wall-panels-and-custom-interiors",
+    img: "/images/col-interior-foyer.jpg",
+  },
+  "wardrobe-vanity": {
+    id: "wardrobe-vanity",
+    title: "Fluted Walnut Wardrobes & Vanity",
+    description:
+      "Carved walnut dressing console paired with champagne gold mirror, velvet ottoman, and full-height storage wardrobes.",
+    category: "Home Interiors",
+    categorySlug: "home-interiors",
+    material: "Solid walnut, champagne gold frame & PVC/timber joinery",
     productSlug: "fluted-walnut-wardrobes-and-vanity",
     img: "/images/col-wardrobe-dressing.jpg",
   },

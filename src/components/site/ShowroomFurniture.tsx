@@ -605,7 +605,7 @@ export function ArchitecturalInteriorDetails({ textures }: { textures: ShowroomT
         textures={textures}
       />
 
-      {/* Master Bedroom Dual Sunlit Balcony Windows */}
+      {/* Upper Suite Dual Sunlit Balcony Windows */}
       <ArchitecturalDaylightWindow
         position={[-5.66, 3.36 + 2.25, -28.6]}
         rotationY={Math.PI / 2}
@@ -1195,9 +1195,9 @@ export function KitchenLuxuryFurniture({ textures }: { textures: ShowroomTexture
 }
 
 /**
- * UPGRADED MASTER BEDROOM SUITE (y_floor = 3.36)
+ * UPGRADED UPPER INTERIOR SUITE (y_floor = 3.36, ZERO BEDS)
  */
-export function BedroomLuxuryFurniture({ textures }: { textures: ShowroomTextures }) {
+export function UpperSuiteLuxuryFurniture({ textures }: { textures: ShowroomTextures }) {
   return (
     <group>
       <BeveledPanel
@@ -1212,11 +1212,11 @@ export function BedroomLuxuryFurniture({ textures }: { textures: ShowroomTexture
         <meshStandardMaterial map={textures.rug} roughness={0.96} />
       </BeveledPanel>
 
-      {/* Warm Walnut Bedside Tables (ClassicNightstand_01) + Sculpted Lamps flanking the Bedroom Suite */}
+      {/* Warm Walnut Side Tables + Sculpted Lamps */}
       {[-2.55, 2.55].map((nx) => (
         <group key={nx} position={[nx, 0, -36.5]}>
           <GLTFModel
-            url="/models/ClassicNightstand_01/ClassicNightstand_01_1k.gltf"
+            url="/models/side_table_01/side_table_01_1k.gltf"
             targetHeight={0.64}
             materialPresets={{ "*": { kind: "warmWood", hex: "#7C4E32", lift: 1.85 } }}
           />
@@ -1224,7 +1224,7 @@ export function BedroomLuxuryFurniture({ textures }: { textures: ShowroomTexture
         </group>
       ))}
 
-      {/* Bedroom Storage Cabinetry (authentic Poly Haven Walnut Credenza & Tall Oak Wardrobe Drawer Unit) */}
+      {/* Suite Storage Cabinetry (authentic Poly Haven Walnut Credenza & Tall Oak Wardrobe Drawer Unit) */}
       <group position={[5.0, 0, -31.8]} rotation={[0, -Math.PI / 2, 0]}>
         <GLTFModel
           url="/models/drawer_cabinet/drawer_cabinet_1k.gltf"
@@ -1317,7 +1317,6 @@ const PRELOAD_URLS = [
   "/models/side_table_01/side_table_01_1k.gltf",
   "/models/side_table_tall_01/side_table_tall_01_1k.gltf",
   "/models/ClassicConsole_01/ClassicConsole_01_1k.gltf",
-  "/models/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
   "/models/modern_wooden_cabinet/modern_wooden_cabinet_1k.gltf",
   "/models/painted_wooden_cabinet/painted_wooden_cabinet_1k.gltf",
   "/models/drawer_cabinet/drawer_cabinet_1k.gltf",
