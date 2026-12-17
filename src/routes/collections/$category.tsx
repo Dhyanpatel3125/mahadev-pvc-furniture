@@ -44,17 +44,17 @@ function CategoryDetailPage() {
       <div className="min-h-screen bg-[#F6F3ED] text-[#25221E]">
         <Navbar />
         <main className="mx-auto flex max-w-3xl flex-col items-center px-6 pt-44 pb-32 text-center">
-          <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#A47C54] uppercase">
+          <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
             COLLECTIONS
           </p>
           <h1 className="mt-4 font-display text-5xl">Category not found</h1>
-          <p className="mt-4 font-sans text-base text-[#82796E]">
+          <p className="mt-4 font-sans text-base text-[#5C5349]">
             The collection you requested isn&apos;t available. Browse all 5 furniture collections
             below.
           </p>
           <Link
             to="/collections"
-            className="mt-8 inline-flex items-center gap-2 bg-[#25221E] px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors hover:bg-[#A47C54]"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#2F4E37] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#233B29]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>View All Collections</span>
@@ -99,12 +99,12 @@ function CategoryDetailPage() {
             <div data-col-hero-text className="max-w-3xl text-[#F6F3ED]">
               <Link
                 to="/collections"
-                className="inline-flex items-center gap-2 font-nav text-xs font-semibold tracking-[0.26em] text-[#EAE4DA]/85 uppercase transition-colors hover:text-[#A47C54]"
+                className="inline-flex items-center gap-2 font-nav text-xs font-semibold tracking-[0.26em] text-[#EAE4DA]/90 uppercase transition-colors hover:text-[#B8D0BC]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                <span>All Collections</span>
+                <span>All Services &amp; Collections</span>
               </Link>
-              <p className="mt-5 font-nav text-xs font-semibold tracking-[0.32em] text-[#A47C54] uppercase">
+              <p className="mt-5 font-nav text-xs font-semibold tracking-[0.32em] text-[#B8D0BC] uppercase">
                 {category.number} — {category.name}
               </p>
               <h1 className="mt-3 font-display text-4xl leading-[1.06] sm:text-6xl md:text-7xl">
@@ -117,7 +117,7 @@ function CategoryDetailPage() {
                 <Link
                   to="/contact"
                   search={{ product: category.name }}
-                  className="inline-flex items-center gap-2.5 bg-[#F6F3ED] px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#25221E] uppercase transition-colors hover:bg-[#A47C54] hover:text-[#F6F3ED]"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#FAF7F2] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#25221E] uppercase transition-colors hover:bg-[#2F4E37] hover:text-[#FFFFFF]"
                 >
                   <span>Enquire About {category.name}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -126,7 +126,7 @@ function CategoryDetailPage() {
                   href={whatsappLink(category.name)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 border border-[#F6F3ED]/60 bg-[#25221E]/45 px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase backdrop-blur-sm transition-colors hover:bg-[#F6F3ED] hover:text-[#25221E]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#F6F3ED]/60 bg-[#25221E]/55 px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase backdrop-blur-sm transition-colors hover:bg-[#F6F3ED] hover:text-[#25221E]"
                 >
                   <span>WhatsApp Enquiry</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -151,8 +151,8 @@ function CategoryDetailPage() {
                   params={{ category: c.slug }}
                   className={`shrink-0 rounded-full px-4 py-2 font-nav text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors ${
                     active
-                      ? "bg-[#25221E] text-[#F6F3ED]"
-                      : "text-[#82796E] hover:bg-[#EAE4DA] hover:text-[#25221E]"
+                      ? "bg-[#2F4E37] text-[#FFFFFF]"
+                      : "text-[#5C5349] hover:bg-[#E9EFE9] hover:text-[#2F4E37]"
                   }`}
                 >
                   {c.number} {c.name}
@@ -169,12 +169,12 @@ function CategoryDetailPage() {
             className="flex flex-col justify-between gap-4 md:flex-row md:items-end"
           >
             <div>
-              <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#A47C54] uppercase">
+              <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#2F4E37] uppercase">
                 {category.subtitle}
               </p>
               <h2 className="mt-3 font-display text-4xl sm:text-5xl">{category.name} Showcase</h2>
             </div>
-            <p className="max-w-md font-sans text-sm leading-relaxed text-[#82796E]">
+            <p className="max-w-md font-sans text-sm leading-relaxed text-[#5C5349]">
               Click any piece below to view larger photography, gallery details, and direct studio
               enquiry options.
             </p>
@@ -189,7 +189,7 @@ function CategoryDetailPage() {
           {/* Horizontal Related Gallery if category has 3+ pieces */}
           {category.products.length >= 3 && (
             <div className="mt-24 border-t border-[#DDD4C7] pt-16">
-              <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#A47C54] uppercase">
+              <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#2F4E37] uppercase">
                 GALLERY STRIP
               </p>
               <h3 className="mt-3 font-display text-3xl sm:text-4xl">

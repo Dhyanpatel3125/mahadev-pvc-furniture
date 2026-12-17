@@ -253,14 +253,14 @@ function GalleryPage() {
         <section className="mx-auto max-w-7xl px-6 pt-36 pb-12 sm:pt-40">
           <div data-col-reveal className="grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <p className="font-nav text-xs font-semibold tracking-[0.32em] text-[#A47C54] uppercase">
+              <p className="font-nav text-xs font-semibold tracking-[0.32em] text-[#2F4E37] uppercase">
                 INTERIOR PHOTOGRAPHY GALLERY
               </p>
               <h1 className="mt-4 font-display text-4xl leading-[1.06] sm:text-6xl md:text-7xl">
                 Curated Spaces &amp; Craftsmanship.
               </h1>
             </div>
-            <p className="font-sans text-base leading-relaxed text-[#6D645A] lg:col-span-4">
+            <p className="font-sans text-base leading-relaxed text-[#5C5349] lg:col-span-4">
               Explore modular kitchens, PVC cabinetry, CNC partitions, aluminium doors, dining
               spaces, and custom interior craftsmanship from {BRAND_NAME} in Manjalpur, Vadodara.
             </p>
@@ -280,8 +280,8 @@ function GalleryPage() {
                   }}
                   className={`rounded-full px-5 py-2.5 font-nav text-xs font-semibold tracking-[0.18em] uppercase transition-colors ${
                     active
-                      ? "bg-[#25221E] text-[#F6F3ED]"
-                      : "bg-[#EAE4DA]/70 text-[#6D645A] hover:bg-[#EAE4DA] hover:text-[#25221E]"
+                      ? "bg-[#2F4E37] text-[#FFFFFF]"
+                      : "bg-[#EFE8DC] text-[#5C5349] hover:bg-[#E9EFE9] hover:text-[#2F4E37]"
                   }`}
                 >
                   {cat}
@@ -297,7 +297,7 @@ function GalleryPage() {
             {filtered.map((photo, index) => (
               <figure
                 key={photo.id}
-                className="group break-inside-avoid overflow-hidden rounded-2xl border border-[#E3DBCE] bg-[#FAF8F3] p-3 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(37,34,30,0.22)]"
+                className="group break-inside-avoid overflow-hidden rounded-2xl border border-[#E2DACD] bg-[#FFFFFF] p-3 transition-all duration-500 hover:-translate-y-1 hover:border-[#3A5A40]/45 hover:shadow-[0_24px_48px_-24px_rgba(47,78,55,0.16)]"
               >
                 <button
                   type="button"
@@ -311,14 +311,14 @@ function GalleryPage() {
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
-                  <span className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#25221E]/75 px-3.5 py-1.5 font-nav text-[10px] font-semibold tracking-[0.18em] text-[#F6F3ED] uppercase opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#2F4E37]/90 px-3.5 py-1.5 font-nav text-[10px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
                     <Expand className="h-3 w-3" />
                     <span>View</span>
                   </span>
                 </button>
                 <figcaption className="flex items-baseline justify-between gap-4 px-1.5 pt-4 pb-1.5">
                   <div>
-                    <p className="font-nav text-[10px] font-semibold tracking-[0.22em] text-[#A47C54] uppercase">
+                    <p className="font-nav text-[10px] font-semibold tracking-[0.22em] text-[#2F4E37] uppercase">
                       {photo.category}
                     </p>
                     <p className="mt-1 font-display text-xl text-[#25221E]">{photo.title}</p>
@@ -326,7 +326,7 @@ function GalleryPage() {
                   {photo.linkTo && (
                     <Link
                       to={photo.linkTo}
-                      className="shrink-0 font-nav text-[11px] font-semibold tracking-[0.16em] text-[#6D645A] uppercase transition-colors hover:text-[#A47C54]"
+                      className="shrink-0 font-nav text-[11px] font-semibold tracking-[0.16em] text-[#5C5349] uppercase transition-colors hover:text-[#2F4E37]"
                     >
                       Explore →
                     </Link>
@@ -361,7 +361,7 @@ function GalleryPage() {
             >
               <div className="flex items-center justify-between border-b border-[#F6F3ED]/10 px-6 py-4">
                 <div>
-                  <p className="font-nav text-[10px] font-semibold tracking-[0.26em] text-[#A47C54] uppercase">
+                  <p className="font-nav text-[10px] font-semibold tracking-[0.26em] text-[#B8D0BC] uppercase">
                     {activePhoto.category}
                   </p>
                   <p className="font-display text-xl sm:text-2xl">{activePhoto.title}</p>
@@ -389,7 +389,7 @@ function GalleryPage() {
                       type="button"
                       onClick={() => stepLightbox(-1)}
                       aria-label="Previous gallery photo"
-                      className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F6F3ED]/30 bg-[#25221E]/75 text-[#F6F3ED] backdrop-blur-sm transition-colors hover:bg-[#A47C54]"
+                      className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F6F3ED]/30 bg-[#25221E]/75 text-[#F6F3ED] backdrop-blur-sm transition-colors hover:bg-[#2F4E37]"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -397,7 +397,7 @@ function GalleryPage() {
                       type="button"
                       onClick={() => stepLightbox(1)}
                       aria-label="Next gallery photo"
-                      className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F6F3ED]/30 bg-[#25221E]/75 text-[#F6F3ED] backdrop-blur-sm transition-colors hover:bg-[#A47C54]"
+                      className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F6F3ED]/30 bg-[#25221E]/75 text-[#F6F3ED] backdrop-blur-sm transition-colors hover:bg-[#2F4E37]"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
@@ -422,7 +422,7 @@ function GalleryPage() {
                     <Link
                       to={activePhoto.linkTo}
                       onClick={() => setLightboxIdx(null)}
-                      className="inline-flex items-center gap-2 bg-[#A47C54] px-5 py-2.5 font-nav text-xs font-semibold tracking-[0.18em] text-[#F6F3ED] uppercase transition-colors hover:bg-[#F6F3ED] hover:text-[#25221E]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#2F4E37] px-5 py-2.5 font-nav text-xs font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#FAF7F2] hover:text-[#25221E]"
                     >
                       <span>View Collection</span>
                       <ArrowRight className="h-3.5 w-3.5" />

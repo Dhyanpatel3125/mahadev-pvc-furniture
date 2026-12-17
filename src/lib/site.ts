@@ -75,8 +75,89 @@ export const SERVICES = [
   {
     name: "Custom Furniture Solutions",
     desc: "Made-to-measure dimensions, finishes, and turnkey fabrication solutions for homes, offices, and shops.",
-    img: "/images/service-wooden-kitchen.png",
+    img: "/images/service-wooden-kitchen-premium.jpg",
     iconKey: "custom",
+  },
+] as const;
+
+export interface ShowroomServiceItem {
+  id: string;
+  number: string;
+  name: string;
+  tagline: string;
+  desc: string;
+  img: string;
+  alt: string;
+  targetTo: "/collections";
+  targetHash: string;
+}
+
+export const SHOWROOM_SERVICES: readonly ShowroomServiceItem[] = [
+  {
+    id: "cnc-partition",
+    number: "01",
+    name: "CNC Partition",
+    tagline: "Custom Jaali & Screens",
+    desc: "Precision-carved CNC lattice dividers and softly backlit panels designed to define living halls, foyers, and dining thresholds.",
+    img: "/images/service-editorial-cnc.jpg",
+    alt: "Warm walnut full-height CNC laser-cut jali room divider partition",
+    targetTo: "/collections",
+    targetHash: "cnc-partitions",
+  },
+  {
+    id: "pvc-furniture-kitchen",
+    number: "02",
+    name: "PVC Furniture Kitchen",
+    tagline: "Waterproof KAKA PVC Profile",
+    desc: "Hygienic, termite-proof modular PVC kitchens and matte cream cabinetry crafted for lasting moisture resistance and clean lines.",
+    img: "/images/service-pvc-kitchen-editorial.jpg",
+    alt: "Waterproof cream and beige modular PVC kitchen with LED lighting",
+    targetTo: "/collections",
+    targetHash: "pvc-modular-kitchen",
+  },
+  {
+    id: "aluminium-door",
+    number: "03",
+    name: "Aluminium Door",
+    tagline: "Slim Glazed Profiles",
+    desc: "Architectural anodized and powder-coated aluminium doors offering crisp sightlines, smooth gliding hardware, and lasting durability.",
+    img: "/images/service-editorial-aluminium-door.jpg",
+    alt: "Slim dark-bronze aluminium sliding glass door opening to courtyard",
+    targetTo: "/collections",
+    targetHash: "aluminium-doors-windows",
+  },
+  {
+    id: "wooden-door",
+    number: "04",
+    name: "Wooden Door",
+    tagline: "Flush & Brass-Inlaid Entryways",
+    desc: "Bespoke laminated and solid timber doors featuring fine metallic inlay channels, solid frames, and smooth architectural finishes.",
+    img: "/images/service-editorial-doors.jpg",
+    alt: "Tall walnut laminated flush interior door with brass inlay details",
+    targetTo: "/collections",
+    targetHash: "pvc-flush-doors",
+  },
+  {
+    id: "wooden-kitchen-modern",
+    number: "05",
+    name: "Wooden Kitchen – Modern Design",
+    tagline: "Streamlined Fluted Cabinetry",
+    desc: "Contemporary wooden modular kitchens combining clean handleless walnut cabinetry, concealed storage, and warm stone counters.",
+    img: "/images/col-kitchen.jpg",
+    alt: "Modern fluted walnut wooden modular kitchen island with warm lighting",
+    targetTo: "/collections",
+    targetHash: "pvc-modular-kitchen",
+  },
+  {
+    id: "wooden-kitchen-premium",
+    number: "06",
+    name: "Wooden Kitchen – Premium Design",
+    tagline: "Flagship Villa Architecture",
+    desc: "Signature bespoke wooden kitchens featuring rich seasoned walnut veneer, brass channels, veined marble islands, and ambient lighting.",
+    img: "/images/service-wooden-kitchen-premium.jpg",
+    alt: "Luxury bespoke walnut wooden kitchen with marble waterfall island",
+    targetTo: "/collections",
+    targetHash: "kitchen-furniture",
   },
 ] as const;
 

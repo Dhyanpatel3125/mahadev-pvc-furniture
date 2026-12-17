@@ -94,7 +94,7 @@ describe("Steps 1–3: Complete 10-Scene 3D House Exterior & Interior Walkthroug
     render(<Navbar />);
 
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "Collections" })).toHaveAttribute("href", "/collections");
+    expect(screen.getByRole("link", { name: "Services" })).toHaveAttribute("href", "/collections");
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
     expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/gallery");
     expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");

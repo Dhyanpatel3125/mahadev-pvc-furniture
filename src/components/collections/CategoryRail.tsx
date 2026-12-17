@@ -58,18 +58,18 @@ export function CategoryRail() {
               key={chapter.id}
               href={`#${chapter.id}`}
               className={`relative shrink-0 rounded-full px-3.5 py-2 font-nav text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors ${
-                isActive ? "text-[#FAF7F2]" : "text-[#6E655B] hover:text-[#351B0B]"
+                isActive ? "text-[#FFFFFF]" : "text-[#5C5349] hover:text-[#2F4E37]"
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="collections-active-pill"
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-[#351B0B]"
+                  className="absolute inset-0 rounded-full bg-[#2F4E37]"
                 />
               )}
               <span className="relative z-10 flex items-center gap-1.5">
-                <span className={isActive ? "text-[#D8B684]" : "text-[#9A7148]"}>
+                <span className={isActive ? "text-[#CFE2D2]" : "text-[#2F4E37]"}>
                   {chapter.number}
                 </span>
                 <span>{chapter.label}</span>

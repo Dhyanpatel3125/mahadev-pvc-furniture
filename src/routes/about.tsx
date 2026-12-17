@@ -81,7 +81,7 @@ function AboutPage() {
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-6">
             <div data-col-hero-text className="max-w-3xl text-[#F6F3ED]">
-              <p className="font-nav text-xs font-semibold tracking-[0.34em] text-[#A47C54] uppercase">
+              <p className="font-nav text-xs font-semibold tracking-[0.34em] text-[#B8D0BC] uppercase">
                 ABOUT {BRAND_NAME}
               </p>
               <h1 className="mt-4 font-display text-4xl leading-[1.06] sm:text-6xl md:text-7xl">
@@ -112,19 +112,19 @@ function AboutPage() {
             </div>
 
             <div data-col-reveal className="lg:col-span-6">
-              <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#A47C54] uppercase">
+              <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
                 BRAND PHILOSOPHY
               </p>
               <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
                 Thoughtful Proportions. Honest Materials.
               </h2>
-              <p className="mt-6 font-sans text-base leading-relaxed text-[#5D554C] md:text-lg">
+              <p className="mt-6 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
                 {BRAND_NAME} is owned and led by {OWNER_NAME} at {ADDRESS} We specialize in
                 waterproof PVC furniture, PVC modular kitchens, aluminium doors and windows,
                 wooden furniture, CNC partitions, and steel railing fabrication using quality{" "}
                 {PROFILE_PARTNER} materials.
               </p>
-              <p className="mt-4 font-sans text-base leading-relaxed text-[#5D554C] md:text-lg">
+              <p className="mt-4 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
                 {TAGLINE_SECONDARY} — tailored to residential homes, kitchens, and commercial
                 interiors across Vadodara.
               </p>
@@ -132,14 +132,14 @@ function AboutPage() {
               <div className="mt-9 flex flex-wrap gap-4">
                 <Link
                   to="/collections"
-                  className="inline-flex items-center gap-2.5 bg-[#25221E] px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors hover:bg-[#A47C54]"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#2F4E37] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#233B29]"
                 >
-                  <span>Explore Collections</span>
+                  <span>Explore Services</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/gallery"
-                  className="inline-flex items-center gap-2.5 border border-[#25221E] px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#25221E] uppercase transition-colors hover:bg-[#25221E] hover:text-[#F6F3ED]"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-[#2F4E37] bg-[#FFFFFF] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#2F4E37] uppercase transition-colors hover:bg-[#2F4E37] hover:text-[#FFFFFF]"
                 >
                   <span>View Interior Gallery</span>
                 </Link>
@@ -149,10 +149,10 @@ function AboutPage() {
         </section>
 
         {/* Quality & Craftsmanship Four Pillars */}
-        <section className="border-y border-[#DDD4C7] bg-[#EAE4DA]/70 py-24 sm:py-28">
+        <section className="border-y border-[#E2DACD] bg-[#EFE8DC]/70 py-24 sm:py-28">
           <div className="mx-auto max-w-7xl px-6">
             <div data-col-reveal className="max-w-2xl">
-              <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#A47C54] uppercase">
+              <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
                 QUALITY &amp; DESIGN
               </p>
               <h2 className="mt-4 font-display text-4xl sm:text-5xl">
@@ -165,14 +165,14 @@ function AboutPage() {
                 <article
                   key={p.title}
                   data-col-reveal
-                  className="group rounded-2xl border border-[#DDD4C7] bg-[#FAF8F3] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#A47C54]/60 hover:shadow-[0_24px_48px_-24px_rgba(37,34,30,0.2)]"
+                  className="group rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#3A5A40]/55 hover:shadow-[0_24px_48px_-24px_rgba(47,78,55,0.16)]"
                 >
                   <p.icon
                     strokeWidth={1.3}
-                    className="h-9 w-9 text-[#A47C54] transition-transform duration-500 group-hover:-translate-y-1"
+                    className="h-9 w-9 text-[#2F4E37] transition-transform duration-500 group-hover:-translate-y-1"
                   />
                   <h3 className="mt-7 font-display text-2xl text-[#25221E]">{p.title}</h3>
-                  <p className="mt-3 font-sans text-sm leading-relaxed text-[#6D645A]">{p.text}</p>
+                  <p className="mt-3 font-sans text-sm leading-relaxed text-[#5C5349]">{p.text}</p>
                 </article>
               ))}
             </div>
@@ -183,13 +183,13 @@ function AboutPage() {
         <section className="bg-[#28231E] py-24 text-[#F6F3ED] sm:py-32">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12 lg:gap-16">
             <div data-col-reveal className="lg:col-span-5">
-              <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#A47C54] uppercase">
+              <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#B8D0BC] uppercase">
                 CUSTOM FURNITURE SOLUTIONS
               </p>
               <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
                 Tailored to Your Room &amp; Lifestyle.
               </h2>
-              <p className="mt-6 font-sans text-base leading-relaxed text-[#C6BEB2] md:text-lg">
+              <p className="mt-6 font-sans text-base leading-relaxed text-[#D8C7B1] md:text-lg">
                 Every home and commercial interior carries its own proportions. Our studio offers
                 bespoke sizing, timber finish matching, and upholstery fabric selection—alongside
                 dedicated support for bulk residential and office orders.
@@ -198,7 +198,7 @@ function AboutPage() {
                 <Link
                   to="/contact"
                   search={{ product: "Custom Furniture Solution" }}
-                  className="inline-flex items-center gap-2.5 bg-[#F6F3ED] px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#25221E] uppercase transition-colors hover:bg-[#A47C54] hover:text-[#F6F3ED]"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#FAF7F2] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#25221E] uppercase transition-colors hover:bg-[#2F4E37] hover:text-[#FFFFFF]"
                 >
                   <span>Start a Custom Order</span>
                   <ArrowRight className="h-4 w-4" />
@@ -207,7 +207,7 @@ function AboutPage() {
                   href={whatsappLink("Custom Furniture Consultation")}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 border border-[#F6F3ED]/50 px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors hover:bg-[#F6F3ED] hover:text-[#25221E]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#F6F3ED]/50 px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors hover:bg-[#F6F3ED] hover:text-[#25221E]"
                 >
                   <span>WhatsApp Us</span>
                   <ArrowUpRight className="h-4 w-4" />

@@ -52,19 +52,19 @@ const THEME_STYLES: Record<
   }
 > = {
   ivory: {
-    section: "bg-[#F6F3ED] text-[#351B0B]",
-    heading: "text-[#351B0B]",
+    section: "bg-[#F6F3ED] text-[#292724]",
+    heading: "text-[#292724]",
     lead: "text-[#5C5349]",
-    num: "text-[#351B0B]/[0.06]",
-    btn: "border-[#351B0B] bg-[#351B0B] text-[#FAF7F2] hover:bg-[#6B4935] hover:border-[#6B4935]",
+    num: "text-[#292724]/[0.06]",
+    btn: "border-[#2F4E37] bg-[#2F4E37] text-[#FFFFFF] hover:bg-[#233B29] hover:border-[#233B29]",
     dark: false,
   },
   beige: {
-    section: "bg-[#EFE8DC]/65 text-[#351B0B]",
-    heading: "text-[#351B0B]",
+    section: "bg-[#EFE8DC]/65 text-[#292724]",
+    heading: "text-[#292724]",
     lead: "text-[#5C5349]",
-    num: "text-[#351B0B]/[0.06]",
-    btn: "border-[#351B0B] bg-[#351B0B] text-[#FAF7F2] hover:bg-[#6B4935] hover:border-[#6B4935]",
+    num: "text-[#292724]/[0.06]",
+    btn: "border-[#2F4E37] bg-[#2F4E37] text-[#FFFFFF] hover:bg-[#233B29] hover:border-[#233B29]",
     dark: false,
   },
   walnut: {
@@ -72,7 +72,7 @@ const THEME_STYLES: Record<
     heading: "text-[#F7F4EF]",
     lead: "text-[#D8C7B1]",
     num: "text-[#F7F4EF]/[0.07]",
-    btn: "border-[#C5A46D] bg-[#C5A46D] text-[#292724] hover:bg-[#F7F4EF] hover:border-[#F7F4EF]",
+    btn: "border-[#FAF7F2] bg-[#FAF7F2] text-[#292724] hover:bg-[#2F4E37] hover:border-[#2F4E37] hover:text-[#FFFFFF]",
     dark: true,
   },
 };
@@ -98,7 +98,11 @@ function CategorySection({ category }: { category: CategoryCollection }) {
 
           <div data-col-reveal className="relative z-10 grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#9A7148] uppercase">
+              <p
+                className={`font-nav text-xs font-semibold tracking-[0.3em] uppercase ${
+                  theme.dark ? "text-[#B8D0BC]" : "text-[#2F4E37]"
+                }`}
+              >
                 {safeCategory.number} — {safeCategory.name}
               </p>
               <h2
@@ -106,7 +110,11 @@ function CategorySection({ category }: { category: CategoryCollection }) {
               >
                 {safeCategory.headline}
               </h2>
-              <p className="mt-2 font-nav text-xs font-medium tracking-[0.22em] text-[#9A7148] uppercase">
+              <p
+                className={`mt-2 font-nav text-xs font-medium tracking-[0.22em] uppercase ${
+                  theme.dark ? "text-[#D8C7B1]" : "text-[#5C5349]"
+                }`}
+              >
                 {safeCategory.subtitle}
               </p>
             </div>
@@ -130,7 +138,7 @@ function CategorySection({ category }: { category: CategoryCollection }) {
                   className={`link-underline inline-flex items-center gap-1.5 font-nav text-xs font-semibold tracking-[0.18em] uppercase ${theme.heading}`}
                 >
                   <span>Enquire</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#9A7148]" />
+                  <ArrowUpRight className={`h-3.5 w-3.5 ${theme.dark ? "text-[#B8D0BC]" : "text-[#2F4E37]"}`} />
                 </Link>
               </div>
             </div>
@@ -165,7 +173,7 @@ function CategorySection({ category }: { category: CategoryCollection }) {
                     {safeCategory.name}
                   </h3>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#F6F3ED]/30 bg-[#25221E]/65 px-5 py-2.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase backdrop-blur-sm transition-colors group-hover:border-[#A47C54] group-hover:bg-[#A47C54]">
+                <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#F6F3ED]/30 bg-[#25221E]/75 px-5 py-2.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase backdrop-blur-sm transition-colors group-hover:border-[#2F4E37] group-hover:bg-[#2F4E37]">
                   <span>View Collection</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
@@ -196,9 +204,9 @@ function CategorySection({ category }: { category: CategoryCollection }) {
 export function CollectionSections() {
   return (
     <>
-      <div className="border-t border-[#DDD4C7] bg-[#EFE8DC]/55 py-16 text-center text-[#351B0B]">
+      <div className="border-t border-[#DDD4C7] bg-[#EFE8DC]/55 py-16 text-center text-[#292724]">
         <div data-col-reveal className="mx-auto max-w-3xl px-6">
-          <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#9A7148] uppercase">
+          <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
             CURATED PRODUCT CATALOG
           </p>
           <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">
@@ -218,10 +226,10 @@ export function CollectionSections() {
       {/* Bespoke Showroom Consultation Closing Band */}
       <section className="border-t border-[#DDD4C7] bg-[#F6F3ED] py-24 sm:py-28">
         <div data-col-reveal className="mx-auto max-w-4xl px-6 text-center">
-          <p className="font-nav text-xs font-semibold tracking-[0.32em] text-[#9A7148] uppercase">
+          <p className="font-nav text-xs font-semibold tracking-[0.32em] text-[#2F4E37] uppercase">
             BESPOKE CONSULTATION
           </p>
-          <h2 className="mt-4 font-display text-4xl leading-tight text-[#351B0B] sm:text-5xl md:text-6xl">
+          <h2 className="mt-4 font-display text-4xl leading-tight text-[#292724] sm:text-5xl md:text-6xl">
             Tailored Dimensions, Woods &amp; Profiles for Your Space.
           </h2>
           <p className="mx-auto mt-5 max-w-2xl font-nav text-base leading-relaxed text-[#5C5349] md:text-lg">
@@ -233,7 +241,7 @@ export function CollectionSections() {
             <Link
               to="/contact"
               search={{ product: "Custom Furniture & Fabrication Consultation" }}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#351B0B] px-8 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#FAF7F2] uppercase transition-colors duration-300 hover:bg-[#6B4935]"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#2F4E37] px-8 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-colors duration-300 hover:bg-[#233B29]"
             >
               <span>Request Custom Quote</span>
               <ArrowRight className="h-4 w-4" />
@@ -242,9 +250,9 @@ export function CollectionSections() {
               href={whatsappLink(`${BRAND_NAME} Services`)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#351B0B] px-8 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#351B0B] uppercase transition-colors duration-300 hover:bg-[#351B0B] hover:text-[#FAF7F2]"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#2F4E37] bg-[#FFFFFF] px-8 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#2F4E37] uppercase transition-colors duration-300 hover:bg-[#2F4E37] hover:text-[#FFFFFF]"
             >
-              <MessageCircle className="h-4 w-4 text-[#9A7148]" />
+              <MessageCircle className="h-4 w-4" />
               <span>Chat on WhatsApp</span>
             </a>
           </div>

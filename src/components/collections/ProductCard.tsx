@@ -24,13 +24,15 @@ export function ProductCard({
   className = "",
 }: ProductCardProps) {
   const cardSurface = dark
-    ? "border-[#4E4237] bg-[#362E27] text-[#F7F4EF] hover:border-[#C5A46D]/65 hover:shadow-[0_28px_56px_-24px_rgba(0,0,0,0.55)]"
-    : "border-[#D8C7B1]/70 bg-[#FCFBF8] text-[#292724] hover:border-[#C5A46D] hover:shadow-[0_28px_56px_-24px_rgba(41,39,36,0.2)]";
+    ? "border-[#4E4237] bg-[#362E27] text-[#F7F4EF] hover:border-[#A8C5AC]/65 hover:shadow-[0_28px_56px_-24px_rgba(0,0,0,0.55)]"
+    : "border-[#DFD6C7] bg-[#FFFFFF] text-[#292724] hover:border-[#3A5A40]/55 hover:shadow-[0_28px_56px_-24px_rgba(47,78,55,0.16)]";
 
-  const mutedCls = dark ? "text-[#D8C7B1]" : "text-[#6E655B]";
+  const mutedCls = dark ? "text-[#D8C7B1]" : "text-[#5C5349]";
+  const eyebrowCls = dark ? "text-[#B8D0BC]" : "text-[#2F4E37]";
+  const subTagCls = dark ? "text-[#D8C7B1]" : "text-[#5C5349]";
   const tagBg = dark
-    ? "border-[#5B4D40] bg-[#29231D] text-[#D8C7B1]"
-    : "border-[#D8C7B1] bg-[#F7F4EF] text-[#6B4935]";
+    ? "border-[#5B4D40] bg-[#29231D] text-[#E5E0D8]"
+    : "border-[#C7D6C8] bg-[#EFF4EF] text-[#2F4E37]";
 
   return (
     <article
@@ -57,10 +59,10 @@ export function ProductCard({
 
       <div className="flex flex-1 flex-col px-1 pt-5 pb-1">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-sans text-[11px] font-medium tracking-[0.22em] text-[#C5A46D] uppercase">
+          <p className={`font-nav text-[11px] font-semibold tracking-[0.2em] uppercase ${eyebrowCls}`}>
             {product.categoryName}
           </p>
-          <span className="font-sans text-[11px] text-[#6B4935]/80 dark:text-[#D8C7B1]">
+          <span className={`font-nav text-[11px] font-medium ${subTagCls}`}>
             {product.tagline}
           </span>
         </div>
@@ -90,10 +92,12 @@ export function ProductCard({
 
         <div className="mt-auto pt-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-current/10 pt-4">
-            <Link
+              <Link
               to="/products/$slug"
               params={{ slug: product.slug }}
-              className="inline-flex items-center gap-1.5 font-sans text-xs font-medium tracking-[0.16em] uppercase transition-colors duration-300 hover:text-[#C5A46D]"
+              className={`inline-flex items-center gap-1.5 font-nav text-xs font-semibold tracking-[0.16em] uppercase transition-colors duration-300 ${
+                dark ? "text-[#F7F4EF] hover:text-[#B8D0BC]" : "text-[#292724] hover:text-[#2F4E37]"
+              }`}
             >
               <span>View Details</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -103,8 +107,8 @@ export function ProductCard({
               href={whatsappLink(product.name)}
               target="_blank"
               rel="noreferrer"
-              className={`inline-flex items-center gap-1 font-sans text-xs font-medium tracking-[0.14em] uppercase transition-colors duration-300 ${
-                dark ? "text-[#C5A46D] hover:text-[#F7F4EF]" : "text-[#6B4935] hover:text-[#C5A46D]"
+              className={`inline-flex items-center gap-1 font-nav text-xs font-semibold tracking-[0.14em] uppercase transition-colors duration-300 ${
+                dark ? "text-[#B8D0BC] hover:text-[#F7F4EF]" : "text-[#2F4E37] hover:text-[#233B29]"
               }`}
             >
               <span>Enquire on WhatsApp</span>

@@ -32,7 +32,7 @@ export function Footer() {
               <p className="font-display text-xl tracking-wide text-[#F7F4EF] sm:text-2xl">
                 {BRAND_NAME}
               </p>
-              <p className="mt-0.5 text-[11px] tracking-[0.18em] text-[#C5A46D] uppercase">
+              <p className="mt-0.5 text-[11px] tracking-[0.18em] text-[#B8D0BC] uppercase">
                 {TAGLINE_PRIMARY}
               </p>
             </div>
@@ -40,8 +40,8 @@ export function Footer() {
           <p className="mt-5 max-w-sm font-sans text-sm leading-relaxed text-[#D8C7B1]">
             {TAGLINE_SECONDARY}. Owned by {OWNER_NAME} in Manjalpur, Vadodara.
           </p>
-          <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#C5A46D]/40 bg-[#332E29] px-3 py-1 font-sans text-[11px] tracking-[0.14em] text-[#F7F4EF] uppercase">
-            <BadgeCheck className="h-3.5 w-3.5 text-[#C5A46D]" />
+          <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#B8D0BC]/40 bg-[#332E29] px-3 py-1 font-sans text-[11px] tracking-[0.14em] text-[#F7F4EF] uppercase">
+            <BadgeCheck className="h-3.5 w-3.5 text-[#B8D0BC]" />
             <span>Featuring {PROFILE_PARTNER}</span>
           </p>
 
@@ -50,7 +50,7 @@ export function Footer() {
               href={whatsappLink()}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-[#C5A46D] bg-[#6B4935] px-5 py-2.5 font-sans text-xs font-medium tracking-[0.18em] text-[#F7F4EF] uppercase transition-colors hover:bg-[#C5A46D] hover:text-[#292724]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#2F4E37] bg-[#2F4E37] px-5 py-2.5 font-sans text-xs font-medium tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#EDF2ED] hover:text-[#292724]"
             >
               <span>WhatsApp Enquiry</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -61,7 +61,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#49423B] text-[#D8C7B1] transition-colors hover:border-[#C5A46D] hover:text-[#C5A46D]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#49423B] text-[#D8C7B1] transition-colors hover:border-[#B8D0BC] hover:text-[#B8D0BC]"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -70,7 +70,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#49423B] text-[#D8C7B1] transition-colors hover:border-[#C5A46D] hover:text-[#C5A46D]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#49423B] text-[#D8C7B1] transition-colors hover:border-[#B8D0BC] hover:text-[#B8D0BC]"
               >
                 <Facebook className="h-4 w-4" />
               </a>
@@ -79,7 +79,7 @@ export function Footer() {
         </div>
 
         <div className="font-sans text-sm lg:col-span-2">
-          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#C5A46D] uppercase">
+          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#B8D0BC] uppercase">
             QUICK LINKS
           </p>
           <ul className="space-y-3 text-[#D8C7B1]">
@@ -98,7 +98,7 @@ export function Footer() {
                 to="/collections"
                 className="link-underline transition-colors hover:text-[#F7F4EF]"
               >
-                Collections
+                Services
               </Link>
             </li>
             <li>
@@ -115,7 +115,7 @@ export function Footer() {
         </div>
 
         <div className="font-sans text-sm lg:col-span-3">
-          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#C5A46D] uppercase">
+          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#B8D0BC] uppercase">
             SERVICES &amp; COLLECTIONS
           </p>
           <ul className="space-y-2 text-[#D8C7B1]">
@@ -145,32 +145,32 @@ export function Footer() {
         </div>
 
         <div className="font-sans text-sm text-[#D8C7B1] lg:col-span-3">
-          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#C5A46D] uppercase">
+          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#B8D0BC] uppercase">
             VISIT SHOWROOM
           </p>
           <p className="flex items-start gap-3 leading-relaxed">
-            <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#C5A46D]" />
+            <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#B8D0BC]" />
             <span>{ADDRESS}</span>
           </p>
           <a
             href={PHONE_HREF}
             className="mt-4 flex items-center gap-3 transition-colors hover:text-[#F7F4EF]"
           >
-            <Phone className="h-4 w-4 shrink-0 text-[#C5A46D]" />
+            <Phone className="h-4 w-4 shrink-0 text-[#B8D0BC]" />
             <span>{PHONE}</span>
           </a>
           <a
             href={`mailto:${EMAIL}`}
             className="mt-3.5 flex items-center gap-3 break-all transition-colors hover:text-[#F7F4EF]"
           >
-            <Mail className="h-4 w-4 shrink-0 text-[#C5A46D]" />
+            <Mail className="h-4 w-4 shrink-0 text-[#B8D0BC]" />
             <span>{EMAIL}</span>
           </a>
           <a
             href={MAPS_URL}
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.18em] text-[#F7F4EF] uppercase transition-colors hover:text-[#C5A46D]"
+            className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.18em] text-[#F7F4EF] uppercase transition-colors hover:text-[#B8D0BC]"
           >
             <span>Google Maps Directions</span>
             <ArrowUpRight className="h-3.5 w-3.5" />

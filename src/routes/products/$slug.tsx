@@ -45,17 +45,17 @@ function ProductDetailsPage() {
       <div className="min-h-screen bg-[#F6F3ED] text-[#25221E]">
         <Navbar />
         <main className="mx-auto flex max-w-3xl flex-col items-center px-6 pt-44 pb-32 text-center">
-          <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#A47C54] uppercase">
+          <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
             PRODUCT SHOWCASE
           </p>
           <h1 className="mt-4 font-display text-5xl">Piece not found</h1>
-          <p className="mt-4 font-sans text-base text-[#82796E]">
+          <p className="mt-4 font-sans text-base text-[#5C5349]">
             The furniture piece you&apos;re looking for could not be found. Browse our collections
             to explore available designs.
           </p>
           <Link
             to="/collections"
-            className="mt-8 inline-flex items-center gap-2 bg-[#25221E] px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors hover:bg-[#A47C54]"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#2F4E37] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#233B29]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Collections</span>
@@ -84,25 +84,25 @@ function ProductDetailsPage() {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-10 flex flex-wrap items-center gap-2 font-nav text-xs tracking-[0.18em] text-[#82796E] uppercase"
+          className="mb-10 flex flex-wrap items-center gap-2 font-nav text-xs tracking-[0.18em] text-[#5C5349] uppercase"
         >
-          <Link to="/" className="transition-colors hover:text-[#25221E]">
+          <Link to="/" className="transition-colors hover:text-[#2F4E37]">
             Home
           </Link>
           <span>/</span>
-          <Link to="/collections" className="transition-colors hover:text-[#25221E]">
-            Collections
+          <Link to="/collections" className="transition-colors hover:text-[#2F4E37]">
+            Services &amp; Collections
           </Link>
           <span>/</span>
           <Link
             to="/collections/$category"
             params={{ category: product.categorySlug }}
-            className="transition-colors hover:text-[#25221E]"
+            className="transition-colors hover:text-[#2F4E37]"
           >
             {product.categoryName}
           </Link>
           <span>/</span>
-          <span className="text-[#25221E]">{product.name}</span>
+          <span className="font-semibold text-[#25221E]">{product.name}</span>
         </nav>
 
         {/* Main Product Presentation */}
@@ -138,8 +138,8 @@ function ProductDetailsPage() {
                       aria-label={`View gallery photo ${i + 1} for ${product.name}`}
                       className={`group overflow-hidden rounded-xl border p-1.5 transition-all ${
                         selected
-                          ? "border-[#25221E] bg-[#EAE4DA] ring-1 ring-[#25221E]"
-                          : "border-[#E0D7C8] bg-[#FAF8F3] opacity-75 hover:opacity-100"
+                          ? "border-[#2F4E37] bg-[#E9EFE9] ring-1 ring-[#2F4E37]"
+                          : "border-[#E0D7C8] bg-[#FFFFFF] opacity-80 hover:opacity-100"
                       }`}
                     >
                       <div className="aspect-[4/3] overflow-hidden rounded-lg">
@@ -159,7 +159,7 @@ function ProductDetailsPage() {
 
           {/* Right: Editorial Details & Direct Enquiry */}
           <div className="lg:col-span-5 lg:sticky lg:top-32">
-            <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#A47C54] uppercase">
+            <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#2F4E37] uppercase">
               {product.categoryName} • {product.tagline}
             </p>
 
@@ -167,14 +167,14 @@ function ProductDetailsPage() {
               {product.name}
             </h1>
 
-            <p className="mt-6 font-sans text-base leading-relaxed text-[#585149] md:text-lg">
+            <p className="mt-6 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
               {product.description}
             </p>
 
             {/* Available Materials & Finishes (only shown when provided) */}
             {product.materials && product.materials.length > 0 && (
-              <div className="mt-8 rounded-2xl border border-[#DDD4C7] bg-[#FAF8F3] p-6">
-                <p className="font-nav text-[11px] font-semibold tracking-[0.24em] text-[#A47C54] uppercase">
+              <div className="mt-8 rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-6">
+                <p className="font-nav text-[11px] font-semibold tracking-[0.24em] text-[#2F4E37] uppercase">
                   Materials &amp; Finishes
                 </p>
                 <ul className="mt-4 space-y-2.5">
@@ -183,7 +183,7 @@ function ProductDetailsPage() {
                       key={mat}
                       className="flex items-center gap-3 font-sans text-sm text-[#25221E]"
                     >
-                      <Check className="h-4 w-4 shrink-0 text-[#A47C54]" />
+                      <Check className="h-4 w-4 shrink-0 text-[#2F4E37]" />
                       <span>{mat}</span>
                     </li>
                   ))}
@@ -191,11 +191,11 @@ function ProductDetailsPage() {
               </div>
             )}
 
-            <div className="mt-6 rounded-2xl border border-[#E3DBCE] bg-[#EAE4DA]/65 p-6">
+            <div className="mt-6 rounded-2xl border border-[#DFD6C7] bg-[#EFE8DC]/70 p-6">
               <p className="font-nav text-[11px] font-semibold tracking-[0.22em] text-[#25221E] uppercase">
                 Custom Sizing &amp; Consultation
               </p>
-              <p className="mt-2 font-sans text-sm leading-relaxed text-[#6D645A]">
+              <p className="mt-2 font-sans text-sm leading-relaxed text-[#5C5349]">
                 {product.customizationNote}
               </p>
             </div>
@@ -204,7 +204,7 @@ function ProductDetailsPage() {
               <Link
                 to="/contact"
                 search={{ product: product.name }}
-                className="inline-flex flex-1 items-center justify-center gap-2.5 bg-[#25221E] px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors duration-300 hover:bg-[#A47C54]"
+                className="inline-flex flex-1 items-center justify-center gap-2.5 rounded-full bg-[#2F4E37] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-colors duration-300 hover:bg-[#233B29]"
               >
                 <span>Enquire Now</span>
                 <ArrowRight className="h-4 w-4" />
@@ -213,7 +213,7 @@ function ProductDetailsPage() {
                 href={whatsappLink(product.name)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2.5 border border-[#25221E] px-7 py-4 font-nav text-xs font-semibold tracking-[0.2em] text-[#25221E] uppercase transition-colors duration-300 hover:bg-[#25221E] hover:text-[#F6F3ED]"
+                className="inline-flex flex-1 items-center justify-center gap-2.5 rounded-full border border-[#2F4E37] bg-[#FFFFFF] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#2F4E37] uppercase transition-colors duration-300 hover:bg-[#2F4E37] hover:text-[#FFFFFF]"
               >
                 <span>WhatsApp Enquiry</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -227,7 +227,7 @@ function ProductDetailsPage() {
           <section className="mt-28 border-t border-[#DDD4C7] pt-16">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#A47C54] uppercase">
+                <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#2F4E37] uppercase">
                   CONTINUE EXPLORING
                 </p>
                 <h2 className="mt-3 font-display text-3xl sm:text-4xl">

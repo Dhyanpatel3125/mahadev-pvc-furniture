@@ -46,7 +46,7 @@ function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const input =
-    "mt-1 w-full border-b border-[#CFC5B6] bg-transparent py-3 font-sans text-base text-[#25221E] outline-hidden transition-colors focus:border-[#25221E]";
+    "mt-1 w-full border-b border-[#CFC5B6] bg-transparent py-3 font-sans text-base text-[#25221E] placeholder:text-[#7D7469] outline-hidden transition-colors focus:border-[#2F4E37]";
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -78,34 +78,34 @@ function Contact() {
         <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left: Location, Contact Information & Direct WhatsApp */}
           <div className="lg:col-span-5">
-            <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#A47C54] uppercase">
+            <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
               CONTACT &amp; SHOWROOM
             </p>
             <h1 className="mt-4 font-display text-4xl leading-[1.08] sm:text-6xl">
               Let&apos;s talk furniture.
             </h1>
-            <p className="mt-6 font-sans text-base leading-relaxed text-[#6D645A] md:text-lg">
+            <p className="mt-6 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
               Reach out to {OWNER_NAME} at {BRAND_NAME} ({TAGLINE_PRIMARY}) in Manjalpur, Vadodara
               for measurements, estimates, and custom furniture or fabrication orders.
             </p>
 
             <div className="mt-10 space-y-4 font-sans text-sm sm:text-base">
               <p className="flex items-start gap-3.5">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#A47C54]" />
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#2F4E37]" />
                 <span>{ADDRESS}</span>
               </p>
               <a
                 href={PHONE_HREF}
-                className="flex items-center gap-3.5 transition-colors hover:text-[#A47C54]"
+                className="flex items-center gap-3.5 transition-colors hover:text-[#2F4E37]"
               >
-                <Phone className="h-5 w-5 shrink-0 text-[#A47C54]" />
+                <Phone className="h-5 w-5 shrink-0 text-[#2F4E37]" />
                 <span>{PHONE}</span>
               </a>
               <a
                 href={`mailto:${EMAIL}`}
-                className="flex items-center gap-3.5 break-all transition-colors hover:text-[#A47C54]"
+                className="flex items-center gap-3.5 break-all transition-colors hover:text-[#2F4E37]"
               >
-                <Mail className="h-5 w-5 shrink-0 text-[#A47C54]" />
+                <Mail className="h-5 w-5 shrink-0 text-[#2F4E37]" />
                 <span>{EMAIL}</span>
               </a>
             </div>
@@ -113,7 +113,7 @@ function Contact() {
             <div className="mt-9 flex flex-wrap gap-3.5">
               <a
                 href={PHONE_HREF}
-                className="inline-flex items-center gap-2 bg-[#6B4935] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors hover:bg-[#25221E]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#2F4E37] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#233B29]"
               >
                 <Phone className="h-4 w-4" />
                 <span>Call Now</span>
@@ -122,7 +122,7 @@ function Contact() {
                 href={whatsappLink(product)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25221E] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#F6F3ED] uppercase transition-colors hover:bg-[#A47C54]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25221E] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#2F4E37]"
               >
                 <span>WhatsApp</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -131,7 +131,7 @@ function Contact() {
                 href={MAPS_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 border border-[#25221E] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#25221E] uppercase transition-colors hover:bg-[#25221E] hover:text-[#F6F3ED]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#2F4E37] bg-[#FFFFFF] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#2F4E37] uppercase transition-colors hover:bg-[#2F4E37] hover:text-[#FFFFFF]"
               >
                 <span>Google Maps Directions</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -154,10 +154,10 @@ function Contact() {
           <form
             onSubmit={submit}
             noValidate
-            className="space-y-7 rounded-3xl border border-[#E0D7C8] bg-[#FAF8F3] p-8 shadow-[0_28px_60px_-28px_rgba(37,34,30,0.2)] sm:p-12 lg:col-span-7"
+            className="space-y-7 rounded-3xl border border-[#DFD6C7] bg-[#FFFFFF] p-8 shadow-[0_28px_60px_-28px_rgba(37,34,30,0.14)] sm:p-12 lg:col-span-7"
           >
             <div>
-              <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#A47C54] uppercase">
+              <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#2F4E37] uppercase">
                 ENQUIRY FORM
               </p>
               <h2 className="mt-2 font-display text-3xl text-[#25221E]">
@@ -166,7 +166,7 @@ function Contact() {
             </div>
 
             <div className="grid gap-7 sm:grid-cols-2">
-              <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#6D645A] uppercase">
+              <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#5C5349] uppercase">
                 Your Name
                 <input
                   name="name"
@@ -182,7 +182,7 @@ function Contact() {
                 )}
               </label>
 
-              <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#6D645A] uppercase">
+              <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#5C5349] uppercase">
                 Email Address
                 <input
                   name="email"
@@ -199,7 +199,7 @@ function Contact() {
               </label>
             </div>
 
-            <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#6D645A] uppercase">
+            <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#5C5349] uppercase">
               Phone Number
               <input
                 name="phone"
@@ -215,7 +215,7 @@ function Contact() {
               )}
             </label>
 
-            <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#6D645A] uppercase">
+            <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#5C5349] uppercase">
               Message
               <textarea
                 name="message"
@@ -233,7 +233,7 @@ function Contact() {
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-3 bg-[#25221E] py-4 font-nav text-xs font-semibold tracking-[0.22em] text-[#F6F3ED] uppercase transition-colors duration-300 hover:bg-[#A47C54]"
+              className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#2F4E37] py-4 font-nav text-xs font-semibold tracking-[0.22em] text-[#FFFFFF] uppercase transition-colors duration-300 hover:bg-[#233B29]"
             >
               <span>Send Enquiry</span>
               <ArrowRight className="h-4 w-4" />

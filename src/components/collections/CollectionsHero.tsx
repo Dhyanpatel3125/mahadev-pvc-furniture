@@ -21,20 +21,20 @@ export function CollectionsHero() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-[420px] w-[420px] rounded-full bg-[#E8DEC9]/45 blur-3xl"
+        className="pointer-events-none absolute top-0 right-0 h-[420px] w-[420px] rounded-full bg-[#DCE7DC]/45 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
           <div data-col-hero-text className="lg:col-span-6">
-            <p className="inline-flex items-center gap-2 font-nav text-[11px] font-semibold tracking-[0.32em] text-[#9A7148] uppercase">
-              <Sparkles className="h-3.5 w-3.5 text-[#A47C54]" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#C7D6C8] bg-[#E9EFE9] px-3.5 py-1 font-nav text-[11px] font-semibold tracking-[0.24em] text-[#2F4E37] uppercase">
+              <Sparkles className="h-3.5 w-3.5 text-[#2F4E37]" />
               <span>
                 {BRAND_NAME} • {TAGLINE_PRIMARY}
               </span>
             </p>
 
-            <h1 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight text-[#351B0B] sm:text-6xl lg:text-[4.25rem]">
+            <h1 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight text-[#292724] sm:text-6xl lg:text-[4.25rem]">
               Services &amp; Curated Architecture
             </h1>
 
@@ -48,7 +48,7 @@ export function CollectionsHero() {
               <button
                 type="button"
                 onClick={scrollToServices}
-                className="group inline-flex items-center gap-3 rounded-full bg-[#351B0B] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#FAF7F2] uppercase transition-colors duration-300 hover:bg-[#6B4935]"
+                className="group inline-flex items-center gap-3 rounded-full bg-[#2F4E37] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-colors duration-300 hover:bg-[#233B29]"
               >
                 <span>Explore 9 Services</span>
                 <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -57,17 +57,17 @@ export function CollectionsHero() {
               <Link
                 to="/contact"
                 search={{ product: "Services & Collections Consultation" }}
-                className="inline-flex items-center gap-2 rounded-full border border-[#C9B7A0] bg-[#FAF7F2] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#351B0B] uppercase transition-colors duration-300 hover:border-[#351B0B] hover:bg-[#EFE8DC]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#2F4E37] bg-[#FFFFFF] px-7 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#2F4E37] uppercase transition-colors duration-300 hover:bg-[#2F4E37] hover:text-[#FFFFFF]"
               >
                 <span>Enquire</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#9A7148]" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
 
               <a
                 href={whatsappLink("Furniture & Fabrication Services")}
                 target="_blank"
                 rel="noreferrer"
-                className="link-underline px-2 py-2 font-nav text-xs font-semibold tracking-[0.18em] text-[#9A7148] uppercase transition-colors hover:text-[#351B0B]"
+                className="link-underline px-2 py-2 font-nav text-xs font-semibold tracking-[0.18em] text-[#2F4E37] uppercase transition-colors hover:text-[#233B29]"
               >
                 WhatsApp Studio
               </a>
@@ -75,20 +75,20 @@ export function CollectionsHero() {
 
             <div className="mt-10 grid grid-cols-3 gap-6 border-t border-[#DDD4C7] pt-7">
               <div>
-                <p className="font-display text-2xl text-[#351B0B] sm:text-3xl">09</p>
-                <p className="mt-1 font-nav text-[11px] font-medium tracking-[0.16em] text-[#6E655B] uppercase">
+                <p className="font-display text-2xl text-[#292724] sm:text-3xl">09</p>
+                <p className="mt-1 font-nav text-[11px] font-medium tracking-[0.16em] text-[#5C5349] uppercase">
                   Core Services
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl text-[#351B0B] sm:text-3xl">05</p>
-                <p className="mt-1 font-nav text-[11px] font-medium tracking-[0.16em] text-[#6E655B] uppercase">
+                <p className="font-display text-2xl text-[#292724] sm:text-3xl">05</p>
+                <p className="mt-1 font-nav text-[11px] font-medium tracking-[0.16em] text-[#5C5349] uppercase">
                   Collections
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl text-[#351B0B] sm:text-3xl">Custom</p>
-                <p className="mt-1 font-nav text-[11px] font-medium tracking-[0.16em] text-[#6E655B] uppercase">
+                <p className="font-display text-2xl text-[#292724] sm:text-3xl">Custom</p>
+                <p className="mt-1 font-nav text-[11px] font-medium tracking-[0.16em] text-[#5C5349] uppercase">
                   Manjalpur Craft
                 </p>
               </div>
@@ -96,7 +96,7 @@ export function CollectionsHero() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-[#DDD4C7] bg-[#FAF7F2] p-3.5 shadow-[0_30px_70px_-34px_rgba(53,27,11,0.22)] sm:p-4">
+            <div className="rounded-3xl border border-[#DDD4C7] bg-[#FFFFFF] p-3.5 shadow-[0_30px_70px_-34px_rgba(47,78,55,0.18)] sm:p-4">
               <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE2D6]">
                 <img
                   data-col-hero-img
@@ -106,10 +106,10 @@ export function CollectionsHero() {
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-3.5 pb-1">
-                <p className="font-nav text-[11px] font-semibold tracking-[0.22em] text-[#9A7148] uppercase">
+                <p className="font-nav text-[11px] font-semibold tracking-[0.22em] text-[#2F4E37] uppercase">
                   Bespoke Kitchens, Doors &amp; Modular Interiors
                 </p>
-                <p className="font-nav text-[11px] tracking-[0.16em] text-[#6E655B] uppercase">
+                <p className="font-nav text-[11px] tracking-[0.16em] text-[#5C5349] uppercase">
                   Vadodara, Gujarat
                 </p>
               </div>

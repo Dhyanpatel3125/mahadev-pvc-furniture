@@ -4,21 +4,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
-  CookingPot,
-  DoorClosed,
-  DoorOpen,
   Gem,
   Hammer,
   HeartHandshake,
-  Home,
-  Layers,
-  LayoutGrid,
   Mail,
   MapPin,
-  PanelTop,
   Phone,
   Ruler,
-  Wrench,
 } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -44,7 +36,7 @@ import {
   PHONE,
   PHONE_HREF,
   PROFILE_PARTNER,
-  SERVICES,
+  SHOWROOM_SERVICES,
   TAGLINE_PRIMARY,
   TAGLINE_SECONDARY,
   WHATSAPP_NUMBER,
@@ -72,10 +64,10 @@ export const Route = createFileRoute("/")({
 });
 
 const btnDark =
-  "inline-flex items-center gap-2 bg-[#6B4935] px-7 py-4 font-sans text-xs font-medium tracking-[0.18em] text-[#F7F4EF] uppercase transition-all duration-300 hover:gap-3.5 hover:bg-[#292724]";
+  "inline-flex items-center gap-2 rounded-full bg-[#2F4E37] px-7 py-3.5 font-sans text-xs font-medium tracking-[0.18em] text-[#FFFFFF] uppercase transition-all duration-300 hover:gap-3.5 hover:bg-[#233B29]";
 const btnLine =
-  "inline-flex items-center gap-2 border border-[#292724] px-7 py-4 font-sans text-xs font-medium tracking-[0.18em] text-[#292724] uppercase transition-colors duration-300 hover:bg-[#292724] hover:text-[#F7F4EF]";
-const eyebrow = "font-sans text-xs font-medium tracking-[0.3em] text-[#C5A46D] uppercase";
+  "inline-flex items-center gap-2 rounded-full border border-[#2F4E37] bg-[#FFFFFF] px-7 py-3.5 font-sans text-xs font-medium tracking-[0.18em] text-[#2F4E37] uppercase transition-colors duration-300 hover:bg-[#2F4E37] hover:text-[#FFFFFF]";
+const eyebrow = "font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase";
 
 function Index() {
   const root = useRef<HTMLDivElement>(null);
@@ -136,19 +128,19 @@ function AboutSection() {
           furniture, and all fabrication works crafted for lasting durability and everyday comfort.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-[#D8C7B1] bg-[#FCFBF8] p-4">
-            <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#6B4935] uppercase">
+          <div className="rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4">
+            <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase">
               Proprietor
             </p>
             <p className="mt-1 font-display text-xl text-[#292724]">{OWNER_NAME}</p>
             <p className="mt-0.5 font-sans text-xs text-[#5C5349]">Manjalpur, Vadodara</p>
           </div>
-          <div className="rounded-2xl border border-[#D8C7B1] bg-[#FCFBF8] p-4">
-            <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#6B4935] uppercase">
+          <div className="rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4">
+            <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase">
               Profile Partner
             </p>
             <p className="mt-1 flex items-center gap-1.5 font-display text-xl text-[#292724]">
-              <BadgeCheck className="h-4 w-4 shrink-0 text-[#C5A46D]" />
+              <BadgeCheck className="h-4 w-4 shrink-0 text-[#2F4E37]" />
               <span>{PROFILE_PARTNER}</span>
             </p>
             <p className="mt-0.5 font-sans text-xs text-[#5C5349]">Waterproof PVC &amp; Hardware</p>
@@ -167,52 +159,40 @@ function AboutSection() {
   );
 }
 
-const SERVICE_ICONS = {
-  pvc: Layers,
-  kitchen: CookingPot,
-  "aluminium-furniture": PanelTop,
-  "aluminium-door": DoorOpen,
-  "wooden-furniture": Hammer,
-  cnc: LayoutGrid,
-  doors: DoorClosed,
-  steel: Wrench,
-  interior: Home,
-  custom: Ruler,
-} as const;
-
-/* 02. SERVICES SECTION (10 SERVICES) */
+/* 02. SERVICES SECTION (6 SHOWROOM SERVICES) */
 function ServicesSection() {
   return (
     <section
       id="services"
-      className="scroll-mt-20 border-t border-[#D99A28]/30 bg-[#F7EFE7] py-24 text-[#171717] sm:py-28"
+      className="scroll-mt-20 border-y border-[#E2DACD] bg-gradient-to-b from-[#FAF7F2] via-[#F7F4EF] to-[#EFE8DC]/70 py-24 text-[#292724] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-6">
         <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="font-sans text-xs font-semibold tracking-[0.3em] text-[#D99A28] uppercase">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#C7D6C8] bg-[#E9EFE9] px-3.5 py-1 font-nav text-[11px] font-semibold tracking-[0.24em] text-[#2F4E37] uppercase">
               {BRAND_NAME} • {TAGLINE_PRIMARY}
             </p>
-            <h2 className="mt-4 font-display text-4xl text-[#351B0B] sm:text-5xl md:text-6xl">
-              Our Services &amp; Fabrication Works
+            <h2 className="mt-4 font-display text-4xl text-[#292724] sm:text-5xl md:text-6xl">
+              Our Signature Services
             </h2>
-            <p className="mt-4 font-sans text-base text-[#351B0B]/80 md:text-lg">
-              {TAGLINE_SECONDARY} — featuring {PROFILE_PARTNER} materials in Manjalpur, Vadodara.
+            <p className="mt-4 font-nav text-base leading-relaxed text-[#5C5349] md:text-lg">
+              Architectural CNC partitions, waterproof PVC modular kitchens, precision aluminium
+              doors, and custom wooden interiors crafted with {PROFILE_PARTNER} in Vadodara.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a
               href={PHONE_HREF}
-              className="inline-flex shrink-0 items-center gap-2 border border-[#351B0B] px-6 py-4 font-sans text-xs font-semibold tracking-[0.18em] text-[#351B0B] uppercase transition-colors duration-300 hover:bg-[#351B0B] hover:text-[#F7EFE7]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#CFC6B8] bg-[#FFFFFF] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.18em] text-[#292724] uppercase transition-colors duration-300 hover:border-[#2F4E37] hover:text-[#2F4E37]"
             >
-              <Phone className="h-4 w-4" />
+              <Phone className="h-4 w-4 text-[#3A5A40]" />
               <span>Call Now</span>
             </a>
             <a
               href={whatsappLink("Furniture & Fabrication Services")}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 border border-[#351B0B] bg-[#351B0B] px-6 py-4 font-sans text-xs font-semibold tracking-[0.18em] text-[#F7EFE7] uppercase transition-colors duration-300 hover:border-[#D99A28] hover:bg-[#D99A28] hover:text-[#171717]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#2F4E37] bg-[#2F4E37] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors duration-300 hover:bg-[#233B29]"
             >
               <span>WhatsApp Enquiry</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -220,54 +200,52 @@ function ServicesSection() {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {SERVICES.map((service) => {
-            const Icon = SERVICE_ICONS[service.iconKey];
-            return (
-              <article
-                key={service.name}
-                data-reveal
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#D99A28]/35 bg-[#FFFFFF] p-4 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D99A28] hover:shadow-[0_24px_48px_-22px_rgba(53,27,11,0.28)]"
-              >
-                <div className="aspect-[4/5] overflow-hidden rounded-xl bg-[#F7EFE7]">
-                  <img
-                    src={service.img}
-                    alt={`${service.name} by ${BRAND_NAME}`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="mt-4 flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F7EFE7] text-[#D99A28] ring-1 ring-[#D99A28]/50 transition-colors duration-300 group-hover:bg-[#351B0B] group-hover:text-[#D99A28]">
-                    <Icon className="h-4 w-4" strokeWidth={1.8} />
+        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          {SHOWROOM_SERVICES.map((service) => (
+            <Link
+              key={service.id}
+              id={service.id}
+              to={service.targetTo}
+              hash={service.targetHash}
+              data-reveal
+              className="group flex scroll-mt-24 flex-col overflow-hidden rounded-3xl border border-[#E2DACD] bg-[#FFFFFF] p-4 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3A5A40]/45 hover:shadow-[0_28px_56px_-22px_rgba(47,78,55,0.16)] sm:p-5"
+            >
+              <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#EFE8DC]">
+                <img
+                  src={service.img}
+                  alt={service.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col px-1 pt-5 pb-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center rounded-full bg-[#EDF2ED] px-3 py-1 font-nav text-[10px] font-semibold tracking-[0.18em] text-[#2F4E37] uppercase">
+                    {service.tagline}
                   </span>
-                  <h3 className="font-sans text-sm font-bold tracking-[0.04em] text-[#351B0B]">
-                    {service.name}
-                  </h3>
+                  <span className="font-nav text-xs font-semibold tracking-[0.2em] text-[#9A8F82]">
+                    {service.number}
+                  </span>
                 </div>
-                <p className="mt-2.5 flex-1 font-sans text-sm leading-relaxed text-[#171717]/80">
+
+                <h3 className="mt-3 font-display text-2xl leading-snug text-[#292724] transition-colors duration-300 group-hover:text-[#2F4E37]">
+                  {service.name}
+                </h3>
+
+                <p className="mt-2.5 flex-1 font-nav text-sm leading-relaxed text-[#5C5349]">
                   {service.desc}
                 </p>
-                <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#D99A28]/25 pt-3 font-sans text-xs font-semibold tracking-[0.12em] uppercase">
-                  <Link
-                    to="/contact"
-                    search={{ product: service.name }}
-                    className="link-underline text-[#351B0B]"
-                  >
-                    Enquire
-                  </Link>
-                  <a
-                    href={whatsappLink(service.name)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link-underline text-[#D99A28]"
-                  >
-                    WhatsApp
-                  </a>
+
+                <div className="mt-5 border-t border-[#EEE8DD] pt-4">
+                  <span className="inline-flex w-full items-center justify-between gap-2 rounded-full bg-[#2F4E37] px-5 py-3 font-nav text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors duration-300 group-hover:bg-[#233B29]">
+                    <span>Explore Service</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
@@ -305,7 +283,7 @@ function CollectionsSection() {
               to="/collections/$category"
               params={{ category: c.slug }}
               data-reveal
-              className={`group block overflow-hidden rounded-2xl border border-[#D8C7B1] bg-[#FCFBF8] p-3.5 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#C5A46D] hover:shadow-[0_28px_56px_-24px_rgba(41,39,36,0.2)] ${
+              className={`group block overflow-hidden rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-3.5 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#3A5A40]/55 hover:shadow-[0_28px_56px_-24px_rgba(47,78,55,0.16)] ${
                 idx % 3 === 1 ? "lg:mt-8" : ""
               }`}
             >
@@ -318,12 +296,12 @@ function CollectionsSection() {
                 />
               </div>
               <div className="px-1.5 pt-5 pb-2">
-                <p className="font-sans text-[11px] font-medium tracking-[0.22em] text-[#C5A46D] uppercase">
+                <p className="font-nav text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase">
                   {c.number} • {c.subtitle}
                 </p>
                 <div className="mt-1.5 flex items-center justify-between gap-4">
                   <h3 className="font-display text-2xl sm:text-3xl">{c.name}</h3>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6B4935] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#2F4E37] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
                 <p className="mt-2 line-clamp-2 font-sans text-sm text-[#5C5349]">
                   {c.description}
@@ -393,7 +371,9 @@ function CraftsmanshipSection() {
     <section id="craftsmanship" className="bg-[#292724] py-28 text-[#F7F4EF]">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12 lg:gap-16">
         <div data-reveal className="lg:col-span-6">
-          <p className={eyebrow}>04 — OUR CRAFTSMANSHIP</p>
+          <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#B8D0BC] uppercase">
+            04 — OUR CRAFTSMANSHIP
+          </p>
           <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl md:text-6xl">
             Honest Timber, Stone &amp; Hand-Rubbed Finishes.
           </h2>
@@ -523,7 +503,7 @@ const reasons = [
 
 function WhyChooseUsSection() {
   return (
-    <section className="border-y border-[#D8C7B1]/60 bg-[#D8C7B1]/20">
+    <section className="border-y border-[#E2DACD] bg-[#EFE8DC]/55">
       <div className="mx-auto max-w-7xl px-6 pt-20 pb-8">
         <p className={eyebrow}>06 — WHY CHOOSE US</p>
         <h2 className="mt-3 font-display text-4xl sm:text-5xl">The {BRAND_NAME} Standard</h2>
@@ -533,11 +513,11 @@ function WhyChooseUsSection() {
           <div
             key={r.title}
             data-reveal
-            className="group border-[#D8C7B1]/60 px-6 py-12 transition-colors duration-500 hover:bg-[#FCFBF8] md:border-r last:border-r-0"
+            className="group border-[#DFD6C7] px-6 py-12 transition-colors duration-500 hover:bg-[#FFFFFF] md:border-r last:border-r-0"
           >
             <r.icon
               strokeWidth={1.25}
-              className="h-9 w-9 text-[#6B4935] transition-transform duration-500 group-hover:-translate-y-1"
+              className="h-9 w-9 text-[#2F4E37] transition-transform duration-500 group-hover:-translate-y-1"
             />
             <h3 className="mt-7 font-display text-2xl">{r.title}</h3>
             <p className="mt-3 font-sans text-sm leading-relaxed text-[#5C5349]">{r.text}</p>
@@ -609,7 +589,7 @@ const homeContactSchema = z.object({
 function HomeContactSection() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const inputCls =
-    "mt-1 w-full border-b border-[#D8C7B1] bg-transparent py-3 font-sans text-base text-[#292724] outline-hidden focus:border-[#6B4935] sm:text-sm";
+    "mt-1 w-full border-b border-[#CFC6B8] bg-transparent py-3 font-sans text-base text-[#292724] placeholder:text-[#7D7469] outline-hidden focus:border-[#2F4E37] sm:text-sm";
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -632,7 +612,7 @@ function HomeContactSection() {
   return (
     <section
       id="showroom"
-      className="scroll-mt-20 border-t border-[#D8C7B1]/60 bg-[#D8C7B1]/25 py-28"
+      className="scroll-mt-20 border-t border-[#E2DACD] bg-[#EFE8DC]/60 py-28"
     >
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
         <div data-reveal className="lg:col-span-5">
@@ -647,18 +627,18 @@ function HomeContactSection() {
 
           <div className="mt-8 space-y-4 font-sans text-sm">
             <p className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#6B4935]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2F4E37]" />
               <span>{ADDRESS}</span>
             </p>
-            <a href={PHONE_HREF} className="flex items-center gap-3 hover:text-[#6B4935]">
-              <Phone className="h-4 w-4 text-[#6B4935]" />
+            <a href={PHONE_HREF} className="flex items-center gap-3 hover:text-[#2F4E37]">
+              <Phone className="h-4 w-4 text-[#2F4E37]" />
               <span>{PHONE}</span>
             </a>
             <a
               href={`mailto:${EMAIL}`}
-              className="flex items-center gap-3 break-all hover:text-[#6B4935]"
+              className="flex items-center gap-3 break-all hover:text-[#2F4E37]"
             >
-              <Mail className="h-4 w-4 shrink-0 text-[#6B4935]" />
+              <Mail className="h-4 w-4 shrink-0 text-[#2F4E37]" />
               <span>{EMAIL}</span>
             </a>
           </div>
@@ -680,10 +660,10 @@ function HomeContactSection() {
           onSubmit={handleSubmit}
           noValidate
           data-reveal
-          className="space-y-6 rounded-3xl border border-[#D8C7B1] bg-[#FCFBF8] p-8 shadow-[0_28px_60px_-28px_rgba(41,39,36,0.18)] sm:p-10 lg:col-span-7"
+          className="space-y-6 rounded-3xl border border-[#DFD6C7] bg-[#FFFFFF] p-8 shadow-[0_28px_60px_-28px_rgba(41,39,36,0.14)] sm:p-10 lg:col-span-7"
         >
           <div className="grid gap-6 sm:grid-cols-2">
-            <label className="block font-sans text-xs font-medium tracking-[0.18em] text-[#6B4935] uppercase">
+            <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#2F4E37] uppercase">
               Name
               <input name="name" type="text" placeholder="Your full name" className={inputCls} />
               {errors["name"] && (
@@ -692,7 +672,7 @@ function HomeContactSection() {
                 </span>
               )}
             </label>
-            <label className="block font-sans text-xs font-medium tracking-[0.18em] text-[#6B4935] uppercase">
+            <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#2F4E37] uppercase">
               Email
               <input name="email" type="email" placeholder="you@example.com" className={inputCls} />
               {errors["email"] && (
@@ -702,7 +682,7 @@ function HomeContactSection() {
               )}
             </label>
           </div>
-          <label className="block font-sans text-xs font-medium tracking-[0.18em] text-[#6B4935] uppercase">
+          <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#2F4E37] uppercase">
             Phone
             <input name="phone" type="tel" placeholder="+91 98765 43210" className={inputCls} />
             {errors["phone"] && (
@@ -711,7 +691,7 @@ function HomeContactSection() {
               </span>
             )}
           </label>
-          <label className="block font-sans text-xs font-medium tracking-[0.18em] text-[#6B4935] uppercase">
+          <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#2F4E37] uppercase">
             Message
             <textarea
               name="message"
@@ -727,7 +707,7 @@ function HomeContactSection() {
           </label>
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2.5 bg-[#6B4935] py-4 font-sans text-xs font-medium tracking-[0.22em] text-[#F7F4EF] uppercase transition-colors hover:bg-[#292724]"
+            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#2F4E37] py-4 font-nav text-xs font-semibold tracking-[0.22em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#233B29]"
           >
             <span>Send Enquiry</span>
             <ArrowRight className="h-4 w-4" />
