@@ -4,13 +4,15 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import { RouteEffects } from "@/components/site/RouteEffects";
+import { SPLASH_SEEN_KEY, SplashScreen } from "@/components/site/SplashScreen";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -144,12 +146,43 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isHome = pathname === "/";
+  const [introComplete, setIntroComplete] = useState(false);
+
+  // Sync fast for repeat visits in the same browser session or deep sub-routes
+  useEffect(() => {
+    if (!isHome) {
+      setIntroComplete(true);
+      return;
+    }
+    try {
+      if (window.sessionStorage.getItem(SPLASH_SEEN_KEY) === "1") {
+        setIntroComplete(true);
+      }
+    } catch {
+      // Allow splash screen to run cleanly if sessionStorage is unavailable
+    }
+  }, [isHome]);
+
+  const handleSplashFinished = useCallback(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+    setIntroComplete(true);
+  }, []);
+
+  const showSplashGate = isHome && !introComplete;
 
   return (
     <QueryClientProvider client={queryClient}>
       <RouteEffects />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {showSplashGate ? (
+        <SplashScreen onFinished={handleSplashFinished} />
+      ) : (
+        /* Required: nested routes render here ONLY after splash completes & unmounts. */
+        <Outlet />
+      )}
       <Toaster />
     </QueryClientProvider>
   );

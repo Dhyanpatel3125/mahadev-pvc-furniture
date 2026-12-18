@@ -24,12 +24,14 @@ vi.mock("@tanstack/react-router", () => ({
     to,
     hash,
     params,
+    activeProps: _activeProps,
     ...rest
   }: {
     children: React.ReactNode;
     to: string;
     hash?: string;
     params?: Record<string, string>;
+    activeProps?: unknown;
     className?: string;
   }) => {
     const resolved = params?.["category"] ? to.replace("$category", params["category"]) : to;

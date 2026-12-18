@@ -16,11 +16,13 @@ vi.mock("@tanstack/react-router", async () => {
       children,
       to,
       hash,
+      activeProps: _activeProps,
       ...rest
     }: {
       children: React.ReactNode;
       to: string;
       hash?: string;
+      activeProps?: unknown;
       className?: string;
     }) => (
       <a href={hash ? `${to}#${hash}` : to} {...rest}>

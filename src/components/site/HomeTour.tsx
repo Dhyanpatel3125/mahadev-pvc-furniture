@@ -753,11 +753,11 @@ export function HomeTour() {
                   className="h-20 w-20 shrink-0 rounded-xl bg-[#D8C7B1] object-cover"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-sans text-[10px] font-medium tracking-[0.22em] text-[#6B4935] uppercase">
+                  <p className="font-sans text-[10px] font-medium tracking-[0.22em] text-[#2F4E37] uppercase">
                     {displayHotspot.category}
                   </p>
                   <h3 className="mt-1 font-display text-lg leading-snug">{displayHotspot.title}</h3>
-                  <p className="mt-1 font-sans text-xs leading-relaxed text-[#4E463E]">
+                  <p className="mt-1 font-sans text-xs leading-relaxed text-[#5C5349]">
                     {displayHotspot.description}
                   </p>
                 </div>
@@ -776,7 +776,7 @@ export function HomeTour() {
                 <Link
                   to="/collections/$category"
                   params={{ category: displayHotspot.categorySlug }}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 bg-[#6B4935] py-2 font-sans text-[11px] font-medium tracking-[0.16em] text-[#F7F4EF] uppercase hover:bg-[#292724]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#2F4E37] py-2 font-sans text-[11px] font-medium tracking-[0.16em] text-[#FFFFFF] uppercase hover:bg-[#233B29]"
                 >
                   <span>View Collection</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -785,7 +785,7 @@ export function HomeTour() {
                   href={whatsappLink(displayHotspot.title)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-1 border border-[#6B4935] py-2 font-sans text-[11px] font-medium tracking-[0.14em] text-[#6B4935] uppercase hover:bg-[#6B4935] hover:text-[#F7F4EF]"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#2F4E37] py-2 font-sans text-[11px] font-medium tracking-[0.14em] text-[#2F4E37] uppercase hover:bg-[#2F4E37] hover:text-[#FFFFFF]"
                 >
                   <span>WhatsApp</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />

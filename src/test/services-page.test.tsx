@@ -14,12 +14,14 @@ vi.mock("@tanstack/react-router", () => ({
     to,
     search,
     hash,
+    activeProps: _activeProps,
     ...rest
   }: {
     children: ReactNode;
     to: string;
     search?: Record<string, string>;
     hash?: string;
+    activeProps?: unknown;
     [key: string]: unknown;
   }) => {
     const query = search ? `?${new URLSearchParams(search).toString()}` : "";
