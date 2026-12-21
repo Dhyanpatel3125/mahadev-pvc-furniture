@@ -21,7 +21,7 @@ import { checkWebGLSupport } from "./webglQuality";
 const Showroom3DScene = lazy(() => import("./Showroom3DScene"));
 
 class WebGLErrorBoundary extends Component<
-  { children: ReactNode; onError?: () => void },
+  { children: ReactNode; onError?: (error: Error) => void },
   { hasError: boolean }
 > {
   override state = { hasError: false };
@@ -30,8 +30,9 @@ class WebGLErrorBoundary extends Component<
     return { hasError: true };
   }
 
-  override componentDidCatch() {
-    this.props.onError?.();
+  override componentDidCatch(error: Error, info: React.ErrorInfo) {
+    console.error("[Showroom3D]", error, info);
+    this.props.onError?.(error);
   }
 
   override render() {
@@ -100,12 +101,23 @@ export function HomeTour() {
 
   const [mounted, setMounted] = useState(false);
   const [use3D, setUse3D] = useState(false);
-  const [webglReady, setWebglReady] = useState(false);
-  const [loadProgress, setLoadProgress] = useState(0);
+  const [webglError, setWebglError] = useState(false);
   const [activeScene, setActiveScene] = useState(0);
   const [hoveredHotspot, setHoveredHotspot] = useState<HotspotData | null>(null);
   const [activeHotspot, setActiveHotspot] = useState<HotspotData | null>(null);
   const reduceMotion = useReducedMotion();
+
+  const handleSceneReady = useCallback(() => {
+    setWebglError(false);
+  }, []);
+
+  const handleWebGLError = useCallback(() => {
+    setWebglError(true);
+  }, []);
+
+  const handleContextRestored = useCallback(() => {
+    setWebglError(false);
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -421,75 +433,69 @@ export function HomeTour() {
         aria-label={`${BRAND_NAME} 3D luxury home walkthrough`}
         className="homepage-hero relative h-svh min-h-[420px] overflow-hidden bg-[#292724]"
       >
-        {/* Instant exterior & mobile fallback sequence */}
-        <div
-          className={`absolute inset-0 transition-opacity duration-700 ${
-            use3D && webglReady ? "pointer-events-none opacity-0" : "opacity-100"
-          }`}
-        >
-          <div
-            ref={exteriorStageRef}
-            style={{ containerType: "size" }}
-            className="absolute inset-0 overflow-hidden"
-          >
-            {/* Keep exterior photo & door overlay locked in the same 16:9 coordinate box across all aspect ratios */}
-            <div className="css-exterior-stage flex h-full w-full items-center justify-center">
-              <div
-                ref={exteriorCanvasRef}
-                className="relative shrink-0"
-                style={{
-                  width: "max(100cqw, calc(100cqh * 1792 / 1008))",
-                  height: "max(100cqh, calc(100cqw * 1008 / 1792))",
-                }}
-              >
-                <img
-                  src="/images/tour-exterior.webp"
-                  alt="Luxury modern house exterior with travertine columns, olive trees, and wooden double doors"
-                  className="h-full w-full object-fill"
-                  width={1792}
-                  height={1008}
-                  fetchPriority="high"
-                />
+        {/* Static 2D fallback shown only when WebGL is unavailable or fails */}
+        {(!mounted || !use3D || webglError) && (
+          <div className="absolute inset-0">
+            <div
+              ref={exteriorStageRef}
+              style={{ containerType: "size" }}
+              className="absolute inset-0 overflow-hidden"
+            >
+              {/* Keep exterior photo & door overlay locked in the same 16:9 coordinate box across all aspect ratios */}
+              <div className="css-exterior-stage flex h-full w-full items-center justify-center">
                 <div
-                  aria-hidden="true"
-                  className="absolute flex perspective-[1400px]"
-                  style={{ left: "27.96%", top: "10.02%", width: "43.97%", height: "56.45%" }}
+                  ref={exteriorCanvasRef}
+                  className="relative shrink-0"
+                  style={{
+                    width: "max(100cqw, calc(100cqh * 1792 / 1008))",
+                    height: "max(100cqh, calc(100cqw * 1008 / 1792))",
+                  }}
                 >
                   <img
-                    src="/images/tour-door-left.webp"
-                    alt=""
-                    className="css-door-l h-full w-1/2 origin-left object-fill backface-hidden"
+                    src="/images/tour-exterior.webp"
+                    alt="Luxury modern house exterior with travertine columns, olive trees, and wooden double doors"
+                    className="h-full w-full object-fill"
+                    width={1792}
+                    height={1008}
+                    fetchPriority="high"
                   />
-                  <img
-                    src="/images/tour-door-right.webp"
-                    alt=""
-                    className="css-door-r h-full w-1/2 origin-right object-fill backface-hidden"
-                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute flex perspective-[1400px]"
+                    style={{ left: "27.96%", top: "10.02%", width: "43.97%", height: "56.45%" }}
+                  >
+                    <img
+                      src="/images/tour-door-left.webp"
+                      alt=""
+                      className="css-door-l h-full w-1/2 origin-left object-fill backface-hidden"
+                    />
+                    <img
+                      src="/images/tour-door-right.webp"
+                      alt=""
+                      className="css-door-r h-full w-1/2 origin-right object-fill backface-hidden"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
+
+            {MOBILE_FALLBACK_FRAMES.map((frame) => (
+              <div key={frame.cls} className={`${frame.cls} invisible absolute inset-0`}>
+                <img
+                  src={frame.img}
+                  alt={frame.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ))}
           </div>
+        )}
 
-          {MOBILE_FALLBACK_FRAMES.map((frame) => (
-            <div key={frame.cls} className={`${frame.cls} invisible absolute inset-0`}>
-              <img
-                src={frame.img}
-                alt={frame.alt}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Real-time Three.js + R3F + Drei 3D House Exterior & Interiors (Desktop, Tablet & Mobile) */}
-        {mounted && use3D && (
-          <div
-            className={`absolute inset-0 transition-opacity duration-700 ${
-              webglReady ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <WebGLErrorBoundary onError={() => setWebglReady(false)}>
+        {/* Real-time Three.js + R3F + Drei 3D House Exterior & Interiors displayed directly */}
+        {mounted && use3D && !webglError && (
+          <div className="absolute inset-0">
+            <WebGLErrorBoundary onError={handleWebGLError}>
               <Suspense fallback={null}>
                 <Showroom3DScene
                   scrollProgressRef={scrollProgressRef}
@@ -498,41 +504,14 @@ export function HomeTour() {
                   activeHotspot={displayHotspot}
                   onHoverHotspot={setHoveredHotspot}
                   onSelectHotspot={setActiveHotspot}
-                  onReady={() => setWebglReady(true)}
-                  onContextLost={() => setWebglReady(false)}
-                  onLoadProgress={setLoadProgress}
+                  onReady={handleSceneReady}
+                  onContextLost={handleWebGLError}
+                  onContextRestored={handleContextRestored}
                 />
               </Suspense>
             </WebGLErrorBoundary>
           </div>
         )}
-
-        {/* Non-blocking 3D Showroom Loading Indicator */}
-        <AnimatePresence>
-          {mounted && use3D && !webglReady && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3 }}
-              aria-live="polite"
-              className="pointer-events-none absolute top-24 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-[#C5A46D]/45 bg-[#292724]/82 px-4 py-2 text-[#F7F4EF] shadow-lg backdrop-blur-md"
-            >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#C5A46D]" />
-              <div className="flex flex-col gap-1">
-                <span className="font-sans text-[10px] font-medium tracking-[0.22em] whitespace-nowrap uppercase">
-                  Loading 3D Showroom
-                </span>
-                <div className="h-0.5 w-28 overflow-hidden rounded-full bg-[#F7F4EF]/20">
-                  <div
-                    className="h-full bg-[#C5A46D] transition-all duration-300"
-                    style={{ width: `${Math.max(18, Math.round(loadProgress))}%` }}
-                  />
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
         {/* Top Ivory Veil for Fixed Navbar Legibility */}
         <div

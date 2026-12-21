@@ -34,7 +34,6 @@ interface GalleryPhoto {
   src: string;
   title: string;
   category: Exclude<GalleryCategory, "All">;
-  aspect: string;
   linkTo?: string;
 }
 
@@ -53,7 +52,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/tour-living.webp",
     title: "Curved Designer Chairs & Center Table Hall",
     category: "Home Interiors",
-    aspect: "aspect-[4/3]",
     linkTo: "/collections/chairs",
   },
   {
@@ -61,7 +59,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/col-interior-foyer.jpg",
     title: "Double-Height Staircase & Fluted Wall Panels",
     category: "Home Interiors",
-    aspect: "aspect-[16/10]",
     linkTo: "/collections/home-interiors",
   },
   {
@@ -69,7 +66,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/hero-bg.webp",
     title: "Sunlit Arched Limestone Living Hall",
     category: "Home Interiors",
-    aspect: "aspect-[16/10]",
     linkTo: "/collections/home-interiors",
   },
   {
@@ -77,7 +73,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/col-decor-accent.jpg",
     title: "Turned Walnut Stools & Ivory Entryway Bench",
     category: "Home Interiors",
-    aspect: "aspect-[4/3]",
     linkTo: "/collections/home-interiors",
   },
   {
@@ -85,7 +80,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/col-kitchen.jpg",
     title: "Fluted Walnut Modular Kitchen & Stone Island",
     category: "Kitchens",
-    aspect: "aspect-[16/10]",
     linkTo: "/collections/kitchen-furniture",
   },
   {
@@ -93,7 +87,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/col-wardrobe-sliding.jpg",
     title: "Flush Timber Tall Storage Cabinetry",
     category: "Kitchens",
-    aspect: "aspect-[3/4]",
     linkTo: "/collections/kitchen-furniture",
   },
   {
@@ -101,7 +94,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/service-cnc-partition.png",
     title: "Backlit CNC Jali Partition",
     category: "Doors & Partitions",
-    aspect: "aspect-[16/10]",
     linkTo: "/collections/home-interiors",
   },
   {
@@ -109,7 +101,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/service-aluminium-door.png",
     title: "Aluminium & Fluted Glass Door",
     category: "Doors & Partitions",
-    aspect: "aspect-[4/5]",
     linkTo: "/collections/home-interiors",
   },
   {
@@ -117,7 +108,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/service-wooden-door.png",
     title: "Wooden Panel & Flush Door",
     category: "Doors & Partitions",
-    aspect: "aspect-[4/5]",
     linkTo: "/collections/home-interiors",
   },
   {
@@ -125,7 +115,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/col-wardrobe-dressing.jpg",
     title: "Fluted Walnut Wardrobe & Dressing Console",
     category: "Home Interiors",
-    aspect: "aspect-[3/4]",
     linkTo: "/collections/home-interiors",
   },
   {
@@ -133,7 +122,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/diningtable.webp",
     title: "Round Pedestal Oak Dining Table",
     category: "Dining & Tables",
-    aspect: "aspect-[4/5]",
     linkTo: "/collections/tables",
   },
   {
@@ -141,7 +129,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/dining.webp",
     title: "Six-Seater Family Dining Suite",
     category: "Dining & Tables",
-    aspect: "aspect-[4/3]",
     linkTo: "/collections/tables",
   },
   {
@@ -149,7 +136,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/col-dining-chair.jpg",
     title: "Sculpted Walnut Dining Chairs",
     category: "Dining & Tables",
-    aspect: "aspect-[3/4]",
     linkTo: "/collections/chairs",
   },
   {
@@ -157,7 +143,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/decor.webp",
     title: "Walnut Console & Brass Lamp Vignette",
     category: "Dining & Tables",
-    aspect: "aspect-[4/5]",
     linkTo: "/collections/tables",
   },
   {
@@ -165,7 +150,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/office.webp",
     title: "Walnut Executive Desk & Bookshelf Suite",
     category: "Office & Craft",
-    aspect: "aspect-[4/3]",
     linkTo: "/collections/office-furniture",
   },
   {
@@ -173,7 +157,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/col-conference.jpg",
     title: "Boardroom Conference Table & Workstations",
     category: "Office & Craft",
-    aspect: "aspect-[16/10]",
     linkTo: "/collections/office-furniture",
   },
   {
@@ -181,7 +164,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/col-office-chair.jpg",
     title: "Cognac Leather & Walnut Office Chair",
     category: "Office & Craft",
-    aspect: "aspect-[3/4]",
     linkTo: "/collections/chairs",
   },
   {
@@ -189,7 +171,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/craft.webp",
     title: "Hand-Sanded Solid Timber Joinery",
     category: "Office & Craft",
-    aspect: "aspect-[4/5]",
     linkTo: "/about",
   },
   {
@@ -197,7 +178,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
     src: "/images/chairs.webp",
     title: "Woven Cane & Solid Teak Accent Chairs",
     category: "Office & Craft",
-    aspect: "aspect-[4/5]",
     linkTo: "/collections/chairs",
   },
 ];
@@ -291,19 +271,19 @@ function GalleryPage() {
           </div>
         </section>
 
-        {/* Responsive Masonry-Inspired Photo Grid */}
+        {/* Uniform Responsive Photo Grid */}
         <section className="mx-auto max-w-7xl px-6 pb-20">
-          <div className="columns-1 gap-7 space-y-7 sm:columns-2 lg:columns-3">
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((photo, index) => (
               <figure
                 key={photo.id}
-                className="group break-inside-avoid overflow-hidden rounded-2xl border border-[#E2DACD] bg-[#FFFFFF] p-3 transition-all duration-500 hover:-translate-y-1 hover:border-[#3A5A40]/45 hover:shadow-[0_24px_48px_-24px_rgba(47,78,55,0.16)]"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2DACD] bg-[#FFFFFF] p-3 transition-all duration-500 hover:-translate-y-1 hover:border-[#3A5A40]/45 hover:shadow-[0_24px_48px_-24px_rgba(47,78,55,0.16)]"
               >
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(index)}
                   aria-label={`Inspect ${photo.title}`}
-                  className={`relative block w-full overflow-hidden rounded-xl bg-[#EAE4DA] ${photo.aspect}`}
+                  className="relative block aspect-[5/4] w-full shrink-0 overflow-hidden rounded-xl bg-[#EAE4DA]"
                 >
                   <img
                     src={photo.src}
@@ -316,21 +296,23 @@ function GalleryPage() {
                     <span>View</span>
                   </span>
                 </button>
-                <figcaption className="flex items-baseline justify-between gap-4 px-1.5 pt-4 pb-1.5">
-                  <div>
+                <figcaption className="flex flex-1 flex-col px-1.5 pt-4 pb-1.5">
+                  <div className="flex items-center justify-between gap-3">
                     <p className="font-nav text-[10px] font-semibold tracking-[0.22em] text-[#2F4E37] uppercase">
                       {photo.category}
                     </p>
-                    <p className="mt-1 font-display text-xl text-[#25221E]">{photo.title}</p>
+                    {photo.linkTo && (
+                      <Link
+                        to={photo.linkTo}
+                        className="shrink-0 font-nav text-[11px] font-semibold tracking-[0.16em] text-[#5C5349] uppercase transition-colors hover:text-[#2F4E37]"
+                      >
+                        Explore →
+                      </Link>
+                    )}
                   </div>
-                  {photo.linkTo && (
-                    <Link
-                      to={photo.linkTo}
-                      className="shrink-0 font-nav text-[11px] font-semibold tracking-[0.16em] text-[#5C5349] uppercase transition-colors hover:text-[#2F4E37]"
-                    >
-                      Explore →
-                    </Link>
-                  )}
+                  <p className="mt-1.5 font-display text-xl leading-snug text-[#25221E]">
+                    {photo.title}
+                  </p>
                 </figcaption>
               </figure>
             ))}

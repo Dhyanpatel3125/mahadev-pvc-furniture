@@ -52,14 +52,35 @@ export const QUALITY_PRESETS: Record<QualityTier, QualityPreset> = {
   },
 };
 
+let cachedWebGLSupport: boolean | null = null;
+let cachedQualityTier: QualityTier | null = null;
+
+function releaseTempContext(gl: WebGLRenderingContext | WebGL2RenderingContext | null) {
+  try {
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  } catch {
+    // Ignore extension unavailability
+  }
+}
+
 export function checkWebGLSupport(): boolean {
   if (typeof window === "undefined" || typeof document === "undefined") return false;
-  if (!("WebGLRenderingContext" in window)) return false;
+  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
+  if (!("WebGLRenderingContext" in window)) {
+    cachedWebGLSupport = false;
+    return false;
+  }
+  let gl: WebGLRenderingContext | WebGL2RenderingContext | null = null;
   try {
     const canvas = document.createElement("canvas");
-    return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+    gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+    cachedWebGLSupport = Boolean(gl);
+    return cachedWebGLSupport;
   } catch {
+    cachedWebGLSupport = false;
     return false;
+  } finally {
+    releaseTempContext(gl);
   }
 }
 
@@ -69,6 +90,7 @@ export function checkWebGLSupport(): boolean {
  */
 export function detectInitialQuality(): QualityTier {
   if (typeof window === "undefined") return "high";
+  if (cachedQualityTier !== null) return cachedQualityTier;
 
   const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
   const isTablet = window.matchMedia("(min-width: 768px) and (max-width: 1024px)").matches;
@@ -78,11 +100,12 @@ export function detectInitialQuality(): QualityTier {
   let hasWebGL2 = false;
   let isSoftwareRenderer = false;
   if ("WebGLRenderingContext" in window) {
+    let gl: WebGLRenderingContext | WebGL2RenderingContext | null = null;
     try {
       const canvas = document.createElement("canvas");
       const gl2 = canvas.getContext("webgl2");
       hasWebGL2 = Boolean(gl2);
-      const gl = gl2 ?? canvas.getContext("webgl");
+      gl = gl2 ?? canvas.getContext("webgl");
       if (gl) {
         const dbg = gl.getExtension("WEBGL_debug_renderer_info");
         if (dbg) {
@@ -95,25 +118,22 @@ export function detectInitialQuality(): QualityTier {
       }
     } catch {
       hasWebGL2 = false;
+    } finally {
+      releaseTempContext(gl);
     }
   }
 
+  let tier: QualityTier = "high";
   if (isSoftwareRenderer || !hasWebGL2 || (memory !== undefined && memory <= 2) || cores <= 2) {
-    return "performance";
+    tier = "performance";
+  } else if (isSmallScreen) {
+    tier = (memory !== undefined && memory <= 3) || cores <= 4 ? "performance" : "balanced";
+  } else if (isTablet || cores <= 4) {
+    tier = "balanced";
   }
 
-  if (isSmallScreen) {
-    if ((memory !== undefined && memory <= 3) || cores <= 4) {
-      return "performance";
-    }
-    return "balanced";
-  }
-
-  if (isTablet || cores <= 4) {
-    return "balanced";
-  }
-
-  return "high";
+  cachedQualityTier = tier;
+  return tier;
 }
 
 export function downgradeQualityTier(current: QualityTier): QualityTier {

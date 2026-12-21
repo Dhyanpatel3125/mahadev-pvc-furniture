@@ -1303,35 +1303,5 @@ export function UpperSuiteLuxuryFurniture({ textures }: { textures: ShowroomText
   );
 }
 
-const PRELOAD_URLS = [
-  "/models/Sofa_01/Sofa_01_1k.gltf",
-  "/models/mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf",
-  "/models/ArmChair_01/ArmChair_01_1k.gltf",
-  "/models/GreenChair_01/GreenChair_01_1k.gltf",
-  "/models/modern_arm_chair_01/modern_arm_chair_01_1k.gltf",
-  "/models/dining_chair_02/dining_chair_02_1k.gltf",
-  "/models/bar_chair_round_01/bar_chair_round_01_1k.gltf",
-  "/models/Ottoman_01/Ottoman_01_1k.gltf",
-  "/models/coffee_table_round_01/coffee_table_round_01_1k.gltf",
-  "/models/modern_coffee_table_02/modern_coffee_table_02_1k.gltf",
-  "/models/side_table_01/side_table_01_1k.gltf",
-  "/models/side_table_tall_01/side_table_tall_01_1k.gltf",
-  "/models/ClassicConsole_01/ClassicConsole_01_1k.gltf",
-  "/models/modern_wooden_cabinet/modern_wooden_cabinet_1k.gltf",
-  "/models/painted_wooden_cabinet/painted_wooden_cabinet_1k.gltf",
-  "/models/drawer_cabinet/drawer_cabinet_1k.gltf",
-  "/models/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf",
-  "/models/potted_plant_02/potted_plant_02_1k.gltf",
-  "/models/potted_plant_04/potted_plant_04_1k.gltf",
-  "/models/ceramic_vase_01/ceramic_vase_01_1k.gltf",
-  "/models/ceramic_vase_02/ceramic_vase_02_1k.gltf",
-  "/models/brass_vase_01/brass_vase_01_1k.gltf",
-  "/models/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf",
-  "/models/hanging_picture_frame_01/hanging_picture_frame_01_1k.gltf",
-  "/models/ornate_mirror_01/ornate_mirror_01_1k.gltf",
-  "/models/tea_set_01/tea_set_01_1k.gltf",
-] as const;
-
-for (const url of PRELOAD_URLS) {
-  useGLTF.preload(url);
-}
+// Models stream lazily inside per-room <Suspense fallback={null}> boundaries so
+// the 3D exterior renders immediately without a 43 MB upfront preload burst.

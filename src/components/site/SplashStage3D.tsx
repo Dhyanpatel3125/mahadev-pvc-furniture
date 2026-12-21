@@ -642,7 +642,7 @@ export function SplashStage3D(props: SplashStage3DProps) {
 
   return (
     <Canvas
-      shadows={preset.shadows}
+      shadows={preset.shadows ? { type: THREE.PCFShadowMap } : false}
       dpr={[1, preset.maxDpr]}
       camera={{ position: [1.2, 2.2, props.isMobileViewport ? 9.8 : 7.2], fov: props.isMobileViewport ? 48 : 38, near: 0.1, far: 45 }}
       gl={{

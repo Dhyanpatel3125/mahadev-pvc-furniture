@@ -1,15 +1,9 @@
-import {
-  ContactShadows,
-  Environment,
-  Lightformer,
-  Sky,
-  Sparkles,
-  useProgress,
-} from "@react-three/drei";
+import { ContactShadows, Environment, Lightformer, Sky, Sparkles } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
-import { FortunerCar } from "./FortunerCar";
+import { LuxuryGarden } from "./LuxuryGarden";
+import { MercedesAmgGt } from "./MercedesAmgGt";
 import { GLTFModel, LUXURY_PALETTE } from "./ShowroomFurniture";
 import { HERO_HOTSPOTS, type HotspotData } from "./tourData";
 import {
@@ -32,6 +26,7 @@ export interface Showroom3DSceneProps {
   onSelectHotspot: (spot: HotspotData | null) => void;
   onReady?: () => void;
   onContextLost?: () => void;
+  onContextRestored?: () => void;
   onLoadProgress?: (progress: number) => void;
 }
 
@@ -201,11 +196,11 @@ function createArchitecturalTexture(
         ctx.fillRect(p * pw, 0, 2, 512);
       }
     } else if (kind === "teakLouver") {
-      ctx.fillStyle = "#764c31";
+      ctx.fillStyle = "#85583a";
       ctx.fillRect(0, 0, 512, 512);
       for (let i = 0; i < 64; i++) {
         const x = i * 8;
-        ctx.fillStyle = i % 2 === 0 ? "#8a5a3a" : "#5e3a23";
+        ctx.fillStyle = i % 2 === 0 ? "#9c6a47" : "#6c452c";
         ctx.fillRect(x, 0, 5, 512);
       }
     } else if (kind === "oak") {
@@ -616,7 +611,6 @@ function ShowroomWorld({
   onHoverHotspot,
   onSelectHotspot,
   onReady,
-  onLoadProgress,
   initialTier,
   initialTexSize,
   isMobile,
@@ -626,7 +620,6 @@ function ShowroomWorld({
   isMobile: boolean;
 }) {
   const { camera, gl, size } = useThree();
-  const { progress: assetProgress } = useProgress();
   const leftDoorRef = useRef<THREE.Group>(null);
   const rightDoorRef = useRef<THREE.Group>(null);
   const kitchenDoorRef = useRef<THREE.Group>(null);
@@ -659,10 +652,6 @@ function ShowroomWorld({
     lz: 0,
     fov: isMobile ? 75 : 55,
   });
-
-  useEffect(() => {
-    onLoadProgress?.(assetProgress);
-  }, [assetProgress, onLoadProgress]);
 
   useEffect(() => {
     gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, preset.maxDpr));
@@ -748,7 +737,11 @@ function ShowroomWorld({
     preset.anisotropy,
   );
   const diningWallMat = useLoadedTexture("/images/dining.webp", kitchenLoaded, preset.anisotropy);
-  const suiteArtMat = useLoadedTexture("/images/col-interior-foyer.jpg", upperSuiteLoaded, preset.anisotropy);
+  const suiteArtMat = useLoadedTexture(
+    "/images/col-interior-foyer.jpg",
+    upperSuiteLoaded,
+    preset.anisotropy,
+  );
 
   const scratchPos = useMemo(() => new THREE.Vector3(), []);
   const scratchLook = useMemo(() => new THREE.Vector3(), []);
@@ -909,23 +902,32 @@ function ShowroomWorld({
         mieCoefficient={0.012}
         mieDirectionalG={0.86}
       />
-      <Environment resolution={preset.envResolution} frames={1}>
-        <Lightformer intensity={2.15} position={[12, 8, 10]} scale={[16, 6, 1]} color="#fff5e0" />
-        <Lightformer intensity={1.55} position={[-10, 5, -8]} scale={[12, 5, 1]} color="#ffebcf" />
-        <Lightformer intensity={1.4} position={[12, 5, -8]} scale={[12, 5, 1]} color="#f8ebd5" />
-      </Environment>
+      <Suspense fallback={null}>
+        <Environment resolution={preset.envResolution} frames={1}>
+          <Lightformer intensity={2.15} position={[12, 8, 10]} scale={[16, 6, 1]} color="#fff5e0" />
+          <Lightformer
+            intensity={1.55}
+            position={[-10, 5, -8]}
+            scale={[12, 5, 1]}
+            color="#ffebcf"
+          />
+          <Lightformer intensity={1.4} position={[12, 5, -8]} scale={[12, 5, 1]} color="#f8ebd5" />
+        </Environment>
+      </Suspense>
 
       {/* Sunlit Interior & Exterior Architectural Illumination */}
-      <ambientLight intensity={0.84} color="#fff8ec" />
-      <hemisphereLight args={["#fff2da", "#7c6852", 0.96]} />
+      <ambientLight intensity={0.92} color="#fff8ec" />
+      <hemisphereLight args={["#fff2da", "#968068", 1.05]} />
       <directionalLight
         position={[18, 16, 18]}
         intensity={2.55}
         color="#ffdfb3"
         castShadow={preset.shadows}
         shadow-mapSize={[preset.shadowMapSize, preset.shadowMapSize]}
-        shadow-camera-left={-20}
-        shadow-camera-right={20}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.04}
+        shadow-camera-left={-22}
+        shadow-camera-right={22}
         shadow-camera-top={18}
         shadow-camera-bottom={-10}
         shadow-camera-near={1}
@@ -1002,7 +1004,14 @@ function ShowroomWorld({
       <ArchitecturalTree position={[-15.5, -0.34, 2.0]} height={7.4} radius={1.4} />
       <ArchitecturalTree position={[15.5, -0.34, 2.5]} height={7.1} radius={1.35} />
 
-      {/* Travertine Car Parking Pad & Parked Toyota Fortuner SUV to the Right of the Home */}
+      {/* Aesthetic Luxury Garden & Children's Play Lawn on the Left Side of the Home */}
+      <LuxuryGarden
+        position={[-10.4, -0.34, 12.6]}
+        castShadow={preset.shadows}
+        travertineTex={textures.travertine}
+      />
+
+      {/* Travertine Car Parking Pad & Parked Mercedes-AMG GT Roadster to the Right of the Home */}
       <mesh position={[8.2, -0.26, 12.6]} receiveShadow>
         <boxGeometry args={[5.3, 0.1, 6.9]} />
         <meshStandardMaterial map={textures.travertine} color="#c5b49b" roughness={0.78} />
@@ -1011,7 +1020,7 @@ function ShowroomWorld({
         <planeGeometry args={[5.0, 6.6]} />
         <meshStandardMaterial map={textures.travertine} color="#d6c6af" roughness={0.72} />
       </mesh>
-      <FortunerCar position={[8.2, -0.205, 12.6]} rotationY={-0.38} castShadow={preset.shadows} />
+      <MercedesAmgGt position={[8.2, -0.205, 12.6]} rotationY={-0.38} castShadow={preset.shadows} />
 
       {/* House Exterior Facade, Cantilevered Upper Glass Balcony & Olive Planters */}
       <group position={[0, 0, 0]}>
@@ -2142,6 +2151,13 @@ export default function Showroom3DScene(props: Showroom3DSceneProps) {
   const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
   const initialTier = useMemo(() => detectInitialQuality(), []);
   const initialPreset = QUALITY_PRESETS[initialTier];
+  const onContextLostRef = useRef(props.onContextLost);
+  const onContextRestoredRef = useRef(props.onContextRestored);
+
+  useEffect(() => {
+    onContextLostRef.current = props.onContextLost;
+    onContextRestoredRef.current = props.onContextRestored;
+  }, [props.onContextLost, props.onContextRestored]);
 
   return (
     <Canvas
@@ -2166,7 +2182,14 @@ export default function Showroom3DScene(props: Showroom3DSceneProps) {
           "webglcontextlost",
           (e) => {
             e.preventDefault();
-            props.onContextLost?.();
+            onContextLostRef.current?.();
+          },
+          false,
+        );
+        gl.domElement.addEventListener(
+          "webglcontextrestored",
+          () => {
+            onContextRestoredRef.current?.();
           },
           false,
         );

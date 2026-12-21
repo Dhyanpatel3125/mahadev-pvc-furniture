@@ -1,22 +1,7 @@
 import gsap from "gsap";
-import { ArrowRight, Truck } from "lucide-react";
-import {
-  Component,
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ErrorInfo,
-  type ReactNode,
-} from "react";
-import { BRAND_LOGO, BRAND_NAME, TAGLINE_PRIMARY } from "@/lib/site";
-import { checkWebGLSupport, detectInitialQuality, type QualityTier } from "./webglQuality";
-
-const LazySplashStage3D = lazy(() =>
-  import("./SplashStage3D").then((m) => ({ default: m.SplashStage3D })),
-);
+import { ArrowRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { BRAND_LOGO, BRAND_NAME, TAGLINE_PRIMARY, TAGLINE_SECONDARY } from "@/lib/site";
 
 export const SPLASH_SEEN_KEY = "mahadev_pvc_splash_v2";
 
@@ -29,74 +14,23 @@ export const SPLASH_CATEGORIES = [
   "HOME INTERIOR",
 ] as const;
 
-const SPLASH_DURATION_SEC = 5.9;
+const SPLASH_DURATION_SEC = 4.9;
 const REDUCED_MOTION_DURATION_MS = 2200;
 const MAX_FAILSAFE_MS = 7000;
 
-interface ErrorBoundaryState {
-  hasError: boolean;
-}
-
-class StageErrorBoundary extends Component<
-  { children: ReactNode; fallback: ReactNode },
-  ErrorBoundaryState
-> {
-  override state: ErrorBoundaryState = { hasError: false };
-
-  static getDerivedStateFromError(): ErrorBoundaryState {
-    return { hasError: true };
-  }
-
-  override componentDidCatch(_error: Error, _info: ErrorInfo) {
-    // Graceful fallback handled silently so homepage showroom always loads smoothly
-  }
-
-  override render() {
-    if (this.state.hasError) {
-      return this.props.fallback;
-    }
-    return this.props.children;
-  }
-}
-
-function FallbackDeliveryStage({
-  progress,
-  reducedMotion,
-}: {
-  progress: number;
-  reducedMotion: boolean;
-}) {
-  const arrivalX = reducedMotion
-    ? 0
-    : progress < 0.28
-      ? 65 - (progress / 0.28) * 65
-      : progress > 0.85
-        ? -((progress - 0.85) / 0.15) * 90
-        : 0;
-
-  return (
-    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#1A0D06]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(212,175,55,0.16),transparent_62%)]"
-      />
-      <div
-        style={{ transform: `translate3d(${arrivalX}%, 0, 0)` }}
-        className="flex items-center gap-4 rounded-2xl border border-[#D4AF37]/40 bg-[#28150A]/90 px-6 py-4 text-[#F7F4EF] shadow-2xl transition-transform duration-150"
-      >
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#D4AF37]/15 ring-1 ring-[#D4AF37]/50">
-          <Truck className="h-6 w-6 text-[#E8C872]" />
-        </div>
-        <div>
-          <p className="font-display text-base tracking-wide text-[#F7F4EF]">{BRAND_NAME}</p>
-          <p className="font-nav text-[10px] tracking-[0.24em] text-[#D8C7B1] uppercase">
-            Luxury Furniture Dispatch
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
+// Subtle golden dust particles echoing the warm backlighting inside the logo's modular kitchen
+const GOLD_PARTICLES = [
+  { left: "14%", top: "24%", size: 4, delay: "0s", dur: "4.6s" },
+  { left: "22%", top: "68%", size: 3, delay: "0.7s", dur: "5.2s" },
+  { left: "31%", top: "18%", size: 5, delay: "1.1s", dur: "4.8s" },
+  { left: "41%", top: "74%", size: 3, delay: "0.3s", dur: "5.6s" },
+  { left: "58%", top: "14%", size: 4, delay: "1.5s", dur: "4.4s" },
+  { left: "69%", top: "70%", size: 5, delay: "0.9s", dur: "5.0s" },
+  { left: "78%", top: "28%", size: 3, delay: "0.4s", dur: "4.9s" },
+  { left: "86%", top: "58%", size: 4, delay: "1.2s", dur: "5.4s" },
+  { left: "26%", top: "44%", size: 2.5, delay: "1.8s", dur: "4.2s" },
+  { left: "74%", top: "42%", size: 2.5, delay: "0.6s", dur: "4.7s" },
+] as const;
 
 export interface SplashScreenProps {
   /** Force render for testing / previewing regardless of sessionStorage. */
@@ -105,27 +39,31 @@ export interface SplashScreenProps {
 }
 
 /**
- * Full-screen cinematic entry experience rendered BEFORE the homepage & 3D showroom mount.
- * Plays immediately on initial load (SSR & client match with zero flash of homepage hero),
- * animates logo reveal -> 3D truck arrival -> 6-piece furniture loading -> 0-100% golden progress
- * -> golden exit, then unmounts completely so the 3D showroom starts fresh at scroll 0.
+ * Logo-matched cinematic entry splash screen inspired by Mahadev P.V.C. Furniture's
+ * signature warm ivory, brushed gold, espresso walnut & subtle crimson emblem:
+ * 1. Golden SVG architectural roofline, fluted slats, crescent halo & base wave draw in
+ * 2. The 4K logo blooms seamlessly out of the linework with a diagonal gold sheen
+ * 3. Brand title, tagline, and 6 signature categories animate in with a golden 0–100% bar
+ * 4. Soft warm-ivory glow fades cleanly into the homepage 3D showroom (zero WebGL overhead)
  */
 export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProps) {
   const [dismissed, setDismissed] = useState(false);
   const [exiting, setExiting] = useState(false);
   const [percent, setPercent] = useState(0);
-  const [activeCategoryIdx, setActiveCategoryIdx] = useState(0);
-  const [scenePhase, setScenePhase] = useState<"logo" | "stage" | "reveal">("logo");
-  const [quality, setQuality] = useState<QualityTier>("high");
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
-  const [webglReady, setWebglReady] = useState(false);
+  const [activeCategoryIdx, setActiveCategoryIdx] = useState(-1);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  const progressRef = useRef(0);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const logoFrameRef = useRef<HTMLDivElement>(null);
+  const roofLeftRef = useRef<SVGPathElement>(null);
+  const roofRightRef = useRef<SVGPathElement>(null);
+  const baseWaveRef = useRef<SVGPathElement>(null);
+  const crescentArcRef = useRef<SVGPathElement>(null);
+  const slatRefs = useRef<(SVGLineElement | null)[]>([]);
+  const logoWrapRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
   const sheenRef = useRef<HTMLDivElement>(null);
-  const goldenFlashRef = useRef<HTMLDivElement>(null);
+  const titleGroupRef = useRef<HTMLDivElement>(null);
+  const exitVeilRef = useRef<HTMLDivElement>(null);
   const finishedRef = useRef(false);
   const exitTimerRef = useRef<number | null>(null);
   const onFinishedRef = useRef(onFinished);
@@ -146,7 +84,7 @@ export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProp
     exitTimerRef.current = window.setTimeout(() => {
       setDismissed(true);
       onFinishedRef.current?.();
-    }, 500);
+    }, 520);
   }, []);
 
   useEffect(() => {
@@ -157,7 +95,7 @@ export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProp
     };
   }, []);
 
-  // Client setup: check existing session, reduced motion preference, WebGL & device tier
+  // Client setup: check session flag and reduced motion preference
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -173,14 +111,10 @@ export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProp
       }
     }
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setReducedMotion(prefersReduced);
-    setQuality(detectInitialQuality());
-    setIsMobileViewport(window.matchMedia("(max-width: 767px)").matches);
-    setWebglReady(!prefersReduced && checkWebGLSupport());
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, [forceShow]);
 
-  // Lock document scroll cleanly while splash screen is mounted & visible
+  // Lock document scroll while splash screen is visible
   useEffect(() => {
     if (dismissed || typeof document === "undefined") return;
     const prevHtmlOverflow = document.documentElement.style.overflow;
@@ -194,11 +128,10 @@ export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProp
     };
   }, [dismissed]);
 
-  // Master StrictMode-safe 5-scene timeline + hard 7s failsafe
+  // StrictMode-safe GSAP master choreography matching the logo geometry + hard 7s failsafe
   useEffect(() => {
     if (dismissed || typeof window === "undefined") return;
 
-    // Wait one micro-check if already seen before kicking off heavy GSAP timeline
     if (!forceShow) {
       try {
         if (window.sessionStorage.getItem(SPLASH_SEEN_KEY) === "1") {
@@ -211,75 +144,157 @@ export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProp
 
     if (reducedMotion) {
       setPercent(100);
-      setScenePhase("logo");
+      setActiveCategoryIdx(SPLASH_CATEGORIES.length - 1);
       const timer = window.setTimeout(() => {
         completeSplash();
       }, REDUCED_MOTION_DURATION_MS);
       return () => window.clearTimeout(timer);
     }
 
+    const prepPath = (path: SVGPathElement | null) => {
+      if (!path) return null;
+      const len = typeof path.getTotalLength === "function" ? path.getTotalLength() : 600;
+      gsap.set(path, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 });
+      return len;
+    };
+
     const ctx = gsap.context(() => {
       const tracker = { progress: 0 };
 
-      const tl = gsap.timeline({
-        onComplete: () => {
-          completeSplash();
-        },
+      prepPath(baseWaveRef.current);
+      prepPath(roofLeftRef.current);
+      prepPath(roofRightRef.current);
+      prepPath(crescentArcRef.current);
+
+      slatRefs.current.forEach((line) => {
+        if (!line) return;
+        gsap.set(line, { scaleY: 0, transformOrigin: "bottom center", opacity: 0.9 });
       });
 
-      if (logoFrameRef.current) {
-        gsap.fromTo(
-          logoFrameRef.current,
-          { opacity: 0, scale: 0.9, y: 10 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: "power3.out" },
-        );
-      }
+      const master = gsap.timeline({
+        onComplete: () => completeSplash(),
+      });
 
-      if (sheenRef.current) {
-        gsap.fromTo(
-          sheenRef.current,
-          { xPercent: -130, opacity: 0 },
-          {
-            xPercent: 140,
-            opacity: 0.9,
-            duration: 1.15,
-            delay: 0.2,
-            ease: "power2.inOut",
+      // Continuous 0–100% tracker & sequential category highlights
+      master.to(
+        tracker,
+        {
+          progress: 1,
+          duration: SPLASH_DURATION_SEC,
+          ease: "none",
+          onUpdate: () => {
+            const p = tracker.progress;
+            const loadPct = Math.min(100, Math.round(Math.max(0, (p - 0.06) / 0.78) * 100));
+            setPercent(loadPct);
+
+            if (p >= 0.24) {
+              const catP = Math.max(0, Math.min(0.999, (p - 0.24) / 0.56));
+              setActiveCategoryIdx(Math.floor(catP * SPLASH_CATEGORIES.length));
+            }
           },
+        },
+        0,
+      );
+
+      // Act 1: Draw the golden curved base wave, pitched roof, fluted slats & crescent halo
+      if (baseWaveRef.current) {
+        master.to(
+          baseWaveRef.current,
+          { strokeDashoffset: 0, duration: 1.05, ease: "power2.inOut" },
+          0.08,
+        );
+      }
+      if (roofLeftRef.current) {
+        master.to(
+          roofLeftRef.current,
+          { strokeDashoffset: 0, duration: 0.82, ease: "power2.out" },
+          0.25,
+        );
+      }
+      if (roofRightRef.current) {
+        master.to(
+          roofRightRef.current,
+          { strokeDashoffset: 0, duration: 0.72, ease: "power2.out" },
+          0.52,
+        );
+      }
+      const validSlats = slatRefs.current.filter((el): el is SVGLineElement => el !== null);
+      if (validSlats.length > 0) {
+        master.to(
+          validSlats,
+          { scaleY: 1, duration: 0.48, stagger: 0.08, ease: "power3.out" },
+          0.62,
+        );
+      }
+      if (crescentArcRef.current) {
+        master.to(
+          crescentArcRef.current,
+          { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" },
+          0.7,
         );
       }
 
-      tl.to(tracker, {
-        progress: 1,
-        duration: SPLASH_DURATION_SEC,
-        ease: "none",
-        onUpdate: () => {
-          const p = tracker.progress;
-          progressRef.current = p;
+      // Act 2: Warm backlight halo & seamless 4K logo bloom + brushed gold sheen sweep
+      if (glowRef.current) {
+        master.fromTo(
+          glowRef.current,
+          { opacity: 0, scale: 0.72 },
+          { opacity: 1, scale: 1.08, duration: 1.1, ease: "power2.out" },
+          0.75,
+        );
+      }
+      if (logoWrapRef.current) {
+        master.fromTo(
+          logoWrapRef.current,
+          { opacity: 0, scale: 0.88, y: 12 },
+          { opacity: 1, scale: 1, y: 0, duration: 1.05, ease: "power3.out" },
+          0.95,
+        );
+        // Subtle living float once revealed
+        master.to(
+          logoWrapRef.current,
+          { y: -6, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 },
+          2.0,
+        );
+      }
+      if (sheenRef.current) {
+        master.fromTo(
+          sheenRef.current,
+          { xPercent: -135, opacity: 0 },
+          { xPercent: 145, opacity: 0.85, duration: 1.25, ease: "power2.inOut" },
+          1.45,
+        );
+      }
 
-          const loadPct = Math.min(100, Math.round(Math.max(0, (p - 0.08) / 0.77) * 100));
-          setPercent(loadPct);
+      // Act 3: Brand wordmark & tagline rise cleanly below the emblem
+      if (titleGroupRef.current) {
+        master.fromTo(
+          titleGroupRef.current.children,
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.75, stagger: 0.12, ease: "power3.out" },
+          1.35,
+        );
+      }
 
-          if (p < 0.18) {
-            setScenePhase("logo");
-          } else if (p < 0.86) {
-            setScenePhase("stage");
-            const catProgress = Math.max(0, Math.min(0.999, (p - 0.36) / 0.44));
-            setActiveCategoryIdx(
-              Math.min(SPLASH_CATEGORIES.length - 1, Math.floor(catProgress * SPLASH_CATEGORIES.length)),
-            );
-          } else {
-            setScenePhase("reveal");
-          }
-        },
-      });
+      // Soften the stroke guide once the real 4K logo fully commands the frame
+      const guidePaths = [
+        baseWaveRef.current,
+        roofLeftRef.current,
+        roofRightRef.current,
+        crescentArcRef.current,
+        ...validSlats,
+      ].filter(Boolean);
+      if (guidePaths.length > 0) {
+        master.to(guidePaths, { opacity: 0.18, duration: 0.8, ease: "power2.out" }, 1.85);
+      }
 
-      if (goldenFlashRef.current) {
-        tl.fromTo(
-          goldenFlashRef.current,
+      // Act 4: Warm ivory radiance veil dissolves seamlessly into the homepage 3D showroom
+      if (exitVeilRef.current) {
+        master.fromTo(
+          exitVeilRef.current,
           { opacity: 0 },
-          { opacity: 0.85, duration: 0.55, ease: "power2.in" },
-          SPLASH_DURATION_SEC - 0.65,
+          { opacity: 0.92, duration: 0.62, ease: "power2.in" },
+          SPLASH_DURATION_SEC - 0.68,
         );
       }
     }, overlayRef);
@@ -301,147 +316,261 @@ export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProp
       ref={overlayRef}
       role="dialog"
       aria-modal="true"
-      aria-label={`${BRAND_NAME} Cinematic Brand Introduction`}
-      className={`fixed inset-0 z-[9999] flex flex-col justify-between overflow-hidden bg-[#1A0D06] text-[#F7F4EF] transition-opacity duration-500 ease-out ${
+      aria-label={`${BRAND_NAME} Animated Brand Introduction`}
+      className={`fixed inset-0 z-[9999] flex flex-col justify-between overflow-hidden bg-[#FBF8F3] text-[#2A1A10] transition-opacity duration-500 ease-out ${
         exiting ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      {/* Background 3D Stage (Scene 2 Truck Arrival -> Scene 3 Loading -> Scene 5 Departure) */}
-      <div
-        className={`absolute inset-0 transition-opacity duration-700 ${
-          scenePhase === "logo" ? "opacity-25" : "opacity-100"
-        }`}
-      >
-        {webglReady ? (
-          <StageErrorBoundary
-            fallback={
-              <FallbackDeliveryStage progress={progressRef.current} reducedMotion={reducedMotion} />
-            }
-          >
-            <Suspense
-              fallback={
-                <FallbackDeliveryStage progress={progressRef.current} reducedMotion={reducedMotion} />
-              }
-            >
-              <LazySplashStage3D
-                progressRef={progressRef}
-                quality={quality}
-                isMobileViewport={isMobileViewport}
-              />
-            </Suspense>
-          </StageErrorBoundary>
-        ) : (
-          <FallbackDeliveryStage progress={progressRef.current} reducedMotion={reducedMotion} />
-        )}
-      </div>
+      {/* Inline keyframes for soft floating gold motes echoing kitchen backlighting */}
+      <style>{`
+        @keyframes mahadev-mote {
+          0%, 100% { transform: translateY(0px) scale(0.85); opacity: 0.25; }
+          50% { transform: translateY(-22px) scale(1.25); opacity: 0.85; }
+        }
+        @keyframes mahadev-halo {
+          0%, 100% { transform: scale(1); opacity: 0.65; }
+          50% { transform: scale(1.09); opacity: 0.95; }
+        }
+      `}</style>
 
-      {/* Subtle Warm Dark-Chocolate Atmospheric Vignette */}
+      {/* Warm Ivory Studio Backdrop with soft espresso vignette edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_28%,rgba(20,9,4,0.72)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_72%_at_50%_44%,#FFFDF9_0%,#F6EFE5_56%,#E8DAC6_100%)]"
       />
 
-      {/* Scene 5 Golden Radiance Transition Veil matching the Ivory Homepage */}
+      {/* Delicate Double Architectural Border echoing walnut & brushed gold frame */}
       <div
-        ref={goldenFlashRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-30 bg-[radial-gradient(circle_at_center,rgba(247,244,239,0.98),rgba(232,200,114,0.72)_48%,rgba(247,244,239,0.55)_100%)] opacity-0"
+        className="pointer-events-none absolute inset-3 rounded-3xl border border-[#C89A3D]/25 sm:inset-5"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-4 rounded-[20px] border border-[#2A1A10]/8 sm:inset-6"
       />
 
-      {/* Top Bar: Compact Brand Lockup + Skip Intro */}
-      <div className="relative z-20 flex items-center justify-between px-4 pt-4 sm:px-8 sm:pt-6">
-        <div
-          className={`flex items-center gap-2.5 transition-all duration-700 ${
-            scenePhase === "logo" ? "opacity-0 -translate-y-2" : "opacity-100 translate-y-0"
-          }`}
-        >
-          <img
-            src={BRAND_LOGO}
-            alt={BRAND_NAME}
-            className="h-9 w-9 rounded-lg bg-[#F7EFE7] object-contain ring-1 ring-[#D4AF37]/60 sm:h-11 sm:w-11"
-          />
-          <div className="hidden sm:block">
-            <p className="font-display text-sm tracking-[0.08em] text-[#F7F4EF]">{BRAND_NAME}</p>
-            <p className="font-nav text-[9px] tracking-[0.26em] text-[#D4AF37] uppercase">
-              {TAGLINE_PRIMARY}
-            </p>
-          </div>
+      {/* Subtle Floating Golden Dust Motes */}
+      {!reducedMotion && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {GOLD_PARTICLES.map((p, idx) => (
+            <span
+              key={idx}
+              style={{
+                left: p.left,
+                top: p.top,
+                width: `${p.size}px`,
+                height: `${p.size}px`,
+                animation: `mahadev-mote ${p.dur} ease-in-out ${p.delay} infinite`,
+              }}
+              className="absolute rounded-full bg-gradient-to-br from-[#F2D98D] to-[#C89A3D] shadow-[0_0_10px_rgba(200,154,61,0.55)]"
+            />
+          ))}
+        </div>
+      )}
+
+      {/* Act 4 Warm Ivory Transition Veil */}
+      <div
+        ref={exitVeilRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-30 bg-[radial-gradient(circle_at_50%_46%,#FFFDF9_0%,#F6EFE5_62%,rgba(232,200,114,0.45)_100%)] opacity-0"
+      />
+
+      {/* Top Bar: Subtle Accent + Skip Intro */}
+      <div className="relative z-20 flex items-center justify-between px-6 pt-6 sm:px-10 sm:pt-8">
+        <div className="hidden items-center gap-2 sm:flex">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#B53F25]" />
+          <span className="font-nav text-[10px] font-semibold tracking-[0.28em] text-[#6B4935] uppercase">
+            Vadodara • Gujarat
+          </span>
         </div>
 
         <button
           type="button"
           onClick={completeSplash}
-          className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-[#221208]/80 px-4 py-2 font-nav text-[11px] font-semibold tracking-[0.2em] text-[#F7F4EF] uppercase backdrop-blur-md transition-colors hover:border-[#E8C872] hover:bg-[#D4AF37] hover:text-[#1A0D06]"
+          className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-full border border-[#C89A3D]/60 bg-[#FFFDF9]/85 px-4 py-2 font-nav text-[11px] font-semibold tracking-[0.2em] text-[#2A1A10] uppercase shadow-xs backdrop-blur-md transition-colors hover:border-[#2A1A10] hover:bg-[#2A1A10] hover:text-[#FAF6F0]"
         >
           <span>Skip Intro</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </button>
       </div>
 
-      {/* Scene 1 Focal Centerpiece: Original Logo Reveal with Gold Light Sweep */}
-      <div
-        className={`pointer-events-none relative z-20 flex flex-1 flex-col items-center justify-center px-6 text-center transition-all duration-700 ${
-          scenePhase === "logo" ? "opacity-100 scale-100" : "opacity-0 scale-95"
-        }`}
-      >
-        <div
-          ref={logoFrameRef}
-          className="relative overflow-hidden rounded-3xl border border-[#D4AF37]/55 bg-[#F7EFE7] p-3 shadow-[0_25px_70px_-15px_rgba(212,175,55,0.38)] sm:p-4"
-        >
-          <img
-            src={BRAND_LOGO}
-            alt={BRAND_NAME}
-            className="h-28 w-28 object-contain sm:h-40 sm:w-40"
+      {/* Center Stage: Animated Golden Logo Silhouette + Seamless 4K Logo Reveal */}
+      <div className="relative z-20 flex flex-1 flex-col items-center justify-center px-5 text-center">
+        <div className="relative flex h-[250px] w-[250px] items-center justify-center sm:h-[330px] sm:w-[330px] md:h-[370px] md:w-[370px]">
+          {/* Warm Pulsing Gold Backlight Halo (echoing LED glow inside logo kitchen) */}
+          <div
+            ref={glowRef}
+            aria-hidden="true"
+            style={
+              reducedMotion ? undefined : { animation: "mahadev-halo 3.4s ease-in-out infinite" }
+            }
+            className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(232,200,114,0.48)_0%,rgba(200,154,61,0.16)_46%,transparent_72%)] blur-xl"
           />
-          {!reducedMotion && (
-            <div
-              ref={sheenRef}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(110deg,transparent_25%,rgba(232,200,114,0.58)_50%,transparent_75%)]"
+
+          {/* Custom SVG Architectural Linework Tracing the Logo's Roof, Slats, Crescent & Wave */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 400"
+            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+            fill="none"
+          >
+            <defs>
+              <linearGradient id="mahadevGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#9A6E24" />
+                <stop offset="48%" stopColor="#E8C872" />
+                <stop offset="100%" stopColor="#6B4935" />
+              </linearGradient>
+            </defs>
+
+            {/* Sweeping Golden Base Wave */}
+            <path
+              ref={baseWaveRef}
+              d="M 48 310 Q 175 388 358 286"
+              stroke="url(#mahadevGoldStroke)"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              opacity={reducedMotion ? 0.18 : 0}
             />
-          )}
+
+            {/* Left Sweeping Golden Roofline */}
+            <path
+              ref={roofLeftRef}
+              d="M 52 204 Q 76 146 184 96"
+              stroke="url(#mahadevGoldStroke)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              opacity={reducedMotion ? 0.18 : 0}
+            />
+
+            {/* Right Architectural Walnut-Gold Rafter */}
+            <path
+              ref={roofRightRef}
+              d="M 218 118 L 352 214"
+              stroke="#4B2E1B"
+              strokeWidth="4"
+              strokeLinecap="round"
+              opacity={reducedMotion ? 0.18 : 0}
+            />
+
+            {/* Vertical Fluted Partition Slats (right side of logo) */}
+            {[286, 299, 312, 325].map((xPos, idx) => (
+              <line
+                key={xPos}
+                ref={(el) => {
+                  slatRefs.current[idx] = el;
+                }}
+                x1={xPos}
+                y1={286}
+                x2={xPos}
+                y2={198 + idx * 5}
+                stroke="url(#mahadevGoldStroke)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                opacity={reducedMotion ? 0.18 : 0}
+              />
+            ))}
+
+            {/* Sacred Golden Crescent Halo behind Mahadev Crown */}
+            <path
+              ref={crescentArcRef}
+              d="M 232 22 A 76 76 0 1 1 174 134"
+              stroke="url(#mahadevGoldStroke)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              opacity={reducedMotion ? 0.18 : 0}
+            />
+          </svg>
+
+          {/* Actual 4K Brand Logo blended seamlessly into the warm ivory canvas */}
+          <div
+            ref={logoWrapRef}
+            className="relative flex h-full w-full items-center justify-center overflow-hidden"
+            style={{
+              opacity: reducedMotion ? 1 : 0,
+              maskImage: "radial-gradient(circle, black 78%, transparent 100%)",
+              WebkitMaskImage: "radial-gradient(circle, black 78%, transparent 100%)",
+            }}
+          >
+            <img
+              src={BRAND_LOGO}
+              alt={BRAND_NAME}
+              className="h-full w-full object-contain mix-blend-multiply drop-shadow-[0_18px_28px_rgba(42,26,16,0.12)]"
+            />
+            {!reducedMotion && (
+              <div
+                ref={sheenRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_28%,rgba(255,246,214,0.72)_50%,transparent_72%)]"
+              />
+            )}
+          </div>
         </div>
 
-        <h2 className="mt-6 font-display text-2xl tracking-[0.08em] text-[#F7F4EF] sm:text-4xl md:text-5xl">
-          {BRAND_NAME}
-        </h2>
-        <p className="mt-2 font-nav text-[11px] font-medium tracking-[0.34em] text-[#E8C872] uppercase sm:text-xs">
-          {TAGLINE_PRIMARY}
-        </p>
+        {/* Brand Wordmark & Dual Taglines Matching Logo Espresso + Gold Palette */}
+        <div ref={titleGroupRef} className="mt-3 flex flex-col items-center sm:mt-4">
+          <h1
+            className="font-display text-2xl font-semibold tracking-[0.09em] text-[#2A1A10] sm:text-4xl md:text-5xl"
+            style={{ opacity: reducedMotion ? 1 : 0 }}
+          >
+            {BRAND_NAME}
+          </h1>
+
+          <div
+            className="mt-2.5 flex items-center gap-3"
+            style={{ opacity: reducedMotion ? 1 : 0 }}
+          >
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#C89A3D] sm:w-14" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#B53F25]" />
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#C89A3D] sm:w-14" />
+          </div>
+
+          <p
+            className="mt-2.5 font-nav text-[11px] font-semibold tracking-[0.3em] text-[#8F6521] uppercase sm:text-xs"
+            style={{ opacity: reducedMotion ? 1 : 0 }}
+          >
+            {TAGLINE_PRIMARY}
+          </p>
+          <p
+            className="mt-1 hidden font-nav text-[10px] font-medium tracking-[0.22em] text-[#5C4636]/80 uppercase sm:block"
+            style={{ opacity: reducedMotion ? 1 : 0 }}
+          >
+            {TAGLINE_SECONDARY}
+          </p>
+        </div>
       </div>
 
-      {/* Scene 4: Bottom Golden Progress HUD & Category Track */}
-      <div className="relative z-20 mx-auto w-full max-w-2xl px-5 pb-6 sm:px-6 sm:pb-10">
-        <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#221208]/75 px-5 py-4 shadow-2xl backdrop-blur-md sm:px-6 sm:py-5">
+      {/* Bottom Brushed-Gold Progress Bar & Signature Categories */}
+      <div className="relative z-20 mx-auto w-full max-w-2xl px-6 pb-7 sm:px-8 sm:pb-10">
+        <div className="rounded-2xl border border-[#C89A3D]/35 bg-[#FFFDF9]/82 px-5 py-4 shadow-[0_18px_45px_-22px_rgba(42,26,16,0.22)] backdrop-blur-md sm:px-6 sm:py-5">
           <div className="flex items-center justify-between gap-4">
-            <p className="font-nav text-[11px] font-semibold tracking-[0.26em] text-[#E8C872] uppercase sm:text-xs">
+            <p className="font-nav text-[10px] font-semibold tracking-[0.28em] text-[#8F6521] uppercase sm:text-[11px]">
               CRAFTING YOUR DREAM SPACES
             </p>
-            <span className="font-nav text-sm font-semibold tabular-nums text-[#F7F4EF]">
+            <span className="font-nav text-sm font-semibold tabular-nums text-[#2A1A10]">
               {percent}%
             </span>
           </div>
 
-          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#F7F4EF]/15">
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#2A1A10]/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#A67C2E] via-[#E8C872] to-[#F5DC9B] transition-[width] duration-150 ease-out"
+              className="h-full rounded-full bg-gradient-to-r from-[#4B2E1B] via-[#C89A3D] to-[#E8C872] transition-[width] duration-150 ease-out"
               style={{ width: `${percent}%` }}
             />
           </div>
 
           <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-center font-nav text-[9px] tracking-[0.2em] uppercase sm:justify-between sm:text-[10px]">
             {SPLASH_CATEGORIES.map((label, idx) => {
-              const isHighlighted = scenePhase !== "logo" && idx <= activeCategoryIdx;
+              const isHighlighted = idx <= activeCategoryIdx;
               return (
                 <span
                   key={label}
                   className={`transition-colors duration-300 ${
-                    isHighlighted ? "font-semibold text-[#E8C872]" : "text-[#D8C7B1]/55"
+                    isHighlighted ? "font-semibold text-[#8F6521]" : "text-[#5C4636]/45"
                   }`}
                 >
                   {label}
                   {idx < SPLASH_CATEGORIES.length - 1 && (
-                    <span className="ml-2 hidden text-[#D4AF37]/30 sm:inline">|</span>
+                    <span className="ml-2 hidden text-[#C89A3D]/45 sm:inline">|</span>
                   )}
                 </span>
               );
