@@ -224,11 +224,15 @@ function createQuotePosterTexture({
   accentColor: string;
 }): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = 768;
-  canvas.height = 1024;
+  // Render at 2x HD (1536x2048) for razor-sharp typography up close and at distance
+  canvas.width = 1536;
+  canvas.height = 2048;
   const ctx = canvas.getContext("2d");
 
   if (ctx) {
+    ctx.scale(2, 2);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     // Rich matte fine-art paper / velvet background
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, 768, 1024);
@@ -274,7 +278,7 @@ function createQuotePosterTexture({
 
     // Main serif quote lines
     ctx.fillStyle = textColor;
-    ctx.font = "italic 500 54px Georgia, 'Times New Roman', serif";
+    ctx.font = "italic 600 54px Georgia, 'Times New Roman', serif";
     const lineHeight = 82;
     const totalH = (lines.length - 1) * lineHeight;
     const startY = 515 - totalH / 2;
@@ -292,13 +296,15 @@ function createQuotePosterTexture({
 
     // Bottom sub-caption
     ctx.fillStyle = accentColor;
-    ctx.font = "500 20px system-ui, -apple-system, sans-serif";
+    ctx.font = "600 20px system-ui, -apple-system, sans-serif";
     ctx.fillText(caption, 384, 838);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = 16;
   return tex;
 }
 
@@ -353,10 +359,10 @@ function QuoteWallArtPanel({
 
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
-      {/* Crisp high-resolution artwork face */}
+      {/* Pure razor-sharp HD artwork face — zero washed-out glare, haze, or fog */}
       <mesh position={[0, 0, 0.025]}>
         <planeGeometry args={[width - 0.14, height - 0.14]} />
-        <meshStandardMaterial map={posterTex} roughness={0.62} />
+        <meshBasicMaterial map={posterTex} toneMapped={false} fog={false} />
       </mesh>
       {/* Deep dark-walnut architectural gallery frame */}
       <mesh position={[0, height / 2, 0.036]} castShadow={castShadow}>
@@ -400,7 +406,323 @@ function QuoteWallArtPanel({
 }
 
 /**
- * Interior Hall Wall Molding, Slatted TV Feature Wall, CNC Art Wall,
+ * Generates a high-craft luxury brand advertisement poster texture for
+ * Mahadev P.V.C. Furniture with embedded 4K brand logo.
+ */
+function createBrandAdTexture({
+  variant,
+  eyebrow,
+  logoImg,
+}: {
+  variant: "walnut" | "emerald" | "ivory";
+  eyebrow: string;
+  logoImg?: HTMLImageElement | null;
+}): THREE.CanvasTexture {
+  const isWalnut = variant === "walnut";
+  const isEmerald = variant === "emerald";
+  const isDark = isWalnut || isEmerald;
+  const canvas = document.createElement("canvas");
+  // Render at 2K Ultra-HD (2048x2560) for razor-sharp legible fonts inside & from outside
+  canvas.width = 2048;
+  canvas.height = 2560;
+  const ctx = canvas.getContext("2d");
+
+  if (ctx) {
+    ctx.scale(2, 2);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    // Deep rich museum-grade velvet base tones (rendered true 1:1 via meshBasicMaterial)
+    const bgHex = isEmerald ? "#0d2419" : isWalnut ? "#1c110a" : "#dfd1ba";
+    ctx.fillStyle = bgHex;
+    ctx.fillRect(0, 0, 1024, 1280);
+
+    // Rich radial centerpiece spotlight gradient for luxurious depth
+    const glow = ctx.createRadialGradient(512, 310, 40, 512, 380, 580);
+    if (isEmerald) {
+      glow.addColorStop(0, "rgba(236, 198, 114, 0.22)");
+      glow.addColorStop(0.45, "rgba(28, 70, 48, 0.26)");
+      glow.addColorStop(1, "rgba(6, 18, 12, 0.52)");
+    } else if (isWalnut) {
+      glow.addColorStop(0, "rgba(232, 188, 104, 0.24)");
+      glow.addColorStop(0.5, "rgba(56, 32, 18, 0.22)");
+      glow.addColorStop(1, "rgba(10, 5, 3, 0.55)");
+    } else {
+      glow.addColorStop(0, "rgba(255, 248, 232, 0.35)");
+      glow.addColorStop(1, "rgba(223, 209, 186, 0)");
+    }
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 1024, 1280);
+
+    // Subtle woven linen / museum silk texture
+    for (let y = 0; y < 1280; y += 6) {
+      ctx.fillStyle = isDark ? "rgba(255,244,224,0.018)" : "rgba(34,20,10,0.025)";
+      ctx.fillRect(0, y, 1024, 2);
+    }
+
+    // Subtle diagonal glass gallery reflection sheen (keeps print looking rich, never flat)
+    if (isDark) {
+      const sheen = ctx.createLinearGradient(0, 0, 1024, 1280);
+      sheen.addColorStop(0, "rgba(255, 246, 224, 0.06)");
+      sheen.addColorStop(0.35, "rgba(255, 246, 224, 0.0)");
+      sheen.addColorStop(0.55, "rgba(255, 246, 224, 0.03)");
+      sheen.addColorStop(1, "rgba(0, 0, 0, 0.14)");
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, 1024, 1280);
+    }
+
+    const gold = isDark ? "#e2b963" : "#8a5c16";
+    const goldBright = isDark ? "#f6dc99" : "#6e460d";
+    const ink = isDark ? "#fffaf0" : "#1c120b";
+    const muted = isDark ? "#e8d9bc" : "#443224";
+    const crimson = "#cf4729";
+
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 6;
+    ctx.strokeRect(42, 42, 940, 1196);
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(64, 64, 896, 1152);
+
+    const corners: readonly [number, number, number, number][] = [
+      [42, 42, 1, 1],
+      [982, 42, -1, 1],
+      [42, 1238, 1, -1],
+      [982, 1238, -1, -1],
+    ];
+    ctx.strokeStyle = goldBright;
+    ctx.lineWidth = 6;
+    for (const [cx, cy, dx, dy] of corners) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + dy * 50);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx + dx * 50, cy);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = goldBright;
+    ctx.font = "700 28px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(eyebrow, 512, 120);
+
+    // Subtle double gold halo ring framing the Mahadev 4K logo crest
+    ctx.beginPath();
+    ctx.arc(512, 272, 124, 0, Math.PI * 2);
+    ctx.strokeStyle = isDark ? "rgba(244, 216, 150, 0.52)" : "rgba(138, 92, 22, 0.45)";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Real Mahadev P.V.C. Furniture 4K Logo Crest
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(512, 272, 114, 0, Math.PI * 2);
+    ctx.fillStyle = "#fbf7f0";
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = gold;
+    ctx.stroke();
+    ctx.clip();
+    if (logoImg) {
+      ctx.drawImage(logoImg, 404, 164, 216, 216);
+    } else {
+      ctx.fillStyle = "#4b2e1b";
+      ctx.font = "bold 54px Georgia, serif";
+      ctx.fillText("M", 512, 276);
+    }
+    ctx.restore();
+
+    ctx.save();
+    if (isDark) {
+      ctx.shadowColor = "rgba(0, 0, 0, 0.65)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
+    }
+    ctx.fillStyle = ink;
+    ctx.font = "700 62px Georgia, 'Times New Roman', serif";
+    ctx.fillText("MAHADEV", 512, 450);
+    ctx.fillStyle = goldBright;
+    ctx.font = "700 45px Georgia, 'Times New Roman', serif";
+    ctx.fillText("P.V.C. FURNITURE", 512, 514);
+    ctx.restore();
+
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(212, 566);
+    ctx.lineTo(484, 566);
+    ctx.moveTo(540, 566);
+    ctx.lineTo(812, 566);
+    ctx.stroke();
+    ctx.fillStyle = crimson;
+    ctx.beginPath();
+    ctx.moveTo(512, 548);
+    ctx.lineTo(530, 566);
+    ctx.lineTo(512, 584);
+    ctx.lineTo(494, 566);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = ink;
+    ctx.font = "600 28px Georgia, 'Times New Roman', serif";
+    ctx.fillText("Kitchen Point & Aluminium Furniture", 512, 620);
+    ctx.fillStyle = muted;
+    ctx.font = "600 22px system-ui, -apple-system, sans-serif";
+    ctx.fillText("WOODEN FURNITURE  \u2022  ALL FABRICATION WORKS", 512, 666);
+
+    const leftServices = ["PVC Modular Kitchen", "Wooden Furniture", "PVC & Flush Doors"];
+    const rightServices = [
+      "Aluminium Doors & Windows",
+      "CNC Jali Partitions",
+      "Steel & Fabrication Works",
+    ];
+
+    ctx.fillStyle = isEmerald
+      ? "rgba(8, 18, 12, 0.34)"
+      : isWalnut
+        ? "rgba(10, 6, 4, 0.32)"
+        : "rgba(38, 24, 14, 0.08)";
+    ctx.fillRect(112, 718, 800, 224);
+    ctx.strokeStyle = isDark ? "rgba(223, 185, 104, 0.55)" : "rgba(138, 92, 22, 0.45)";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(112, 718, 800, 224);
+
+    ctx.textAlign = "left";
+    ctx.font = "600 24px system-ui, -apple-system, sans-serif";
+    leftServices.forEach((s, i) => {
+      const y = 774 + i * 58;
+      ctx.fillStyle = goldBright;
+      ctx.fillText("\u25C6", 150, y);
+      ctx.fillStyle = ink;
+      ctx.fillText(s, 186, y);
+    });
+    rightServices.forEach((s, i) => {
+      const y = 774 + i * 58;
+      ctx.fillStyle = goldBright;
+      ctx.fillText("\u25C6", 522, y);
+      ctx.fillStyle = ink;
+      ctx.fillText(s, 558, y);
+    });
+
+    ctx.textAlign = "center";
+    // Contrasting ribbon badge matching the opposite luxury brand tone
+    ctx.fillStyle = isEmerald ? "#3a2517" : "#24432e";
+    ctx.fillRect(166, 982, 692, 58);
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(166, 982, 692, 58);
+    ctx.fillStyle = "#fbf5ea";
+    ctx.font = "700 22px system-ui, -apple-system, sans-serif";
+    ctx.fillText("KAKA PVC PROFILE  \u2022  WATERPROOF & TERMITE-PROOF", 512, 1012);
+
+    ctx.fillStyle = goldBright;
+    ctx.font = "700 32px Georgia, 'Times New Roman', serif";
+    ctx.fillText("Shivlal Gurjar  \u2022  +91 99987 52458", 512, 1106);
+
+    ctx.fillStyle = muted;
+    ctx.font = "600 22px system-ui, -apple-system, sans-serif";
+    ctx.fillText("MANJALPUR, VADODARA  \u2022  GUJARAT, INDIA", 512, 1156);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = 16;
+  return tex;
+}
+
+/**
+ * Museum-framed luxury brand advertisement wall panel embedding the real
+ * Mahadev P.V.C. Furniture 4K logo, services, partner badge, and contact info.
+ */
+function BrandAdWallPanel({
+  position,
+  rotationY = 0,
+  width = 2.48,
+  height = 3.06,
+  variant = "walnut",
+  eyebrow = "OFFICIAL SHOWROOM",
+  castShadow = true,
+}: {
+  position: [number, number, number];
+  rotationY?: number;
+  width?: number;
+  height?: number;
+  variant?: "walnut" | "emerald" | "ivory";
+  eyebrow?: string;
+  castShadow?: boolean;
+}) {
+  const posterTex = useMemo(() => createBrandAdTexture({ variant, eyebrow }), [variant, eyebrow]);
+
+  useEffect(() => {
+    let active = true;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      if (!active) return;
+      const updated = createBrandAdTexture({ variant, eyebrow, logoImg: img });
+      const canvas = updated.image as HTMLCanvasElement;
+      const targetCanvas = posterTex.image as HTMLCanvasElement;
+      const ctx = targetCanvas.getContext("2d");
+      if (ctx) {
+        ctx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
+        ctx.drawImage(canvas, 0, 0);
+        posterTex.needsUpdate = true;
+      }
+      updated.dispose();
+    };
+    img.src = "/images/mahadev_pvc_furniture_logo_4k.png";
+    return () => {
+      active = false;
+      posterTex.dispose();
+    };
+  }, [posterTex, variant, eyebrow]);
+
+  return (
+    <group position={position} rotation={[0, rotationY, 0]}>
+      <mesh position={[0, 0, 0.025]}>
+        <planeGeometry args={[width - 0.14, height - 0.14]} />
+        <meshBasicMaterial map={posterTex} toneMapped={false} fog={false} />
+      </mesh>
+      <mesh position={[0, height / 2, 0.04]} castShadow={castShadow}>
+        <boxGeometry args={[width, 0.09, 0.075]} />
+        <meshStandardMaterial color={INT.walnutDark} roughness={0.42} />
+      </mesh>
+      <mesh position={[0, -height / 2, 0.04]} castShadow={castShadow}>
+        <boxGeometry args={[width, 0.09, 0.075]} />
+        <meshStandardMaterial color={INT.walnutDark} roughness={0.42} />
+      </mesh>
+      {[-width / 2, width / 2].map((fx) => (
+        <mesh key={fx} position={[fx, 0, 0.04]} castShadow={castShadow}>
+          <boxGeometry args={[0.09, height + 0.09, 0.075]} />
+          <meshStandardMaterial color={INT.walnutDark} roughness={0.42} />
+        </mesh>
+      ))}
+      {[-height / 2 + 0.06, height / 2 - 0.06].map((by) => (
+        <mesh key={by} position={[0, by, 0.062]}>
+          <boxGeometry args={[width - 0.11, 0.022, 0.02]} />
+          <meshStandardMaterial color={INT.brass} metalness={0.92} roughness={0.18} />
+        </mesh>
+      ))}
+      <mesh position={[0, height / 2 + 0.16, 0.14]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.022, 0.022, Math.min(1.15, width * 0.56), 12]} />
+        <meshStandardMaterial color={INT.brass} metalness={0.9} roughness={0.2} />
+      </mesh>
+      <mesh position={[0, height / 2 + 0.146, 0.14]}>
+        <boxGeometry args={[Math.min(1.04, width * 0.48), 0.015, 0.02]} />
+        <meshStandardMaterial color={INT.led} emissive={INT.ledEmissive} emissiveIntensity={1.7} />
+      </mesh>
+      {[-0.3, 0.3].map((ax) => (
+        <mesh key={ax} position={[ax, height / 2 + 0.16, 0.065]}>
+          <boxGeometry args={[0.022, 0.022, 0.16]} />
+          <meshStandardMaterial color={INT.brass} metalness={0.9} roughness={0.2} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+/**
+ * Interior Hall Wall Molding, Slatted TV Feature Wall, Brand Ad Walls,
  * Brass Sconces, Warm Cove LEDs, Baseboards & Layered Foot/Area Carpets.
  */
 export function InteriorHallDecor({
@@ -454,18 +776,14 @@ export function InteriorHallDecor({
         height={3.2}
       />
 
-      {/* Curated Motivational Furniture Quote Gallery Wall Panels */}
-      <QuoteWallArtPanel
+      {/* Front-Left Foyer Wall: High-Contrast Espresso Walnut Mahadev P.V.C. Furniture Welcome Advertisement */}
+      <BrandAdWallPanel
         position={[-5.85, 2.38, -2.5]}
         rotationY={Math.PI / 2}
-        width={1.58}
+        width={1.62}
         height={2.12}
-        eyebrow="ART OF LIVING"
-        lines={["â€œDesign with", "purpose.", "Craft with", "passion.â€"]}
-        caption="TIMELESS JOINERY"
-        bgColor="#f4ece0"
-        textColor="#2a1a10"
-        accentColor="#a97b2c"
+        variant="walnut"
+        eyebrow="WELCOME HOME"
         castShadow={castShadow}
       />
       <QuoteWallArtPanel
@@ -474,8 +792,8 @@ export function InteriorHallDecor({
         width={1.92}
         height={2.48}
         eyebrow="MAHADEV P.V.C. FURNITURE"
-        lines={["â€œGood furniture", "turns a house", "into a timeless", "home.â€"]}
-        caption="CRAFTED FOR COMFORT â€¢ BUILT TO LAST"
+        lines={["\u201CGood furniture", "turns a house", "into a timeless", "home.\u201D"]}
+        caption="CRAFTED FOR COMFORT \u2022 BUILT TO LAST"
         bgColor="#2a1d14"
         textColor="#f5ecdd"
         accentColor="#d4ae66"
@@ -487,8 +805,8 @@ export function InteriorHallDecor({
         width={1.26}
         height={1.82}
         eyebrow="TIMELESS QUALITY"
-        lines={["â€œEvery corner", "deserves", "craftsmanship.â€"]}
-        caption="PRECISION â€¢ GRACE"
+        lines={["\u201CEvery corner", "deserves", "craftsmanship.\u201D"]}
+        caption="PRECISION \u2022 GRACE"
         bgColor="#243c2b"
         textColor="#f4ece0"
         accentColor="#d4ae66"
@@ -562,33 +880,26 @@ export function InteriorHallDecor({
         </mesh>
       ))}
 
-      {/* ================= BACK WALL FLANKING STAIRCASE: FRAMED ART & BACKLIT CNC JALI PANEL ================= */}
-      {/* Walnut & brass architectural frame around left wall art */}
-      <mesh position={[-4.05, 3.9, -15.65]}>
-        <boxGeometry args={[2.98, 0.09, 0.08]} />
-        <meshStandardMaterial color={INT.walnut} roughness={0.44} />
-      </mesh>
-      <mesh position={[-4.05, 0.6, -15.65]}>
-        <boxGeometry args={[2.98, 0.09, 0.08]} />
-        <meshStandardMaterial color={INT.walnut} roughness={0.44} />
-      </mesh>
-      {[-5.5, -2.6].map((fx) => (
-        <mesh key={fx} position={[fx, 2.25, -15.65]}>
-          <boxGeometry args={[0.09, 3.38, 0.08]} />
-          <meshStandardMaterial color={INT.walnut} roughness={0.44} />
-        </mesh>
-      ))}
-      {/* Framed Luxury Motivational Furniture Quote Panel on right back wall flanking staircase */}
-      <QuoteWallArtPanel
-        position={[4.05, 2.34, -15.66]}
-        width={2.48}
-        height={3.02}
-        eyebrow="SIGNATURE CRAFTSMANSHIP"
-        lines={["“Great spaces", "begin with", "furniture built", "to inspire.”"]}
-        caption="MAHADEV P.V.C. FURNITURE • VADODARA"
-        bgColor="#2a1d14"
-        textColor="#f5ecdd"
-        accentColor="#d4ae66"
+      {/* ================= BACK WALL FLANKING STAIRCASE: WELCOME & OFFICIAL BRAND ADVERTISEMENT BOARDS ================= */}
+      {/* Left Back Wall (directly facing visitors entering the front double doors): Deep Royal Emerald Welcome Ad */}
+      <BrandAdWallPanel
+        position={[-4.05, 2.38, -15.66]}
+        width={2.62}
+        height={3.18}
+        variant="emerald"
+        eyebrow="WELCOME TO"
+        castShadow={castShadow}
+      />
+      <InteriorWallSconce position={[-5.55, 2.6, -15.64]} />
+      <InteriorWallSconce position={[-2.55, 2.6, -15.64]} />
+
+      {/* Right Back Wall flanking staircase (symmetrical pair): Deep Espresso Walnut Official Brand Ad */}
+      <BrandAdWallPanel
+        position={[4.05, 2.38, -15.66]}
+        width={2.62}
+        height={3.18}
+        variant="walnut"
+        eyebrow="OFFICIAL SHOWROOM"
         castShadow={castShadow}
       />
       <InteriorWallSconce position={[2.55, 2.6, -15.64]} />

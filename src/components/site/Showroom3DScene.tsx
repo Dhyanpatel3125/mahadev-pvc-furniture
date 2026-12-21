@@ -2,7 +2,7 @@ import { ContactShadows, Environment, Lightformer, Sky, Sparkles } from "@react-
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
-import { ExteriorWallDesign } from "./ExteriorWallDesign";
+import { EntranceHeaderSign, ExteriorWallDesign, MainDoorLeafAccents } from "./ExteriorWallDesign";
 import {
   BrassFloorLamp,
   CinematicCoffeeTableTray,
@@ -739,7 +739,6 @@ function ShowroomWorld({
   }, [sharedAssets]);
 
   // Progressive architectural backdrop textures
-  const foyerArtMat = useLoadedTexture("/images/decor.webp", livingLoaded, preset.anisotropy);
   const kitchenWallMat = useLoadedTexture(
     "/images/col-kitchen.jpg",
     kitchenLoaded,
@@ -898,7 +897,7 @@ function ShowroomWorld({
   return (
     <>
       <color attach="background" args={["#eedcc2"]} />
-      <fog attach="fog" args={["#eedcc2", 38, 118]} />
+      <fog attach="fog" args={["#eedcc2", 58, 145]} />
 
       {/* Realistic Golden Hour Sky & Architectural Reflections */}
       <Sky
@@ -1177,11 +1176,15 @@ function ShowroomWorld({
           </group>
         ))}
 
+        {/* Monumental illuminated HD Mahadev P.V.C. Furniture signboard above main doors */}
+        <EntranceHeaderSign castShadow={preset.shadows} />
+
         <group ref={leftDoorRef} position={[-1.62, 2.02, 0.08]}>
           <mesh position={[0.81, 0, 0]} castShadow receiveShadow>
             <boxGeometry args={[1.62, 3.98, 0.12]} />
             <meshStandardMaterial map={textures.doorWood} roughness={0.44} metalness={0.05} />
           </mesh>
+          <MainDoorLeafAccents side="left" />
           <mesh position={[1.45, -0.08, 0.1]} castShadow>
             <cylinderGeometry args={[0.024, 0.024, 1.48, 18]} />
             <meshStandardMaterial
@@ -1205,6 +1208,7 @@ function ShowroomWorld({
             <boxGeometry args={[1.62, 3.98, 0.12]} />
             <meshStandardMaterial map={textures.doorWood} roughness={0.44} metalness={0.05} />
           </mesh>
+          <MainDoorLeafAccents side="right" />
           <mesh position={[-1.45, -0.08, 0.1]} castShadow>
             <cylinderGeometry args={[0.024, 0.024, 1.48, 18]} />
             <meshStandardMaterial
@@ -1284,10 +1288,6 @@ function ShowroomWorld({
         <mesh position={[4.05, 2.34, -15.8]} receiveShadow>
           <boxGeometry args={[3.7, 4.68, 0.24]} />
           <meshStandardMaterial map={textures.plaster} roughness={0.86} />
-        </mesh>
-        <mesh position={[-4.05, 2.25, -15.65]}>
-          <planeGeometry args={[2.8, 3.2]} />
-          <meshStandardMaterial ref={foyerArtMat} color="#ffffff" roughness={0.82} />
         </mesh>
 
         {/* Luxury Decorative Walnut Wall Panels & Backlit TV Feature Wall (Right Wall past Kitchen Door: x = 5.74, z = -12.4) */}
