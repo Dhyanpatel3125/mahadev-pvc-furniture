@@ -2,6 +2,15 @@ import { ContactShadows, Environment, Lightformer, Sky, Sparkles } from "@react-
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
+import { ExteriorWallDesign } from "./ExteriorWallDesign";
+import {
+  BrassFloorLamp,
+  CinematicCoffeeTableTray,
+  DesignerStaircase,
+  InteriorHallDecor,
+  SuitePortalWallDesign,
+  UpperSuiteFeatureWall,
+} from "./InteriorHallAndStairs";
 import { LuxuryGarden } from "./LuxuryGarden";
 import { MercedesAmgGt } from "./MercedesAmgGt";
 import { GLTFModel, LUXURY_PALETTE } from "./ShowroomFurniture";
@@ -1082,27 +1091,13 @@ function ShowroomWorld({
           <meshStandardMaterial map={textures.teakLouver} roughness={0.55} />
         </mesh>
 
-        {[-6.8, 6.8].map((wx) => (
-          <group key={wx} position={[wx, 2.3, 0.32]}>
-            <mesh>
-              <planeGeometry args={[3.2, 3.4]} />
-              <meshPhysicalMaterial
-                color="#4d443b"
-                emissive="#ffcf8c"
-                emissiveIntensity={0.22}
-                roughness={0.08}
-                metalness={0.15}
-                clearcoat={0.9}
-              />
-            </mesh>
-            {[-1.6, 0, 1.6].map((mx) => (
-              <mesh key={mx} position={[mx, 0, 0.03]}>
-                <boxGeometry args={[0.07, 3.46, 0.08]} />
-                <meshStandardMaterial color="#2a241f" metalness={0.55} roughness={0.35} />
-              </mesh>
-            ))}
-          </group>
-        ))}
+        {/* Replaced flat overlapping window stripes & dark fascia with realistic ExteriorWallDesign */}
+        <ExteriorWallDesign
+          travertineTex={textures.travertine}
+          teakLouverTex={textures.teakLouver}
+          doorWoodTex={textures.doorWood}
+          castShadow={preset.shadows}
+        />
 
         {/* Upper Floor Slab & Cantilevered Glass Balcony */}
         <mesh position={[0, 4.72, 0.6]} castShadow receiveShadow>
@@ -1113,18 +1108,6 @@ function ShowroomWorld({
           <boxGeometry args={[25.8, 0.05, 4.8]} />
           <meshStandardMaterial map={textures.doorWood} roughness={0.5} />
         </mesh>
-        <mesh position={[0, 4.72, 3.22]}>
-          <boxGeometry args={[5.4, 0.38, 0.05]} />
-          <meshStandardMaterial color="#24201c" roughness={0.35} metalness={0.4} />
-        </mesh>
-        <mesh position={[0, 4.72, 3.255]}>
-          <boxGeometry args={[4.8, 0.03, 0.02]} />
-          <meshStandardMaterial
-            color={LUXURY_PALETTE.champagneGold}
-            metalness={0.92}
-            roughness={0.18}
-          />
-        </mesh>
 
         <mesh position={[-5.2, 6.75, -1.8]} castShadow receiveShadow>
           <boxGeometry args={[9.4, 3.7, 3.6]} />
@@ -1134,25 +1117,6 @@ function ShowroomWorld({
           <boxGeometry args={[9.0, 3.7, 3.6]} />
           <meshStandardMaterial map={textures.teakLouver} roughness={0.52} />
         </mesh>
-        <group position={[0, 6.65, -0.02]}>
-          <mesh>
-            <planeGeometry args={[10.4, 3.1]} />
-            <meshPhysicalMaterial
-              color="#433c34"
-              emissive="#ffd699"
-              emissiveIntensity={0.28}
-              roughness={0.06}
-              metalness={0.18}
-              clearcoat={0.92}
-            />
-          </mesh>
-          {[-5.2, -2.6, 0, 2.6, 5.2].map((mx) => (
-            <mesh key={mx} position={[mx, 0, 0.04]}>
-              <boxGeometry args={[0.07, 3.16, 0.08]} />
-              <meshStandardMaterial color="#24201c" metalness={0.6} roughness={0.35} />
-            </mesh>
-          ))}
-        </group>
         <mesh position={[0.4, 8.68, -0.4]} castShadow receiveShadow>
           <boxGeometry args={[24.5, 0.38, 6.8]} />
           <meshStandardMaterial map={textures.travertine} roughness={0.68} />
@@ -1354,84 +1318,100 @@ function ShowroomWorld({
           </mesh>
         </group>
 
-        {/* Luxury Textured Living Room Carpet */}
-        <mesh position={[-0.4, 0.052, -10.2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <planeGeometry args={[6.2, 5.8]} />
-          <meshStandardMaterial map={textures.carpet} roughness={0.95} />
-        </mesh>
+        {/* Luxury Interior Wall Moldings, Backlit CNC Feature Wall, Sconces & Layered Foot/Hall Carpets */}
+        <InteriorHallDecor teakLouverTex={textures.teakLouver} castShadow={preset.shadows} />
 
         {preset.contactShadows && (
           <ContactShadows
-            position={[-0.4, 0.056, -10.2]}
+            position={[-0.35, 0.058, -10.5]}
             scale={15}
-            blur={2.1}
-            opacity={0.34}
+            blur={1.85}
+            opacity={0.46}
             far={3.5}
             resolution={256}
             frames={1}
-            color="#3b2c1e"
+            color="#2b1f14"
           />
         )}
+        {/* Warm cinematic focal light directly over living hall coffee table & chairs */}
+        <pointLight position={[-0.35, 2.45, -10.5]} intensity={11} distance={9} color="#ffdfb3" />
 
-        {/* Real Poly Haven GLTF Living Room Furniture (stage 2) */}
+        {/* Real Poly Haven GLTF Living Room Furniture — Balanced Professional Conversation Setup */}
         {livingLoaded && (
           <Suspense fallback={null}>
-            {/* Premium Cream-Colored Sofa (Sofa_01 — Cream Linen + Carved Walnut Plinth) */}
+            {/* Primary Cream Sofa facing TV Feature Wall across center coffee table */}
             <GLTFModel
               url="/models/Sofa_01/Sofa_01_1k.gltf"
-              position={[-2.45, 0.04, -10.2]}
+              position={[-2.35, 0.04, -10.5]}
               rotationY={Math.PI / 2}
               targetWidth={2.55}
               metalnessOverride={0.02}
-              envMapIntensity={1.25}
+              envMapIntensity={1.4}
+            />
+            {/* Sculpted Floor Lamp illuminating Sofa & Lounge Chair */}
+            <BrassFloorLamp position={[-2.95, 0.04, -12.35]} castShadow={preset.shadows} />
+            {/* Sculpted Side Table tucked neatly beside Sofa Armrest */}
+            <GLTFModel
+              url="/models/side_table_01/side_table_01_1k.gltf"
+              position={[-2.35, 0.04, -8.65]}
+              targetHeight={0.56}
+              metalnessOverride={0.04}
+              envMapIntensity={1.4}
+            />
+            <GLTFModel
+              url="/models/brass_vase_01/brass_vase_01_1k.gltf"
+              position={[-2.35, 0.6, -8.65]}
+              targetHeight={0.28}
+              metalnessOverride={0.88}
             />
 
-            {/* Marble Coffee Table (coffee_table_round_01) */}
+            {/* Centered Carrara Marble Coffee Table with styled Tray, Art Books, Candle & Tea Set */}
             <GLTFModel
               url="/models/coffee_table_round_01/coffee_table_round_01_1k.gltf"
-              position={[-0.25, 0.04, -10.2]}
+              position={[-0.35, 0.04, -10.5]}
               targetHeight={0.46}
-              metalnessOverride={0.08}
-              envMapIntensity={1.35}
+              metalnessOverride={0.1}
+              envMapIntensity={1.65}
             />
+            <CinematicCoffeeTableTray position={[-0.35, 0.5, -10.5]} rotationY={0.25} />
             <GLTFModel
               url="/models/tea_set_01/tea_set_01_1k.gltf"
-              position={[-0.36, 0.5, -10.12]}
+              position={[-0.58, 0.5, -10.22]}
               targetHeight={0.11}
             />
             <GLTFModel
               url="/models/ceramic_vase_02/ceramic_vase_02_1k.gltf"
-              position={[0.02, 0.5, -10.34]}
+              position={[0.04, 0.5, -10.68]}
               targetHeight={0.24}
             />
 
-            {/* Designer Chairs: Cream Linen Armchair, Olive-Sage Velvet Chair, Cognac Oak Lounge Chair */}
+            {/* Symmetrical Designer Conversation Chairs angled inward toward Coffee Table & TV */}
             <GLTFModel
               url="/models/ArmChair_01/ArmChair_01_1k.gltf"
-              position={[-0.55, 0.04, -7.25]}
-              rotationY={-0.35}
+              position={[1.38, 0.04, -9.15]}
+              rotationY={-2.32}
               targetHeight={0.95}
-              metalnessOverride={0.02}
-              envMapIntensity={1.25}
+              metalnessOverride={0.03}
+              envMapIntensity={1.52}
             />
             <GLTFModel
               url="/models/GreenChair_01/GreenChair_01_1k.gltf"
-              position={[1.45, 0.04, -12.6]}
-              rotationY={-2.45}
+              position={[1.38, 0.04, -11.95]}
+              rotationY={-0.84}
               targetHeight={0.94}
-              metalnessOverride={0.02}
-              envMapIntensity={1.28}
+              metalnessOverride={0.03}
+              envMapIntensity={1.55}
             />
             <GLTFModel
               url="/models/mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf"
-              position={[1.75, 0.04, -7.5]}
-              rotationY={-0.72}
+              position={[-2.15, 0.04, -13.1]}
+              rotationY={0.68}
               targetHeight={0.86}
-              metalnessOverride={0.02}
-              envMapIntensity={1.25}
+              metalnessOverride={0.03}
+              envMapIntensity={1.48}
             />
 
-            {/* Luxury TV Console Unit & Decor */}
+            {/* Luxury TV Console Unit & Decor centered beneath OLED TV Display */}
             <GLTFModel
               url="/models/modern_wooden_cabinet/modern_wooden_cabinet_1k.gltf"
               position={[5.25, 0.04, -12.5]}
@@ -1452,13 +1432,18 @@ function ShowroomWorld({
               metalnessOverride={0.86}
             />
 
-            {/* Foyer Console Welcome Accent & Indoor Botanical Plants */}
+            {/* Styled Foyer Entry Console & Indoor Botanicals framing Hall & Corners */}
             <GLTFModel
               url="/models/ClassicConsole_01/ClassicConsole_01_1k.gltf"
-              position={[-4.9, 0.04, -2.5]}
+              position={[-5.12, 0.04, -2.5]}
               rotationY={Math.PI / 2}
               targetHeight={0.82}
               metalnessOverride={0.04}
+            />
+            <GLTFModel
+              url="/models/ceramic_vase_02/ceramic_vase_02_1k.gltf"
+              position={[-5.12, 0.86, -2.5]}
+              targetHeight={0.28}
             />
             <GLTFModel
               url="/models/calathea_orbifolia_01/calathea_orbifolia_01_1k.gltf"
@@ -1476,8 +1461,8 @@ function ShowroomWorld({
               targetHeight={1.02}
             />
 
-            {/* Elegant Ceiling Chandelier over Living Area */}
-            <group position={[-0.25, 3.88, -10.2]}>
+            {/* Elegant Ceiling Chandelier centered directly over the Coffee Table */}
+            <group position={[-0.35, 3.88, -10.5]}>
               <mesh position={[0, 0.42, 0]}>
                 <cylinderGeometry args={[0.014, 0.014, 0.85, 10]} />
                 <meshStandardMaterial
@@ -1498,7 +1483,7 @@ function ShowroomWorld({
 
         {/* Hover-Interactive Living Room Hotspots */}
         <HotspotPin
-          position={[-2.2, 1.25, -10.2]}
+          position={[-2.15, 1.25, -10.5]}
           spot={HERO_HOTSPOTS["cream-sofa"]!}
           visible={showLivingHotspots}
           active={activeHotspot?.id === "cream-sofa"}
@@ -1506,7 +1491,7 @@ function ShowroomWorld({
           onSelect={onSelectHotspot}
         />
         <HotspotPin
-          position={[-0.25, 0.92, -10.2]}
+          position={[-0.35, 0.92, -10.5]}
           spot={HERO_HOTSPOTS["marble-table"]!}
           visible={showLivingHotspots}
           active={activeHotspot?.id === "marble-table"}
@@ -1514,7 +1499,7 @@ function ShowroomWorld({
           onSelect={onSelectHotspot}
         />
         <HotspotPin
-          position={[-0.55, 1.32, -7.25]}
+          position={[1.38, 1.32, -9.15]}
           spot={HERO_HOTSPOTS["designer-chair"]!}
           visible={showLivingHotspots}
           active={activeHotspot?.id === "designer-chair"}
@@ -1766,97 +1751,22 @@ function ShowroomWorld({
         />
       </group>
 
-      {/* ================= SCENE 7: NATURAL OAK STAIRCASE, TRANSPARENT GLASS RAILING & BLACK METAL HANDRAILS ================= */}
-      <group>
-        {/* 14 Natural Oak Steps climbing smoothly from Living Hall (z=-15.8) to Upper Floor (z=-23.6, y=3.92) */}
-        {Array.from({ length: 14 }).map((_, i) => {
-          const stepY = i * 0.28 + 0.14;
-          const stepZ = -15.8 - i * 0.58;
-          return (
-            <group key={i}>
-              <mesh
-                position={[0, stepY, stepZ]}
-                geometry={sharedAssets.stairStepGeo}
-                castShadow={preset.shadows}
-                receiveShadow={preset.shadows}
-              >
-                <meshStandardMaterial map={textures.oak} roughness={0.48} />
-              </mesh>
-              <mesh
-                position={[0, stepY + 0.132, stepZ + 0.305]}
-                geometry={sharedAssets.stairLedGeo}
-                material={sharedAssets.stairLedMat}
-              />
-            </group>
-          );
-        })}
-
-        {/* Double-Height Stairwell Walls: Left Steel Courtyard Window & Right Fluted Walnut Panels (col-interior-foyer.jpg) */}
-        <mesh position={[-2.38, 4.1, -20.2]} rotation={[0, Math.PI / 2, 0]} receiveShadow>
-          <planeGeometry args={[10.4, 8.4]} />
-          <meshStandardMaterial map={textures.plaster} roughness={0.86} />
-        </mesh>
-        <CourtyardWindowWithCurtains
-          position={[-2.34, 4.3, -19.8]}
-          rotationY={Math.PI / 2}
-          width={4.6}
-          height={6.8}
-          plasterTex={textures.plaster}
-        />
-        <mesh position={[2.38, 4.1, -20.2]} rotation={[0, -Math.PI / 2, 0]} receiveShadow>
-          <planeGeometry args={[10.4, 8.4]} />
-          <meshStandardMaterial map={textures.teakLouver} roughness={0.5} />
-        </mesh>
-        <mesh position={[0, 8.3, -20.2]} rotation={[Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[5.2, 10.6]} />
-          <meshStandardMaterial map={textures.plaster} roughness={0.92} />
-        </mesh>
-
-        {/* Transparent Tempered Glass Railing Panels + Matte Black Metal Handrails along Stair Flight */}
-        {[-2.04, 2.04].map((rx) => (
-          <group key={rx}>
-            <mesh position={[rx, 2.55, -19.65]} rotation={[0.45, 0, 0]}>
-              <boxGeometry args={[0.04, 1.12, 9.2]} />
-              <meshPhysicalMaterial
-                color="#dce6ee"
-                transparent
-                opacity={0.28}
-                roughness={0.05}
-                metalness={0.08}
-                clearcoat={0.95}
-              />
-            </mesh>
-            <mesh position={[rx, 3.06, -19.65]} rotation={[0.45, 0, 0]} castShadow>
-              <boxGeometry args={[0.07, 0.055, 9.25]} />
-              <meshStandardMaterial color="#1b1a18" metalness={0.72} roughness={0.28} />
-            </mesh>
-          </group>
-        ))}
-
-        {/* Upper Floor Oak Landing & Glass/Black-Metal Mezzanine Balustrade */}
-        <mesh position={[0, 3.92, -26.1]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <planeGeometry args={[5.2, 4.4]} />
-          <meshStandardMaterial map={textures.oak} roughness={0.5} />
-        </mesh>
-        {[-2.04, 2.04].map((lx) => (
-          <group key={lx} position={[lx, 4.48, -26.0]}>
-            <mesh>
-              <boxGeometry args={[0.04, 1.08, 4.0]} />
-              <meshPhysicalMaterial
-                color="#dce6ee"
-                transparent
-                opacity={0.28}
-                roughness={0.05}
-                clearcoat={0.95}
-              />
-            </mesh>
-            <mesh position={[0, 0.55, 0]}>
-              <boxGeometry args={[0.07, 0.055, 4.04]} />
-              <meshStandardMaterial color="#1b1a18" metalness={0.72} roughness={0.28} />
-            </mesh>
-          </group>
-        ))}
-      </group>
+      {/* ================= SCENE 7: GRAND DESIGNER CARPETED STAIRCASE & BRASS STAIR RODS ================= */}
+      <DesignerStaircase
+        oakTex={textures.oak}
+        plasterTex={textures.plaster}
+        teakLouverTex={textures.teakLouver}
+        castShadow={preset.shadows}
+        courtyardWindowSlot={
+          <CourtyardWindowWithCurtains
+            position={[-2.34, 4.3, -19.8]}
+            rotationY={Math.PI / 2}
+            width={4.6}
+            height={6.8}
+            plasterTex={textures.plaster}
+          />
+        }
+      />
 
       {/* ================= SCENE 8: SUITE ENTRANCE PARTITION WALL & SOLID WOOD DOOR (z = -28.0, y = 3.92) ================= */}
       <group position={[0, 3.92, -28.0]}>
@@ -1872,6 +1782,13 @@ function ShowroomWorld({
           <boxGeometry args={[1.9, 1.48, 0.24]} />
           <meshStandardMaterial map={textures.plaster} roughness={0.86} />
         </mesh>
+
+        {/* Grand Suite Entrance Fluted Walnut Portal, Nameplate, Moldings, Sconces & Ceiling Soffit */}
+        <SuitePortalWallDesign
+          plasterTex={textures.plaster}
+          teakLouverTex={textures.teakLouver}
+          castShadow={preset.shadows}
+        />
 
         {/* Walnut Door Jambs & Architrave */}
         <mesh position={[-0.9, 1.55, 0]} castShadow>
@@ -1930,20 +1847,15 @@ function ShowroomWorld({
           <meshStandardMaterial map={textures.plaster} roughness={0.86} />
         </mesh>
 
-        {/* Luxury Fluted Walnut Wall Panels + Architectural Showcase Frame */}
-        {[-4.2, 4.2].map((wx) => (
-          <mesh key={wx} position={[wx, 2.28, -39.52]} receiveShadow>
-            <planeGeometry args={[3.4, 4.4]} />
-            <meshStandardMaterial map={textures.teakLouver} roughness={0.48} />
-          </mesh>
-        ))}
-        <mesh position={[0, 2.75, -39.52]}>
+        {/* Luxury Marble, 3D Fluted Walnut, Backlit Niches, Framed Art & Bordered Lounge Carpet */}
+        <UpperSuiteFeatureWall
+          marbleTex={textures.marble}
+          teakLouverTex={textures.teakLouver}
+          castShadow={preset.shadows}
+        />
+        <mesh position={[0, 2.75, -39.46]}>
           <planeGeometry args={[2.2, 1.55]} />
           <meshStandardMaterial ref={suiteArtMat} color="#ffffff" roughness={0.82} />
-        </mesh>
-        <mesh position={[0, 4.42, -39.42]}>
-          <boxGeometry args={[11.2, 0.04, 0.08]} />
-          <meshStandardMaterial color="#ffe4b5" emissive="#ffd088" emissiveIntensity={1.0} />
         </mesh>
 
         {/* Large Sunlit Suite Window & Premium Linen Curtains (Left Wall) */}
@@ -1955,62 +1867,62 @@ function ShowroomWorld({
           plasterTex={textures.plaster}
         />
 
-        {/* Luxury Cream/Beige Textured Lounge Carpet */}
-        <mesh position={[0, 0.012, -35.2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-          <planeGeometry args={[5.8, 5.0]} />
-          <meshStandardMaterial map={textures.carpet} roughness={0.96} />
-        </mesh>
-
         {preset.contactShadows && (
           <ContactShadows
             position={[0, 0.016, -34.8]}
             scale={13}
-            blur={2.1}
-            opacity={0.34}
+            blur={1.8}
+            opacity={0.48}
             far={3.5}
             resolution={256}
             frames={1}
-            color="#3b2c1e"
+            color="#2b1f14"
           />
         )}
+        {/* Warm cinematic focal light directly over upper lounge chairs & marble table */}
+        <pointLight position={[0, 2.35, -35.2]} intensity={12} distance={8.5} color="#ffdfb3" />
 
         {/* Real Poly Haven GLTF Custom Interior Lounge, Cabinetry, Dressing Vanity, Mirror & Chandelier (Zero Beds) */}
         {upperSuiteLoaded && (
           <Suspense fallback={null}>
-            {/* Centerpiece Marble Coffee Table + Sculpted Designer Chairs Lounge Group */}
+            {/* Centerpiece Marble Coffee Table + Styled Tray, Books, Candle & Designer Chairs */}
             <group position={[0, 0, -35.6]}>
               <GLTFModel
                 url="/models/coffee_table_round_01/coffee_table_round_01_1k.gltf"
                 targetHeight={0.46}
-                metalnessOverride={0.08}
-                envMapIntensity={1.35}
+                metalnessOverride={0.1}
+                envMapIntensity={1.65}
               />
+              <CinematicCoffeeTableTray position={[0, 0.46, 0.02]} rotationY={-0.18} />
               <GLTFModel
                 url="/models/tea_set_01/tea_set_01_1k.gltf"
-                position={[-0.14, 0.46, 0.08]}
+                position={[-0.28, 0.46, 0.16]}
                 targetHeight={0.11}
               />
               <GLTFModel
                 url="/models/ceramic_vase_02/ceramic_vase_02_1k.gltf"
-                position={[0.22, 0.46, -0.12]}
+                position={[0.26, 0.46, -0.16]}
                 targetHeight={0.24}
               />
               <GLTFModel
                 url="/models/ArmChair_01/ArmChair_01_1k.gltf"
-                position={[-1.45, 0, -0.45]}
-                rotationY={1.15}
+                position={[-1.38, 0, -0.35]}
+                rotationY={1.0}
                 targetHeight={0.95}
-                metalnessOverride={0.02}
-                envMapIntensity={1.28}
+                metalnessOverride={0.03}
+                envMapIntensity={1.55}
               />
               <GLTFModel
                 url="/models/GreenChair_01/GreenChair_01_1k.gltf"
-                position={[1.45, 0, -0.45]}
-                rotationY={-1.15}
+                position={[1.38, 0, -0.35]}
+                rotationY={-1.0}
                 targetHeight={0.94}
-                metalnessOverride={0.02}
-                envMapIntensity={1.3}
+                metalnessOverride={0.03}
+                envMapIntensity={1.58}
               />
+              {/* Flanking Champagne-Brass Floor Lamps creating warm rim lighting on the chairs */}
+              <BrassFloorLamp position={[-2.38, 0, -0.95]} castShadow={preset.shadows} />
+              <BrassFloorLamp position={[2.38, 0, -0.95]} castShadow={preset.shadows} />
             </group>
 
             {/* Back Wall Walnut Credenza & Side Accent Tables + Cylindrical Stone Lamps */}
