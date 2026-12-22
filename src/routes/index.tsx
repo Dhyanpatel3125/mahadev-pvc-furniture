@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,6 +18,10 @@ import { ProductCard } from "@/components/collections/ProductCard";
 import { Footer } from "@/components/site/Footer";
 import { HomeTour } from "@/components/site/HomeTour";
 import { Navbar } from "@/components/site/Navbar";
+import {
+  AnimatedPageChapter,
+  ShowroomExitCurvedSheet,
+} from "@/components/site/PostHeroRevealShell";
 import { useScrollAnimations } from "@/components/site/useReveal";
 import {
   Accordion,
@@ -77,17 +80,39 @@ function Index() {
       <Navbar overHero />
       <main>
         <HomeTour />
-        <AboutSection />
-        <ServicesSection />
-        <CollectionsSection />
-        <FeaturedSection />
-        <CraftsmanshipSection />
-        <InteriorGallerySection />
-        <WhyChooseUsSection />
-        <FaqSection />
-        <HomeContactSection />
+        <ShowroomExitCurvedSheet>
+          <AnimatedPageChapter accentLine={false} direction="center">
+            <AboutSection />
+          </AnimatedPageChapter>
+          <AnimatedPageChapter direction="left">
+            <ServicesSection />
+          </AnimatedPageChapter>
+          <AnimatedPageChapter direction="right">
+            <CollectionsSection />
+          </AnimatedPageChapter>
+          <AnimatedPageChapter direction="left">
+            <FeaturedSection />
+          </AnimatedPageChapter>
+          <AnimatedPageChapter tone="dark" direction="right" curtain="walnut">
+            <CraftsmanshipSection />
+          </AnimatedPageChapter>
+          <AnimatedPageChapter direction="left" curtain="ivory">
+            <InteriorGallerySection />
+          </AnimatedPageChapter>
+          <AnimatedPageChapter direction="right">
+            <WhyChooseUsSection />
+          </AnimatedPageChapter>
+          <AnimatedPageChapter direction="left">
+            <FaqSection />
+          </AnimatedPageChapter>
+          <AnimatedPageChapter direction="right" stack={false}>
+            <HomeContactSection />
+          </AnimatedPageChapter>
+          <AnimatedPageChapter accentLine={false} direction="center" stack={false}>
+            <Footer />
+          </AnimatedPageChapter>
+        </ShowroomExitCurvedSheet>
       </main>
-      <Footer />
     </div>
   );
 }
@@ -99,43 +124,69 @@ function AboutSection() {
       id="about"
       className="mx-auto grid max-w-7xl scroll-mt-20 items-center gap-14 px-6 py-28 lg:grid-cols-12 lg:gap-16"
     >
-      <div
-        className="hover-fx relative aspect-[4/5] overflow-hidden rounded-3xl lg:col-span-6"
-        data-clip
-        data-zoom
-      >
-        <div className="photo-hover-layer h-full w-full">
-          <img
-            src="/images/tour-exterior.webp"
-            alt={`${BRAND_NAME} showroom in Manjalpur, Vadodara`}
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
+      <div className="relative lg:col-span-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-3 -left-3 h-20 w-20 rounded-tl-3xl border-t-2 border-l-2 border-[#C9A46C]/65"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 rounded-br-3xl border-r-2 border-b-2 border-[#2F4E37]/35"
+        />
+        <div
+          className="flow-sheen relative overflow-hidden rounded-3xl shadow-[0_28px_64px_-28px_rgba(43,28,20,0.28)]"
+          data-curtain-left
+          data-zoom
+        >
+          <div className="hover-fx relative aspect-[4/5] overflow-hidden rounded-3xl">
+            <div className="photo-hover-layer h-full w-full">
+              <img
+                src="/images/tour-exterior.webp"
+                alt={`${BRAND_NAME} showroom in Manjalpur, Vadodara`}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </div>
-      <div data-reveal className="lg:col-span-6">
-        <p className={eyebrow}>01 — ABOUT US</p>
-        <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl md:text-6xl">
-          {TAGLINE_PRIMARY}
-        </h2>
-        <p className="mt-3 font-sans text-xs font-semibold tracking-[0.22em] text-[#6B4935] uppercase">
-          {TAGLINE_SECONDARY}
-        </p>
-        <p className="mt-6 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
-          {BRAND_NAME} is a furniture and fabrication business owned by{" "}
-          <span className="font-medium text-[#292724]">{OWNER_NAME}</span> in Manjalpur, Vadodara.
-          We specialize in PVC furniture, PVC modular kitchens, aluminium furniture, wooden
-          furniture, and all fabrication works crafted for lasting durability and everyday comfort.
-        </p>
+      <div className="lg:col-span-6">
+        <div data-flow-right data-cinema-text>
+          <p className={eyebrow}>01 — ABOUT US</p>
+          <div
+            data-line-grow-left
+            aria-hidden="true"
+            className="mt-3 h-px w-24 bg-gradient-to-r from-[#C9A46C] to-transparent"
+          />
+          <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl md:text-6xl">
+            {TAGLINE_PRIMARY}
+          </h2>
+          <p className="mt-3 font-sans text-xs font-semibold tracking-[0.22em] text-[#6B4935] uppercase">
+            {TAGLINE_SECONDARY}
+          </p>
+          <p className="mt-6 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
+            {BRAND_NAME} is a furniture and fabrication business owned by{" "}
+            <span className="font-medium text-[#292724]">{OWNER_NAME}</span> in Manjalpur, Vadodara.
+            We specialize in PVC furniture, PVC modular kitchens, aluminium furniture, wooden
+            furniture, and all fabrication works crafted for lasting durability and everyday
+            comfort.
+          </p>
+        </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4">
+          <div
+            data-stagger-item
+            className="rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5"
+          >
             <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase">
               Proprietor
             </p>
             <p className="mt-1 font-display text-xl text-[#292724]">{OWNER_NAME}</p>
             <p className="mt-0.5 font-sans text-xs text-[#5C5349]">Manjalpur, Vadodara</p>
           </div>
-          <div className="rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4">
+          <div
+            data-stagger-item
+            className="rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5"
+          >
             <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase">
               Profile Partner
             </p>
@@ -146,11 +197,17 @@ function AboutSection() {
             <p className="mt-0.5 font-sans text-xs text-[#5C5349]">Waterproof PVC &amp; Hardware</p>
           </div>
         </div>
-        <div className="mt-8 flex flex-wrap gap-4">
-          <Link to="/about" className={btnLine}>
+        <div data-stagger-item className="mt-8 flex flex-wrap gap-4">
+          <Link to="/about" data-magnetic className={`${btnLine} cinema-btn-mag`}>
             Our Story &amp; Details <ArrowRight className="h-4 w-4" />
           </Link>
-          <a href={MAPS_URL} target="_blank" rel="noreferrer" className={btnDark}>
+          <a
+            href={MAPS_URL}
+            target="_blank"
+            rel="noreferrer"
+            data-magnetic
+            className={`${btnDark} cinema-btn-mag`}
+          >
             Google Maps Directions <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
@@ -167,8 +224,8 @@ function ServicesSection() {
       className="scroll-mt-20 border-y border-[#E2DACD] bg-gradient-to-b from-[#FAF7F2] via-[#F7F4EF] to-[#EFE8DC]/70 py-24 text-[#292724] sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div data-flow-left data-cinema-text className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#C7D6C8] bg-[#E9EFE9] px-3.5 py-1 font-nav text-[11px] font-semibold tracking-[0.24em] text-[#2F4E37] uppercase">
               {BRAND_NAME} • {TAGLINE_PRIMARY}
             </p>
@@ -180,7 +237,7 @@ function ServicesSection() {
               doors, and custom wooden interiors crafted with {PROFILE_PARTNER} in Vadodara.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div data-flow-right className="flex flex-wrap gap-3">
             <a
               href={PHONE_HREF}
               className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#CFC6B8] bg-[#FFFFFF] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.18em] text-[#292724] uppercase transition-colors duration-300 hover:border-[#2F4E37] hover:text-[#2F4E37]"
@@ -207,7 +264,7 @@ function ServicesSection() {
               id={service.id}
               to={service.targetTo}
               hash={service.targetHash}
-              data-reveal
+              data-flow-wave
               className="group flex scroll-mt-24 flex-col overflow-hidden rounded-3xl border border-[#E2DACD] bg-[#FFFFFF] p-4 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3A5A40]/45 hover:shadow-[0_28px_56px_-22px_rgba(47,78,55,0.16)] sm:p-5"
             >
               <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#EFE8DC]">
@@ -260,20 +317,27 @@ function CollectionsSection() {
       className="scroll-mt-20 border-y border-[#D8C7B1]/60 bg-[#D8C7B1]/25 py-28"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div data-flow-left className="max-w-2xl">
             <p className={eyebrow}>02 — COLLECTIONS</p>
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl md:text-6xl">
+            <div
+              data-line-grow-left
+              aria-hidden="true"
+              className="mt-3 h-px w-20 bg-gradient-to-r from-[#C9A46C] to-transparent"
+            />
+            <h2 className="collections-heading-blink mt-4 font-display text-4xl sm:text-5xl md:text-6xl">
               Explore Our Collections
             </h2>
-            <p className="mt-4 font-sans text-lg text-[#5C5349]">
+            <p className="collections-sub-blink mt-4 font-sans text-lg text-[#5C5349]">
               Six specialized furniture categories thoughtfully crafted for every room and
               workspace.
             </p>
           </div>
-          <Link to="/collections" className={btnLine}>
-            View All Collections <ArrowRight className="h-4 w-4" />
-          </Link>
+          <div data-flow-right>
+            <Link to="/collections" data-magnetic className={`${btnLine} cinema-btn-mag`}>
+              View All Collections <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
 
         <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -282,7 +346,7 @@ function CollectionsSection() {
               key={c.slug}
               to="/collections/$category"
               params={{ category: c.slug }}
-              data-reveal
+              data-flow-wave
               className={`group block overflow-hidden rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-3.5 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#3A5A40]/55 hover:shadow-[0_28px_56px_-24px_rgba(47,78,55,0.16)] ${
                 idx % 3 === 1 ? "lg:mt-8" : ""
               }`}
@@ -332,14 +396,19 @@ function FeaturedSection() {
 
   return (
     <section id="featured" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-28">
-      <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div data-flow-left>
           <p className={eyebrow}>03 — FEATURED PRODUCTS</p>
+          <div
+            data-line-grow-left
+            aria-hidden="true"
+            className="mt-3 h-px w-20 bg-gradient-to-r from-[#C9A46C] to-transparent"
+          />
           <h2 className="mt-4 max-w-xl font-display text-4xl sm:text-5xl md:text-6xl">
             Designed to Make Every Space Special
           </h2>
         </div>
-        <div className="flex flex-col items-start gap-2 md:items-end">
+        <div data-flow-right className="flex flex-col items-start gap-2 md:items-end">
           <p className="max-w-sm font-sans text-sm text-[#5C5349] md:text-right">
             Ask us about sizes, wood finishes, and availability directly on WhatsApp.
           </p>
@@ -354,11 +423,9 @@ function FeaturedSection() {
 
       <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map((product, i) => (
-          <ProductCard
-            key={product.slug}
-            product={product}
-            className={i % 3 === 1 ? "lg:mt-10" : ""}
-          />
+          <div key={product.slug} data-cinema-depth-col className={i % 3 === 1 ? "lg:mt-10" : ""}>
+            <ProductCard product={product} />
+          </div>
         ))}
       </div>
     </section>
@@ -370,10 +437,15 @@ function CraftsmanshipSection() {
   return (
     <section id="craftsmanship" className="bg-[#292724] py-28 text-[#F7F4EF]">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12 lg:gap-16">
-        <div data-reveal className="lg:col-span-6">
+        <div data-flow-left data-cinema-text className="lg:col-span-6">
           <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#B8D0BC] uppercase">
             04 — OUR CRAFTSMANSHIP
           </p>
+          <div
+            data-line-grow-left
+            aria-hidden="true"
+            className="mt-3 h-px w-24 bg-gradient-to-r from-[#C9A46C] to-transparent"
+          />
           <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl md:text-6xl">
             Honest Timber, Stone &amp; Hand-Rubbed Finishes.
           </h2>
@@ -395,7 +467,8 @@ function CraftsmanshipSection() {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-[#49423B] bg-[#332E29] p-5"
+                data-stagger-item
+                className="rounded-2xl border border-[#49423B] bg-[#332E29] p-5 transition-colors duration-300 hover:border-[#C9A46C]/50"
               >
                 <p className="font-display text-xl text-[#F7F4EF]">{item.label}</p>
                 <p className="mt-2 font-sans text-sm text-[#D8C7B1]">{item.desc}</p>
@@ -405,7 +478,10 @@ function CraftsmanshipSection() {
         </div>
 
         <div className="grid grid-cols-2 gap-5 lg:col-span-6">
-          <div data-clip className="aspect-[3/4] overflow-hidden rounded-2xl">
+          <div
+            data-curtain-right
+            className="flow-sheen aspect-[3/4] overflow-hidden rounded-2xl shadow-xl"
+          >
             <img
               src="/images/craft.webp"
               alt="Craftsman hand-sanding solid wood chair joinery"
@@ -413,7 +489,10 @@ function CraftsmanshipSection() {
               className="h-full w-full object-cover"
             />
           </div>
-          <div data-clip className="mt-10 aspect-[3/4] overflow-hidden rounded-2xl">
+          <div
+            data-curtain-right
+            className="flow-sheen mt-10 aspect-[3/4] overflow-hidden rounded-2xl shadow-xl"
+          >
             <img
               src="/images/col-dining-chair.jpg"
               alt="Finished sculpted walnut dining chairs"
@@ -431,47 +510,86 @@ function CraftsmanshipSection() {
 const galleryShowcase = [
   { img: "/images/tour-living.webp", title: "Home Hall & Designer Chairs", cat: "chairs" },
   { img: "/images/col-kitchen.jpg", title: "Modular Walnut Kitchen", cat: "kitchen-furniture" },
-  { img: "/images/col-interior-foyer.jpg", title: "Fluted Wall Panels & Custom Interiors", cat: "home-interiors" },
+  {
+    img: "/images/col-interior-foyer.jpg",
+    title: "Fluted Wall Panels & Custom Interiors",
+    cat: "home-interiors",
+  },
   { img: "/images/office.webp", title: "Executive Office & Storage", cat: "office-furniture" },
 ] as const;
 
 function InteriorGallerySection() {
   return (
     <section id="gallery" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-28">
-      <div data-reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
+      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div data-flow-left data-cinema-text>
           <p className={eyebrow}>05 — INTERIOR GALLERY</p>
+          <div
+            data-line-grow-left
+            aria-hidden="true"
+            className="mt-3 h-px w-20 bg-gradient-to-r from-[#C9A46C] to-transparent"
+          />
           <h2 className="mt-4 font-display text-4xl sm:text-5xl md:text-6xl">
             Rooms Shaped in Warm Light
           </h2>
         </div>
-        <Link to="/gallery" className={btnLine}>
-          Open Full Gallery <ArrowRight className="h-4 w-4" />
-        </Link>
+        <div data-flow-right>
+          <Link to="/gallery" data-magnetic className={`${btnLine} cinema-btn-mag`}>
+            Open Full Gallery <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
 
-      <div className="mt-14 grid gap-6 sm:grid-cols-2">
-        {galleryShowcase.map((g) => (
-          <Link
-            key={g.title}
-            to="/collections/$category"
-            params={{ category: g.cat }}
-            data-reveal
-            className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE2D6]"
-          >
-            <img
-              src={g.img}
-              alt={g.title}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#292724]/80 via-transparent to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-[#F7F4EF]">
-              <h3 className="font-display text-2xl sm:text-3xl">{g.title}</h3>
-              <ArrowUpRight className="h-5 w-5 text-[#C5A46D]" />
-            </div>
-          </Link>
-        ))}
+      {/* Horizontal scroll-linked dual gallery rows preserving every image, title & link */}
+      <div className="mt-14 space-y-6">
+        <div data-cinema-hrow="left" className="grid gap-6 sm:grid-cols-2">
+          {galleryShowcase.slice(0, 2).map((g, idx) => (
+            <Link
+              key={g.title}
+              to="/collections/$category"
+              params={{ category: g.cat }}
+              data-flow-left={idx === 0 ? "" : undefined}
+              data-flow-right={idx === 1 ? "" : undefined}
+              className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE2D6] shadow-sm transition-shadow duration-500 hover:shadow-[0_24px_56px_-22px_rgba(43,28,20,0.28)]"
+            >
+              <img
+                src={g.img}
+                alt={g.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#292724]/80 via-transparent to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-[#F7F4EF]">
+                <h3 className="font-display text-2xl sm:text-3xl">{g.title}</h3>
+                <ArrowUpRight className="h-5 w-5 text-[#C5A46D] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div data-cinema-hrow="right" className="grid gap-6 sm:grid-cols-2">
+          {galleryShowcase.slice(2, 4).map((g, idx) => (
+            <Link
+              key={g.title}
+              to="/collections/$category"
+              params={{ category: g.cat }}
+              data-flow-left={idx === 0 ? "" : undefined}
+              data-flow-right={idx === 1 ? "" : undefined}
+              className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE2D6] shadow-sm transition-shadow duration-500 hover:shadow-[0_24px_56px_-22px_rgba(43,28,20,0.28)]"
+            >
+              <img
+                src={g.img}
+                alt={g.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#292724]/80 via-transparent to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-[#F7F4EF]">
+                <h3 className="font-display text-2xl sm:text-3xl">{g.title}</h3>
+                <ArrowUpRight className="h-5 w-5 text-[#C5A46D] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -503,16 +621,21 @@ const reasons = [
 
 function WhyChooseUsSection() {
   return (
-    <section className="border-y border-[#E2DACD] bg-[#EFE8DC]/55">
-      <div className="mx-auto max-w-7xl px-6 pt-20 pb-8">
+    <section id="why-choose-us" className="scroll-mt-20 border-y border-[#E2DACD] bg-[#EFE8DC]/55">
+      <div data-flow-left className="mx-auto max-w-7xl px-6 pt-20 pb-8">
         <p className={eyebrow}>06 — WHY CHOOSE US</p>
+        <div
+          data-line-grow-left
+          aria-hidden="true"
+          className="mt-3 h-px w-20 bg-gradient-to-r from-[#C9A46C] to-transparent"
+        />
         <h2 className="mt-3 font-display text-4xl sm:text-5xl">The {BRAND_NAME} Standard</h2>
       </div>
       <div className="mx-auto grid max-w-7xl md:grid-cols-2 lg:grid-cols-4">
         {reasons.map((r) => (
           <div
             key={r.title}
-            data-reveal
+            data-flow-wave
             className="group border-[#DFD6C7] px-6 py-12 transition-colors duration-500 hover:bg-[#FFFFFF] md:border-r last:border-r-0"
           >
             <r.icon
@@ -554,14 +677,22 @@ const faqs = [
 
 function FaqSection() {
   return (
-    <section className="mx-auto grid max-w-7xl gap-12 px-6 py-28 lg:grid-cols-12">
-      <div data-reveal className="lg:col-span-4">
+    <section
+      id="faq"
+      className="mx-auto grid max-w-7xl scroll-mt-20 gap-12 px-6 py-28 lg:grid-cols-12"
+    >
+      <div data-flow-left data-cinema-text className="lg:col-span-4">
         <p className={eyebrow}>07 — FAQ</p>
+        <div
+          data-line-grow-left
+          aria-hidden="true"
+          className="mt-3 h-px w-20 bg-gradient-to-r from-[#C9A46C] to-transparent"
+        />
         <h2 className="mt-4 font-display text-4xl sm:text-5xl">Questions, answered.</h2>
       </div>
       <Accordion type="single" collapsible className="lg:col-span-8">
         {faqs.map((f, i) => (
-          <AccordionItem key={f.q} value={`f${i}`}>
+          <AccordionItem key={f.q} value={`f${i}`} data-stagger-item>
             <AccordionTrigger className="py-6 text-left font-display text-xl font-normal hover:no-underline sm:text-2xl">
               {f.q}
             </AccordionTrigger>
@@ -610,13 +741,15 @@ function HomeContactSection() {
   }
 
   return (
-    <section
-      id="showroom"
-      className="scroll-mt-20 border-t border-[#E2DACD] bg-[#EFE8DC]/60 py-28"
-    >
+    <section id="showroom" className="scroll-mt-20 border-t border-[#E2DACD] bg-[#EFE8DC]/60 py-28">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
-        <div data-reveal className="lg:col-span-5">
+        <div data-flow-left data-cinema-text className="lg:col-span-5">
           <p className={eyebrow}>08 — CONTACT US &amp; WORKSHOP</p>
+          <div
+            data-line-grow-left
+            aria-hidden="true"
+            className="mt-3 h-px w-20 bg-gradient-to-r from-[#C9A46C] to-transparent"
+          />
           <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">
             Let&apos;s Create a Space You&apos;ll Love.
           </h2>
@@ -644,13 +777,25 @@ function HomeContactSection() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3.5">
-            <a href={PHONE_HREF} className={btnDark}>
+            <a href={PHONE_HREF} data-magnetic className={`${btnDark} cinema-btn-mag`}>
               <Phone className="h-4 w-4" /> Call Now
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noreferrer" className={btnLine}>
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noreferrer"
+              data-magnetic
+              className={`${btnLine} cinema-btn-mag`}
+            >
               WhatsApp <ArrowUpRight className="h-4 w-4" />
             </a>
-            <a href={MAPS_URL} target="_blank" rel="noreferrer" className={btnLine}>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noreferrer"
+              data-magnetic
+              className={`${btnLine} cinema-btn-mag`}
+            >
               Google Maps Directions <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
@@ -659,7 +804,7 @@ function HomeContactSection() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          data-reveal
+          data-flow-right
           className="space-y-6 rounded-3xl border border-[#DFD6C7] bg-[#FFFFFF] p-8 shadow-[0_28px_60px_-28px_rgba(41,39,36,0.14)] sm:p-10 lg:col-span-7"
         >
           <div className="grid gap-6 sm:grid-cols-2">

@@ -15,6 +15,7 @@ import {
   type ReactNode,
 } from "react";
 import { BRAND_NAME, whatsappLink } from "@/lib/site";
+import { SPLASH_LOGO } from "./SplashScreen";
 import { type HotspotData } from "./tourData";
 import { checkWebGLSupport } from "./webglQuality";
 
@@ -72,6 +73,7 @@ export function HomeTour() {
   const [mounted, setMounted] = useState(false);
   const [use3D, setUse3D] = useState(false);
   const [webglError, setWebglError] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
   const [activeScene, setActiveScene] = useState(0);
   const [hoveredHotspot, setHoveredHotspot] = useState<HotspotData | null>(null);
   const [activeHotspot, setActiveHotspot] = useState<HotspotData | null>(null);
@@ -79,10 +81,12 @@ export function HomeTour() {
 
   const handleSceneReady = useCallback(() => {
     setWebglError(false);
+    setSceneReady(true);
   }, []);
 
   const handleWebGLError = useCallback(() => {
     setWebglError(true);
+    setSceneReady(true);
   }, []);
 
   const handleContextRestored = useCallback(() => {
@@ -91,7 +95,12 @@ export function HomeTour() {
 
   useEffect(() => {
     setMounted(true);
-    setUse3D(checkWebGLSupport());
+    const supported = checkWebGLSupport();
+    setUse3D(supported);
+    if (!supported) setSceneReady(true);
+    // Hard failsafe so the brand curtain never traps users even on slow networks
+    const failsafe = window.setTimeout(() => setSceneReady(true), 6500);
+    return () => window.clearTimeout(failsafe);
   }, []);
 
   useEffect(() => {
@@ -326,20 +335,13 @@ export function HomeTour() {
       <section
         ref={sectionRef}
         aria-label={`${BRAND_NAME} 3D luxury home walkthrough`}
-        className="homepage-hero relative h-svh min-h-[420px] overflow-hidden bg-[#EDE4DB]"
+        className="homepage-hero relative h-svh min-h-[420px] overflow-hidden bg-[#F5EFE9]"
       >
-        {/* Direct Real-time Three.js + R3F + Drei 3D House Exterior & Interiors (no 2D photo cover page) */}
+        {/* Direct Real-time Three.js + R3F + Drei 3D House Exterior & Interiors */}
         {mounted && use3D && !webglError && (
           <div className="absolute inset-0 opacity-100">
             <WebGLErrorBoundary onError={handleWebGLError}>
-              <Suspense
-                fallback={
-                  <div
-                    aria-hidden="true"
-                    className="h-full w-full bg-[radial-gradient(ellipse_78%_70%_at_50%_40%,#F5EFE9_0%,#EDE4DB_58%,#DFD2C0_100%)]"
-                  />
-                }
-              >
+              <Suspense fallback={null}>
                 <Showroom3DScene
                   scrollProgressRef={scrollProgressRef}
                   mouseRef={mouseRef}
@@ -355,6 +357,57 @@ export function HomeTour() {
             </WebGLErrorBoundary>
           </div>
         )}
+
+        {/* Seamless Royal Ivory Brand Splash Curtain bridging 3D chunk/shader init (zero blank screen!) */}
+        <AnimatePresence>
+          {(!mounted || (use3D && !webglError && !sceneReady)) && (
+            <motion.div
+              key="hero-brand-curtain"
+              aria-hidden="true"
+              initial={{ opacity: 1 }}
+              exit={{ opacity: 0, scale: 1.02 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_78%_70%_at_50%_42%,#FAF6F2_0%,#F5EFE9_54%,#EDE4DB_100%)] px-6 text-center"
+            >
+              <style>{`
+                @keyframes mahadev-curtain-sweep {
+                  0% { transform: translateX(-100%); }
+                  100% { transform: translateX(220%); }
+                }
+              `}</style>
+              <motion.img
+                src={SPLASH_LOGO}
+                alt=""
+                initial={reduceMotion ? false : { opacity: 0.6, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="w-[180px] select-none object-contain drop-shadow-[0_14px_24px_rgba(43,28,20,0.08)] sm:w-[230px]"
+              />
+              <p className="mt-4 font-['Cormorant_Garamond',Georgia,serif] text-2xl font-semibold tracking-[0.2em] text-[#2B1C14] uppercase sm:text-3xl">
+                MAHADEV
+              </p>
+              <p className="mt-1 font-['Cormorant_Garamond',Georgia,serif] text-xs font-medium tracking-[0.32em] text-[#96734A] uppercase sm:text-sm">
+                P.V.C. FURNITURE
+              </p>
+              <div className="mt-6 h-[2px] w-[180px] overflow-hidden rounded-full bg-[#2B1C14]/12 sm:w-[220px]">
+                <div
+                  style={
+                    reduceMotion
+                      ? { width: "100%" }
+                      : {
+                          width: "46%",
+                          animation: "mahadev-curtain-sweep 1.25s ease-in-out infinite",
+                        }
+                  }
+                  className="h-full rounded-full bg-gradient-to-r from-transparent via-[#C9A46C] to-transparent"
+                />
+              </div>
+              <p className="mt-3 font-['Manrope',system-ui,sans-serif] text-[10px] font-medium tracking-[0.26em] text-[#96734A] uppercase">
+                Preparing 3D Showroom
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Minimal warm-ivory message shown ONLY if WebGL fails or is unsupported */}
         {mounted && (!use3D || webglError) && (
@@ -563,6 +616,12 @@ export function HomeTour() {
             >
               <span>CONTACT US</span>
             </Link>
+          </div>
+          <div className="mt-6 flex flex-col items-center gap-1 text-[#F7F4EF]/80 sm:mt-8">
+            <span className="font-nav text-[10px] font-semibold tracking-[0.28em] uppercase">
+              Scroll to Open Showroom Pages
+            </span>
+            <ChevronDown className="h-4 w-4 animate-bounce text-[#C5A46D] [animation-duration:2.2s]" />
           </div>
         </div>
 

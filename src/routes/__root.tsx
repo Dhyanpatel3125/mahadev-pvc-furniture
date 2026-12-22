@@ -11,7 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
-import { RouteEffects } from "@/components/site/RouteEffects";
+import { PageFlowWrapper, RouteEffects } from "@/components/site/RouteEffects";
 import { SPLASH_SEEN_KEY, SplashScreen } from "@/components/site/SplashScreen";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
@@ -183,7 +183,9 @@ function RootComponent() {
         <SplashScreen onFinished={handleSplashFinished} />
       ) : (
         /* Required: nested routes render here ONLY after splash completes & unmounts. */
-        <Outlet />
+        <PageFlowWrapper>
+          <Outlet />
+        </PageFlowWrapper>
       )}
       <Toaster />
     </QueryClientProvider>
