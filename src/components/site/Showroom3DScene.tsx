@@ -1,4 +1,4 @@
-import { ContactShadows, Environment, Lightformer, Sky, Sparkles } from "@react-three/drei";
+import { ContactShadows, Environment, Lightformer, Sparkles } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
@@ -12,8 +12,16 @@ import {
   UpperSuiteFeatureWall,
 } from "./InteriorHallAndStairs";
 import { LuxuryGarden } from "./LuxuryGarden";
-import { MercedesAmgGt } from "./MercedesAmgGt";
+import {
+  GrassEdgeTuft,
+  RealisticOlivePlanter,
+  RealisticShrub,
+  RealisticSkyEnvironment,
+  RealisticTree,
+  useRealisticGrassTextures,
+} from "./RealisticNature";
 import { ShowroomTvAd } from "./ShowroomTvAd";
+import { SuzukiHksTrb04Car } from "./SuzukiHksTrb04Car";
 import { GLTFModel, LUXURY_PALETTE } from "./ShowroomFurniture";
 import { HERO_HOTSPOTS, type HotspotData } from "./tourData";
 import {
@@ -339,8 +347,85 @@ function useLoadedTexture(url: string, enabled: boolean, anisotropy: number) {
   return materialRef;
 }
 
+let cachedPinTextures: { idle: THREE.CanvasTexture; active: THREE.CanvasTexture } | null = null;
+
+function buildPinMedallionTexture(isActive: boolean): THREE.CanvasTexture {
+  const s = 256;
+  const c = document.createElement("canvas");
+  c.width = s;
+  c.height = s;
+  const ctx = c.getContext("2d");
+  if (ctx) {
+    ctx.clearRect(0, 0, s, s);
+    const cx = s / 2;
+    const cy = s / 2;
+
+    // Soft subtle architectural contact halo behind medallion
+    const halo = ctx.createRadialGradient(cx, cy, 48, cx, cy, 122);
+    halo.addColorStop(0, isActive ? "rgba(201,164,108,0.45)" : "rgba(43,28,20,0.32)");
+    halo.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 122, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Main circular badge: Royal Ivory/Gold on hover/active, deep Espresso Walnut at rest
+    ctx.beginPath();
+    ctx.arc(cx, cy, 86, 0, Math.PI * 2);
+    ctx.fillStyle = isActive ? "#F5EFE9" : "rgba(43, 28, 20, 0.88)";
+    ctx.fill();
+
+    // Crisp champagne-gold outer metallic ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, 86, 0, Math.PI * 2);
+    ctx.strokeStyle = isActive ? "#A94B25" : "#C9A46C";
+    ctx.lineWidth = isActive ? 9 : 7;
+    ctx.stroke();
+
+    // Delicate inner hairline ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, 70, 0, Math.PI * 2);
+    ctx.strokeStyle = isActive ? "rgba(201,164,108,0.65)" : "rgba(201,164,108,0.38)";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Crisp luxury architectural "+" crosshair icon
+    ctx.strokeStyle = isActive ? "#2B1C14" : "#F5EFE9";
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx - 28, cy);
+    ctx.lineTo(cx + 28, cy);
+    ctx.moveTo(cx, cy - 28);
+    ctx.lineTo(cx, cy + 28);
+    ctx.stroke();
+
+    // Tiny soft saffron center accent dot matching brand crest
+    ctx.beginPath();
+    ctx.arc(cx, cy, isActive ? 6 : 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = isActive ? "#A94B25" : "#C9A46C";
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  return tex;
+}
+
+function getHotspotPinTextures() {
+  if (!cachedPinTextures) {
+    cachedPinTextures = {
+      idle: buildPinMedallionTexture(false),
+      active: buildPinMedallionTexture(true),
+    };
+  }
+  return cachedPinTextures;
+}
+
 /**
- * Interactive 3D Furniture Hotspot Beacon supporting hover & click preview.
+ * Sleek Luxury Architectural 3D Hotspot Button matching the Mahadev Royal Ivory,
+ * Espresso Walnut, Champagne Gold & Soft Saffron brand palette.
  */
 function HotspotPin({
   position,
@@ -357,8 +442,15 @@ function HotspotPin({
   onHover?: ((spot: HotspotData | null) => void) | undefined;
   onSelect: (spot: HotspotData) => void;
 }) {
-  const ringRef = useRef<THREE.Mesh>(null);
+  const groupRef = useRef<THREE.Group>(null);
+  const badgeRef = useRef<THREE.Mesh>(null);
+  const rippleRef = useRef<THREE.Mesh>(null);
+  const alphaRef = useRef(0);
+  const worldPos = useMemo(() => new THREE.Vector3(), []);
   const [hovered, setHovered] = useState(false);
+
+  const pinTextures = useMemo(() => getHotspotPinTextures(), []);
+  const isHighlighted = active || hovered;
 
   useEffect(() => {
     if (!visible) return;
@@ -368,21 +460,61 @@ function HotspotPin({
     };
   }, [hovered, visible]);
 
-  useFrame(({ clock }) => {
-    if (!ringRef.current || !visible) return;
-    const s = 1 + Math.sin(clock.getElapsedTime() * 3.2) * 0.18;
-    ringRef.current.scale.setScalar(active || hovered ? 1.28 : s);
+  useFrame(({ clock, camera }, rawDelta) => {
+    if (!visible || !groupRef.current) return;
+    const dt = Math.min(rawDelta, 0.05);
+
+    // Stay hidden on wide views and smoothly reveal ONLY when zooming closer into the 3D model
+    groupRef.current.getWorldPosition(worldPos);
+    const dist = camera.position.distanceTo(worldPos);
+    const targetAlpha = isHighlighted ? 1 : 1 - THREE.MathUtils.smoothstep(dist, 4.4, 6.8);
+    alphaRef.current = THREE.MathUtils.lerp(alphaRef.current, targetAlpha, 1 - Math.exp(-9 * dt));
+    const alpha = alphaRef.current;
+
+    const showMesh = alpha > 0.03;
+    groupRef.current.visible = showMesh;
+    if (!showMesh) return;
+
+    // Smoothly billboard toward camera so the medallion stays razor-crisp from every angle
+    groupRef.current.quaternion.copy(camera.quaternion);
+
+    // Delicate expanding gold pulse ripple
+    if (rippleRef.current) {
+      const cycle = (clock.getElapsedTime() * 0.72) % 1;
+      const eased = 1 - Math.pow(1 - cycle, 2);
+      const scale = isHighlighted ? 1.32 : 0.92 + eased * 0.62;
+      rippleRef.current.scale.setScalar(scale);
+      const mat = rippleRef.current.material as THREE.MeshBasicMaterial;
+      mat.opacity = (isHighlighted ? 0.85 : (1 - eased) * 0.55) * alpha;
+    }
+
+    // Smooth zoom-in + hover/active scale spring
+    if (badgeRef.current) {
+      const baseScale = 0.78 + alpha * 0.22;
+      const targetScale = isHighlighted ? 1.2 : baseScale;
+      const next = THREE.MathUtils.lerp(
+        badgeRef.current.scale.x,
+        targetScale,
+        1 - Math.exp(-12 * dt),
+      );
+      badgeRef.current.scale.setScalar(next);
+      const bMat = badgeRef.current.material as THREE.MeshBasicMaterial;
+      bMat.opacity = alpha;
+    }
   });
 
   if (!visible) return null;
   return (
-    <group position={position}>
+    <group ref={groupRef} position={position} visible={false}>
+      {/* Generous invisible hit area active ONLY once zoomed in & revealed */}
       <mesh
         onClick={(e) => {
+          if (alphaRef.current < 0.2) return;
           e.stopPropagation();
           onSelect(spot);
         }}
         onPointerOver={(e) => {
+          if (alphaRef.current < 0.2) return;
           e.stopPropagation();
           setHovered(true);
           onHover?.(spot);
@@ -392,18 +524,33 @@ function HotspotPin({
           onHover?.(null);
         }}
       >
-        <sphereGeometry args={[0.14, 16, 16]} />
-        <meshStandardMaterial
-          color={active || hovered ? "#F7F4EF" : "#C5A46D"}
-          emissive="#C5A46D"
-          emissiveIntensity={active || hovered ? 1.45 : 0.8}
-          roughness={0.25}
-          metalness={0.6}
+        <circleGeometry args={[0.145, 24]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+
+      {/* Delicate animated champagne-gold ripple hairline */}
+      <mesh ref={rippleRef} position={[0, 0, -0.004]}>
+        <ringGeometry args={[0.098, 0.107, 40]} />
+        <meshBasicMaterial
+          color={isHighlighted ? "#A94B25" : "#C9A46C"}
+          transparent
+          opacity={0}
+          depthWrite={false}
+          toneMapped={false}
         />
       </mesh>
-      <mesh ref={ringRef}>
-        <torusGeometry args={[0.22, 0.018, 12, 32]} />
-        <meshBasicMaterial color="#F7F4EF" transparent opacity={0.88} />
+
+      {/* Crisp theme-matched architectural "+" medallion */}
+      <mesh ref={badgeRef}>
+        <planeGeometry args={[0.205, 0.205]} />
+        <meshBasicMaterial
+          map={isHighlighted ? pinTextures.active : pinTextures.idle}
+          transparent
+          opacity={0}
+          alphaTest={0.02}
+          toneMapped={false}
+          fog={false}
+        />
       </mesh>
     </group>
   );
@@ -643,6 +790,7 @@ function ShowroomWorld({
   const [livingLoaded, setLivingLoaded] = useState(!isMobile);
   const [kitchenLoaded, setKitchenLoaded] = useState(false);
   const [upperSuiteLoaded, setUpperSuiteLoaded] = useState(false);
+  const grassTextures = useRealisticGrassTextures();
 
   // Rolling FPS monitor for dynamic quality adaptation without interrupting camera
   const fpsMonitor = useRef({
@@ -899,20 +1047,11 @@ function ShowroomWorld({
 
   return (
     <>
-      <color attach="background" args={["#eedcc2"]} />
-      <fog attach="fog" args={["#eedcc2", 58, 145]} />
+      <color attach="background" args={["#8cbce3"]} />
+      <fog attach="fog" args={["#cfe2f0", 72, 165]} />
 
-      {/* Realistic Golden Hour Sky & Architectural Reflections */}
-      <Sky
-        distance={450000}
-        sunPosition={[24, 5.2, -52]}
-        inclination={0.48}
-        azimuth={0.22}
-        turbidity={6.8}
-        rayleigh={1.8}
-        mieCoefficient={0.012}
-        mieDirectionalG={0.86}
-      />
+      {/* Natural Vivid Sky Dome, Golden Sun, Layered Mountains, Drifting Clouds & Flying Birds */}
+      <RealisticSkyEnvironment />
       <Suspense fallback={null}>
         <Environment resolution={preset.envResolution} frames={1}>
           <Lightformer intensity={2.15} position={[12, 8, 10]} scale={[16, 6, 1]} color="#fff5e0" />
@@ -965,9 +1104,26 @@ function ShowroomWorld({
 
       {/* ================= STEP 1 PRESERVED EXTERIOR: MAIN ROAD, DRIVEWAY, LANDSCAPING & BALCONY ================= */}
       <mesh position={[0, -0.35, 8]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[120, 90]} />
-        <meshStandardMaterial map={textures.lawn} roughness={0.94} />
+        <planeGeometry args={[220, 200]} />
+        <meshStandardMaterial
+          map={grassTextures.map}
+          bumpMap={grassTextures.bumpMap}
+          bumpScale={0.09}
+          roughness={0.95}
+          metalness={0}
+        />
       </mesh>
+      {/* Subtle low grass tufts softening driveway & parking pad borders */}
+      {[-5.2, -5.05, 5.05, 5.2].map((gx, gi) =>
+        [7.0, 10.5, 14.0, 17.5].map((gz, zIdx) => (
+          <GrassEdgeTuft
+            key={`${gx}-${gz}`}
+            position={[gx, -0.35, gz]}
+            scale={0.88 + ((gi + zIdx) % 3) * 0.16}
+            seed={gi * 3.1 + zIdx * 1.7}
+          />
+        )),
+      )}
       <mesh position={[0, -0.32, 24.5]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[120, 8.8]} />
         <meshStandardMaterial map={textures.asphalt} roughness={0.86} />
@@ -1004,16 +1160,47 @@ function ShowroomWorld({
           ))}
         </group>
       ))}
-      {[-7.8, 7.8].map((hx) => (
-        <mesh key={hx} position={[hx, 0.18, 5.2]} castShadow receiveShadow>
-          <boxGeometry args={[6.4, 0.78, 1.3]} />
-          <meshStandardMaterial color="#465836" roughness={0.92} />
-        </mesh>
+      {[-10.1, -8.8, -7.5, -6.2, -5.0, 5.0, 6.2, 7.5, 8.8, 10.1].map((hx, idx) => (
+        <RealisticShrub
+          key={hx}
+          position={[hx, -0.34, 5.2]}
+          scale={1.08 + (idx % 2) * 0.14}
+          seed={idx + 1.5}
+          tint={idx % 2 === 0 ? "#dce6cf" : "#c5d4b4"}
+          castShadow={preset.shadows}
+        />
       ))}
-      <ArchitecturalTree position={[-11.8, -0.34, 8.5]} height={6.2} radius={1.25} />
-      <ArchitecturalTree position={[11.8, -0.34, 9.2]} height={6.8} radius={1.35} />
-      <ArchitecturalTree position={[-15.5, -0.34, 2.0]} height={7.4} radius={1.4} />
-      <ArchitecturalTree position={[15.5, -0.34, 2.5]} height={7.1} radius={1.35} />
+      <RealisticTree
+        position={[-11.8, -0.34, 8.5]}
+        height={6.6}
+        seed={1.4}
+        castShadow={preset.shadows}
+      />
+      <RealisticTree
+        position={[11.8, -0.34, 9.2]}
+        height={7.2}
+        seed={3.8}
+        castShadow={preset.shadows}
+      />
+      <RealisticTree
+        position={[-15.5, -0.34, 2.0]}
+        height={7.8}
+        seed={6.1}
+        castShadow={preset.shadows}
+      />
+      <RealisticTree
+        position={[15.5, -0.34, 2.5]}
+        height={7.5}
+        seed={8.4}
+        castShadow={preset.shadows}
+      />
+      {/* Relocated tree placed cleanly in the open right-side garden lawn (clears villa window) */}
+      <RealisticTree
+        position={[15.8, -0.34, 15.2]}
+        height={5.4}
+        seed={7.3}
+        castShadow={preset.shadows}
+      />
 
       {/* Aesthetic Luxury Garden & Children's Play Lawn on the Left Side of the Home */}
       <LuxuryGarden
@@ -1031,7 +1218,14 @@ function ShowroomWorld({
         <planeGeometry args={[5.0, 6.6]} />
         <meshStandardMaterial map={textures.travertine} color="#d6c6af" roughness={0.72} />
       </mesh>
-      <MercedesAmgGt position={[8.2, -0.205, 12.6]} rotationY={-0.38} castShadow={preset.shadows} />
+      <Suspense fallback={null}>
+        <SuzukiHksTrb04Car
+          position={[8.2, -0.205, 12.6]}
+          rotationY={-0.68}
+          scale={1.04}
+          castShadow={preset.shadows}
+        />
+      </Suspense>
 
       {/* House Exterior Facade, Cantilevered Upper Glass Balcony & Olive Planters */}
       <group position={[0, 0, 0]}>
@@ -1057,15 +1251,17 @@ function ShowroomWorld({
           </mesh>
         ))}
 
-        <OlivePlanterTree
+        <RealisticOlivePlanter
           position={[-3.65, 0.06, 2.15]}
           scale={1.08}
           travertineTex={textures.travertine}
+          seed={1.2}
         />
-        <OlivePlanterTree
+        <RealisticOlivePlanter
           position={[3.65, 0.06, 2.15]}
           scale={1.08}
           travertineTex={textures.travertine}
+          seed={4.6}
         />
 
         <mesh position={[-3.32, 2.32, 0.35]} castShadow receiveShadow>
@@ -2066,7 +2262,7 @@ export default function Showroom3DScene(props: Showroom3DSceneProps) {
         fov: isMobile ? 75 : 55,
         position: [0, 3.05, isMobile ? 40.5 : 29.5],
         near: 0.1,
-        far: 160,
+        far: 240,
       }}
       gl={{
         antialias: initialPreset.antialias,

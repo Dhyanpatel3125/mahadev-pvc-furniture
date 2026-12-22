@@ -19,7 +19,7 @@ const navLinks: readonly NavItem[] = [
 ];
 
 export function Navbar({ overHero = false }: { overHero?: boolean }) {
-  const [scrolled, setScrolled] = useState(!overHero);
+  const [past3DModel, setPast3DModel] = useState(!overHero);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [open, setOpen] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
@@ -31,7 +31,18 @@ export function Navbar({ overHero = false }: { overHero?: boolean }) {
   useEffect(() => {
     const updateScroll = () => {
       const y = window.scrollY;
-      if (overHero) setScrolled(y > 40);
+      if (overHero) {
+        const heroEl = document.querySelector<HTMLElement>(".homepage-hero");
+        if (heroEl) {
+          // GSAP ScrollTrigger wraps pinned sections inside .pin-spacer; check its bottom for exact 3D exit
+          const boundary = heroEl.closest<HTMLElement>(".pin-spacer") ?? heroEl;
+          setPast3DModel(boundary.getBoundingClientRect().bottom <= 100);
+        } else {
+          setPast3DModel(y > window.innerHeight * 0.85);
+        }
+      } else {
+        setPast3DModel(true);
+      }
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
     };
@@ -70,14 +81,15 @@ export function Navbar({ overHero = false }: { overHero?: boolean }) {
     }, 140);
   };
 
-  const solid = scrolled || open;
+  const showDynamicIsland = !overHero || past3DModel || open;
+  const solid = past3DModel || open;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         solid
-          ? "border-b border-[#DFD6C7] bg-[#FAF7F2]/94 text-[#292724] shadow-[0_12px_36px_-22px_rgba(41,39,36,0.22)] backdrop-blur-lg"
-          : "border-b border-transparent bg-[#FAF7F2]/72 text-[#292724] backdrop-blur-md"
+          ? "border-b border-[#E5DACB]/90 bg-[#FAF6F0]/86 text-[#2B1C14] shadow-[0_12px_34px_-24px_rgba(43,28,20,0.2)] backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent text-[#2B1C14]"
       }`}
     >
       <nav
@@ -101,253 +113,256 @@ export function Navbar({ overHero = false }: { overHero?: boolean }) {
           </span>
         </Link>
 
-        {/* Animated Glass Navigation Pill Rail (Desktop) */}
-        <ul
+        {/* Modern Frosted Pearl & Champagne-Bronze Dynamic Island (reveals after exiting the 3D model) */}
+        <motion.div
+          layout={!reduceMotion}
+          initial={false}
+          animate={
+            showDynamicIsland ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -14, scale: 0.94 }
+          }
+          transition={
+            reduceMotion
+              ? { duration: 0.15 }
+              : { type: "spring", stiffness: 360, damping: 30, mass: 0.78 }
+          }
           onMouseLeave={() => setHoveredItem(null)}
-          className="relative hidden items-center gap-1 rounded-full border border-[#DFD6C7]/90 bg-[#FFFDF9]/82 p-1.5 whitespace-nowrap shadow-[0_10px_30px_-16px_rgba(41,39,36,0.16)] backdrop-blur-md md:flex"
+          className={`relative hidden items-center gap-0.5 rounded-full border border-[#C9A46C]/42 bg-[#FCF9F4]/90 px-2.5 py-1.5 text-[#2B1C14] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_16px_38px_-14px_rgba(43,28,20,0.2)] backdrop-blur-2xl md:flex ${
+            showDynamicIsland ? "pointer-events-auto" : "pointer-events-none"
+          }`}
         >
-          {navLinks.map((item, idx) => {
-            const isHovered = hoveredItem === item.label;
-            const isServicesActive = item.hasServicesDropdown && desktopServicesOpen;
-            const showPill = isHovered || isServicesActive;
+          {/* Minimal Architectural Live Status Dot */}
+          <div
+            aria-hidden="true"
+            className="mr-1.5 flex items-center gap-2 border-r border-[#C9A46C]/30 pr-2.5 pl-1"
+          >
+            <span className="relative flex h-2 w-2 items-center justify-center rounded-full bg-[#1F422D] ring-2 ring-[#C9A46C]/35" />
+          </div>
 
-            const linkLabel = (
-              <span className="relative inline-flex h-[1.2em] flex-col overflow-hidden leading-[1.2em]">
-                <span
-                  className={`inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    reduceMotion ? "" : "group-hover/nav:-translate-y-full"
-                  }`}
-                >
-                  {item.label}
-                </span>
-                {!reduceMotion && (
+          <ul className="relative flex items-center gap-0.5 whitespace-nowrap">
+            {navLinks.map((item) => {
+              const isHovered = hoveredItem === item.label;
+              const isServicesActive = item.hasServicesDropdown && desktopServicesOpen;
+              const showPill = isHovered || isServicesActive;
+
+              const linkLabel = (
+                <span className="relative inline-flex h-[1.2em] flex-col overflow-hidden leading-[1.2em]">
                   <span
-                    aria-hidden="true"
-                    className="inline-block text-[#2F4E37] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/nav:-translate-y-full"
+                    className={`inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      reduceMotion ? "" : "group-hover/nav:-translate-y-full"
+                    }`}
                   >
                     {item.label}
                   </span>
-                )}
-              </span>
-            );
+                  {!reduceMotion && (
+                    <span
+                      aria-hidden="true"
+                      className="inline-block text-[#1F422D] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/nav:-translate-y-full"
+                    >
+                      {item.label}
+                    </span>
+                  )}
+                </span>
+              );
 
-            const underlineBar = (
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute right-4 bottom-1 left-4 h-[1.5px] origin-center rounded-full bg-gradient-to-r from-[#C89A3D] via-[#2F4E37] to-[#C89A3D] transition-transform duration-300 ease-out ${
-                  showPill ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
-                }`}
-              />
-            );
+              const underlineBar = (
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute right-3.5 bottom-1 left-3.5 h-[1.5px] origin-center rounded-full bg-gradient-to-r from-transparent via-[#C9A46C] to-transparent transition-transform duration-300 ease-out ${
+                    showPill ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+                  }`}
+                />
+              );
 
-            const floatingPill = showPill && (
-              <motion.span
-                layoutId="navbar-hover-pill"
-                aria-hidden="true"
-                transition={
-                  reduceMotion
-                    ? { duration: 0.1 }
-                    : { type: "spring", stiffness: 420, damping: 32, mass: 0.7 }
-                }
-                className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#EDF2ED] via-[#F7F1E4] to-[#EDF2ED] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_12px_-6px_rgba(47,78,55,0.22)] ring-1 ring-[#C89A3D]/35"
-              />
-            );
+              const floatingPill = showPill && (
+                <motion.span
+                  layoutId="navbar-hover-pill"
+                  aria-hidden="true"
+                  transition={
+                    reduceMotion
+                      ? { duration: 0.1 }
+                      : { type: "spring", stiffness: 440, damping: 32, mass: 0.65 }
+                  }
+                  className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-[#FFFFFF] to-[#F2E9DC] shadow-[0_3px_10px_-3px_rgba(43,28,20,0.16)] ring-1 ring-[#C9A46C]/42"
+                />
+              );
 
-            const itemMotionProps = reduceMotion
-              ? {}
-              : {
-                  initial: { opacity: 0, y: -8 },
-                  animate: { opacity: 1, y: 0 },
-                  transition: {
-                    duration: 0.45,
-                    delay: idx * 0.055,
-                    ease: [0.22, 1, 0.36, 1] as const,
-                  },
-                };
+              if (!item.hasServicesDropdown) {
+                return (
+                  <li
+                    key={item.label}
+                    className="relative isolate"
+                    onMouseEnter={() => setHoveredItem(item.label)}
+                  >
+                    {floatingPill}
+                    <Link
+                      to={item.to}
+                      onFocus={() => setHoveredItem(item.label)}
+                      onBlur={() => setHoveredItem(null)}
+                      activeProps={{
+                        className:
+                          "text-[#1F422D] font-semibold [&_.nav-active-dot]:scale-100 [&_.nav-active-dot]:opacity-100",
+                      }}
+                      className="group/nav relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-nav text-[11px] font-semibold tracking-[0.19em] text-[#2B1C14]/88 transition-colors duration-300 hover:text-[#1F422D]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="nav-active-dot h-1 w-1 scale-0 rounded-full bg-[#C9A46C] opacity-0 transition-all duration-300"
+                      />
+                      {linkLabel}
+                      {underlineBar}
+                    </Link>
+                  </li>
+                );
+              }
 
-            if (!item.hasServicesDropdown) {
               return (
-                <motion.li
+                <li
                   key={item.label}
-                  {...itemMotionProps}
                   className="relative isolate"
-                  onMouseEnter={() => setHoveredItem(item.label)}
+                  onMouseEnter={openDesktopServices}
+                  onMouseLeave={scheduleCloseDesktopServices}
                 >
                   {floatingPill}
-                  <Link
-                    to={item.to}
-                    onFocus={() => setHoveredItem(item.label)}
-                    onBlur={() => setHoveredItem(null)}
-                    activeProps={{
-                      className:
-                        "text-[#2F4E37] font-semibold [&_.nav-active-dot]:scale-100 [&_.nav-active-dot]:opacity-100",
-                    }}
-                    className="group/nav relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-nav text-[11.5px] font-semibold tracking-[0.19em] text-[#292724] transition-colors duration-300 hover:text-[#2F4E37]"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="nav-active-dot h-1 w-1 scale-0 rounded-full bg-[#C89A3D] opacity-0 transition-all duration-300"
-                    />
-                    {linkLabel}
-                    {underlineBar}
-                  </Link>
-                </motion.li>
-              );
-            }
-
-            return (
-              <motion.li
-                key={item.label}
-                {...itemMotionProps}
-                className="relative isolate"
-                onMouseEnter={openDesktopServices}
-                onMouseLeave={scheduleCloseDesktopServices}
-              >
-                {floatingPill}
-                <div className="group/nav relative flex items-center rounded-full px-4 py-2">
-                  <Link
-                    to={item.to}
-                    aria-expanded={desktopServicesOpen}
-                    aria-haspopup="menu"
-                    onFocus={openDesktopServices}
-                    activeProps={{
-                      className:
-                        "text-[#2F4E37] font-semibold [&_.nav-active-dot]:scale-100 [&_.nav-active-dot]:opacity-100",
-                    }}
-                    className="relative inline-flex items-center gap-1.5 font-nav text-[11.5px] font-semibold tracking-[0.19em] text-[#292724] transition-colors duration-300 hover:text-[#2F4E37]"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="nav-active-dot h-1 w-1 scale-0 rounded-full bg-[#C89A3D] opacity-0 transition-all duration-300"
-                    />
-                    {linkLabel}
-                  </Link>
-                  <button
-                    type="button"
-                    aria-label="Toggle Services Dropdown"
-                    aria-expanded={desktopServicesOpen}
-                    onClick={() => setDesktopServicesOpen((prev) => !prev)}
-                    className="ml-1 flex h-5 w-5 items-center justify-center rounded-full text-[#5C5349] transition-colors duration-200 hover:bg-[#E4ECE4] hover:text-[#2F4E37]"
-                  >
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        desktopServicesOpen ? "rotate-180 text-[#2F4E37]" : ""
-                      }`}
-                    />
-                  </button>
-                  {underlineBar}
-                </div>
-
-                <AnimatePresence>
-                  {desktopServicesOpen && (
-                    <motion.div
-                      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
-                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute top-full left-1/2 z-50 w-[21.5rem] -translate-x-1/2 pt-3.5"
+                  <div className="group/nav relative flex items-center rounded-full px-3.5 py-2">
+                    <Link
+                      to={item.to}
+                      aria-expanded={desktopServicesOpen}
+                      aria-haspopup="menu"
+                      onFocus={openDesktopServices}
+                      activeProps={{
+                        className:
+                          "text-[#1F422D] font-semibold [&_.nav-active-dot]:scale-100 [&_.nav-active-dot]:opacity-100",
+                      }}
+                      className="relative inline-flex items-center gap-1.5 font-nav text-[11px] font-semibold tracking-[0.19em] text-[#2B1C14]/88 transition-colors duration-300 hover:text-[#1F422D]"
                     >
-                      <div
-                        role="menu"
-                        aria-label="Services Menu"
-                        className="relative overflow-hidden rounded-2xl border border-[#DFD6C7] bg-[#FFFDF9]/98 p-2.5 normal-case tracking-normal text-[#292724] shadow-[0_28px_60px_-20px_rgba(41,39,36,0.26),0_0_0_1px_rgba(200,154,61,0.12)] backdrop-blur-xl"
+                      <span
+                        aria-hidden="true"
+                        className="nav-active-dot h-1 w-1 scale-0 rounded-full bg-[#C9A46C] opacity-0 transition-all duration-300"
+                      />
+                      {linkLabel}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label="Toggle Services Dropdown"
+                      aria-expanded={desktopServicesOpen}
+                      onClick={() => setDesktopServicesOpen((prev) => !prev)}
+                      className="ml-1 flex h-5 w-5 items-center justify-center rounded-full text-[#96734A] transition-colors duration-200 hover:bg-[#C9A46C]/20 hover:text-[#1F422D]"
+                    >
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          desktopServicesOpen ? "rotate-180 text-[#1F422D]" : ""
+                        }`}
+                      />
+                    </button>
+                    {underlineBar}
+                  </div>
+
+                  <AnimatePresence>
+                    {desktopServicesOpen && (
+                      <motion.div
+                        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97 }}
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute top-full left-1/2 z-50 w-[22rem] -translate-x-1/2 pt-3.5"
                       >
-                        {/* Top brushed-gold accent hairline */}
                         <div
-                          aria-hidden="true"
-                          className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#C89A3D] to-transparent"
-                        />
+                          role="menu"
+                          aria-label="Services Menu"
+                          className="relative overflow-hidden rounded-3xl border border-[#C9A46C]/38 bg-[#FCF9F4]/98 p-2.5 normal-case tracking-normal text-[#2B1C14] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_26px_58px_-18px_rgba(43,28,20,0.24)] backdrop-blur-2xl"
+                        >
+                          {/* Top champagne-gold accent hairline */}
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#C9A46C] to-transparent"
+                          />
 
-                        <div className="flex items-center justify-between border-b border-[#EAE3D7] px-3 py-2">
-                          <span className="font-nav text-[10px] font-semibold tracking-[0.24em] text-[#2F4E37] uppercase">
-                            Signature Services
-                          </span>
-                          <span className="relative flex h-2 w-2">
-                            {!reduceMotion && (
-                              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C89A3D] opacity-60" />
-                            )}
-                            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#C89A3D]" />
-                          </span>
-                        </div>
+                          <div className="flex items-center justify-between border-b border-[#E7DCCB] px-3 py-2">
+                            <span className="font-nav text-[10px] font-semibold tracking-[0.24em] text-[#1F422D] uppercase">
+                              Signature Services
+                            </span>
+                            <span className="h-2 w-2 rounded-full bg-[#C9A46C]" />
+                          </div>
 
-                        <div className="py-1.5">
-                          {SHOWROOM_SERVICES.map((service, sIdx) => (
-                            <motion.div
-                              key={service.id}
-                              initial={reduceMotion ? false : { opacity: 0, x: -8 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{
-                                duration: 0.22,
-                                delay: reduceMotion ? 0 : sIdx * 0.035,
-                                ease: [0.22, 1, 0.36, 1],
-                              }}
-                            >
-                              <Link
-                                to="/"
-                                hash={service.id}
-                                role="menuitem"
-                                onClick={() => setDesktopServicesOpen(false)}
-                                className="group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-all duration-200 hover:bg-gradient-to-r hover:from-[#EDF2ED] hover:to-[#F7F1E4] hover:pl-3.5"
+                          <div className="py-1.5">
+                            {SHOWROOM_SERVICES.map((service, sIdx) => (
+                              <motion.div
+                                key={service.id}
+                                initial={reduceMotion ? false : { opacity: 0, x: -8 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{
+                                  duration: 0.22,
+                                  delay: reduceMotion ? 0 : sIdx * 0.03,
+                                  ease: [0.22, 1, 0.36, 1],
+                                }}
                               >
-                                <div className="flex min-w-0 items-center gap-3">
-                                  <span className="font-nav text-[10px] font-semibold tracking-[0.12em] text-[#C89A3D] transition-colors group-hover:text-[#2F4E37]">
-                                    {service.number}
-                                  </span>
-                                  <div className="min-w-0">
-                                    <p className="truncate font-nav text-[13px] font-semibold text-[#292724] transition-colors group-hover:text-[#2F4E37]">
-                                      {service.name}
-                                    </p>
-                                    <p className="truncate font-nav text-[11px] text-[#5C5349]">
-                                      {service.tagline}
-                                    </p>
+                                <Link
+                                  to="/"
+                                  hash={service.id}
+                                  role="menuitem"
+                                  onClick={() => setDesktopServicesOpen(false)}
+                                  className="group flex items-center justify-between gap-3 rounded-2xl px-3 py-2.5 transition-all duration-200 hover:bg-gradient-to-r hover:from-[#EFF3EF] hover:to-[#F7EFE1] hover:pl-3.5"
+                                >
+                                  <div className="flex min-w-0 items-center gap-3">
+                                    <span className="font-nav text-[10px] font-semibold tracking-[0.12em] text-[#96734A] transition-colors group-hover:text-[#1F422D]">
+                                      {service.number}
+                                    </span>
+                                    <div className="min-w-0">
+                                      <p className="truncate font-nav text-[13px] font-semibold text-[#2B1C14] transition-colors group-hover:text-[#1F422D]">
+                                        {service.name}
+                                      </p>
+                                      <p className="truncate font-nav text-[11px] text-[#6B5A49]">
+                                        {service.tagline}
+                                      </p>
+                                    </div>
                                   </div>
-                                </div>
-                                <ArrowRight className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-[#2F4E37] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
-                              </Link>
-                            </motion.div>
-                          ))}
-                        </div>
+                                  <ArrowRight className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-[#1F422D] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+                                </Link>
+                              </motion.div>
+                            ))}
+                          </div>
 
-                        <div className="border-t border-[#EAE3D7] pt-2">
-                          <Link
-                            to="/collections"
-                            onClick={() => setDesktopServicesOpen(false)}
-                            className="group flex items-center justify-between rounded-xl bg-[#2F4E37] px-3.5 py-2.5 font-nav text-[11px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-all duration-300 hover:bg-[#233B29]"
-                          >
-                            <span>View All Services &amp; Catalog</span>
-                            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                          </Link>
+                          <div className="border-t border-[#E7DCCB] pt-2">
+                            <Link
+                              to="/collections"
+                              onClick={() => setDesktopServicesOpen(false)}
+                              className="group flex items-center justify-between rounded-2xl bg-[#1F422D] px-3.5 py-2.5 font-nav text-[11px] font-semibold tracking-[0.16em] text-[#FCF9F4] uppercase transition-all duration-300 hover:bg-[#173322]"
+                            >
+                              <span>View All Services &amp; Catalog</span>
+                              <ArrowRight className="h-3.5 w-3.5 text-[#F0CC78] transition-transform duration-300 group-hover:translate-x-1" />
+                            </Link>
+                          </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.li>
-            );
-          })}
-        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Integrated Scroll Progress Hairline hugging the bottom inside edge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-5 bottom-0 left-5 h-[1.5px] overflow-hidden rounded-full bg-[#2B1C14]/8"
+          >
+            <div
+              style={{ transform: `scaleX(${scrollProgress})` }}
+              className="h-full w-full origin-left bg-gradient-to-r from-[#1F422D] via-[#C9A46C] to-[#1F422D] transition-transform duration-150 ease-out"
+            />
+          </div>
+        </motion.div>
 
         <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full border border-[#DFD6C7] bg-[#FFFDF9]/85 text-[#292724] shadow-xs transition-all duration-300 hover:border-[#C89A3D] hover:bg-[#EDF2ED] hover:text-[#2F4E37] md:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full border border-[#C9A46C]/42 bg-[#FCF9F4]/90 text-[#2B1C14] shadow-[0_8px_22px_-12px_rgba(43,28,20,0.22)] backdrop-blur-xl transition-all duration-300 hover:border-[#1F422D] hover:text-[#1F422D] md:hidden"
           onClick={() => setOpen(!open)}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
-
-      {/* Razor-thin Scroll Progress Accent Hairline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-transparent"
-      >
-        <div
-          style={{ transform: `scaleX(${scrollProgress})` }}
-          className="h-full w-full origin-left bg-gradient-to-r from-[#2F4E37] via-[#C89A3D] to-[#2F4E37] transition-transform duration-150 ease-out"
-        />
-      </div>
 
       <AnimatePresence>
         {open && (

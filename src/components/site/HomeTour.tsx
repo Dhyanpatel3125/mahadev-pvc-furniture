@@ -365,10 +365,10 @@ export function HomeTour() {
           </div>
         )}
 
-        {/* Top Ivory Veil for Fixed Navbar Legibility */}
+        {/* Subtle Top Atmospheric Veil (keeps blue sky, sun, clouds & mountains vibrant) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#F7F4EF]/85 via-[#F7F4EF]/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-[#FFFFFF]/28 to-transparent"
         />
 
         {/* Soft Bottom Atmospheric Contrast Scrim (keeps sunlit house bright & vivid) */}

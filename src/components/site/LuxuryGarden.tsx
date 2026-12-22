@@ -1,6 +1,12 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import {
+  RealisticFlowerBed,
+  RealisticShrub,
+  RealisticTree,
+  useRealisticGrassTextures,
+} from "./RealisticNature";
 
 export interface LuxuryGardenProps {
   position?: [number, number, number];
@@ -542,6 +548,7 @@ export function LuxuryGarden({
   castShadow = true,
   travertineTex,
 }: LuxuryGardenProps) {
+  const grassTextures = useRealisticGrassTextures();
   const steppingStones: readonly [number, number, number][] = [
     [5.1, 0.03, 0.6],
     [4.15, 0.03, 0.3],
@@ -553,10 +560,16 @@ export function LuxuryGarden({
 
   return (
     <group position={position} name="luxury-garden-play-area">
-      {/* Subtle Manicured Soft Play Turf Pad framed with curved travertine edging */}
+      {/* Subtle Manicured Realistic Grass Turf Pad framed with curved travertine edging */}
       <mesh position={[-0.3, 0.015, -0.2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[4.45, 42]} />
-        <meshStandardMaterial color="#586d42" roughness={0.94} />
+        <meshStandardMaterial
+          map={grassTextures.map}
+          bumpMap={grassTextures.bumpMap}
+          bumpScale={0.08}
+          color="#e2ecd6"
+          roughness={0.94}
+        />
       </mesh>
       <mesh position={[-0.3, 0.03, -0.2]} rotation={[Math.PI / 2, 0, 0]} receiveShadow>
         <torusGeometry args={[4.45, 0.08, 8, 48]} />
@@ -587,48 +600,51 @@ export function LuxuryGarden({
       {/* 5. Teak & Cream Linen Garden Bench overlooking play lawn */}
       <GardenBench position={[2.85, 0, 2.4]} rotationY={-2.3} castShadow={castShadow} />
 
-      {/* ================= LUSH LANDSCAPING, TREES & FLOWERBEDS ================= */}
-      <LayeredCanopyTree position={[-4.55, 0, -2.5]} scale={1.12} castShadow={castShadow} />
-      <LayeredCanopyTree position={[-4.9, 0, 2.8]} scale={0.86} castShadow={castShadow} />
-      <LayeredCanopyTree position={[3.35, 0, -3.55]} scale={0.78} castShadow={castShadow} />
+      {/* ================= REALISTIC LUSH LANDSCAPING, BRANCHING TREES & FLOWERBEDS ================= */}
+      <RealisticTree position={[-4.55, 0, -2.5]} height={5.6} seed={2.1} castShadow={castShadow} />
+      <RealisticTree position={[-4.9, 0, 2.8]} height={4.4} seed={4.7} castShadow={castShadow} />
 
-      {/* Sculpted Ornamental Shrubs framing perimeter */}
-      <SculptedShrub position={[-3.9, 0, -0.35]} scale={0.95} castShadow={castShadow} />
-      <SculptedShrub
+      {/* Realistic botanical shrubs with gentle breeze sway */}
+      <RealisticShrub position={[-3.9, 0, -0.35]} scale={1.1} seed={1.2} castShadow={castShadow} />
+      <RealisticShrub
         position={[3.45, 0, -1.65]}
-        scale={0.88}
-        color={PALETTE.sage}
+        scale={1.02}
+        tint="#c8d6b8"
+        seed={2.8}
         castShadow={castShadow}
       />
-      <SculptedShrub
+      <RealisticShrub
         position={[3.65, 0, 1.1]}
-        scale={0.72}
-        color={PALETTE.sageDark}
+        scale={0.86}
+        tint="#b8cab0"
+        seed={4.1}
         castShadow={castShadow}
       />
-      <SculptedShrub position={[-2.6, 0, 3.8]} scale={0.82} castShadow={castShadow} />
-      <SculptedShrub
+      <RealisticShrub position={[-2.6, 0, 3.8]} scale={0.96} seed={5.4} castShadow={castShadow} />
+      <RealisticShrub
         position={[1.45, 0, 3.95]}
-        scale={0.78}
-        color={PALETTE.olive}
+        scale={0.9}
+        tint="#cedab9"
+        seed={6.9}
         castShadow={castShadow}
       />
-      <SculptedShrub
+      <RealisticShrub
         position={[-0.4, 0, -4.3]}
-        scale={0.9}
-        color={PALETTE.sageDark}
+        scale={1.08}
+        tint="#b9cab0"
+        seed={8.3}
         castShadow={castShadow}
       />
 
-      {/* Warm Aesthetic Flower Clusters (Cream, Terracotta, Champagne) */}
-      <FlowerCluster position={[-3.3, 0, 0.35]} accentColor="#f5e9d3" />
-      <FlowerCluster position={[-1.9, 0, 3.9]} accentColor="#d9896c" />
-      <FlowerCluster position={[-0.55, 0, 4.15]} accentColor="#edd58a" />
-      <FlowerCluster position={[0.75, 0, 4.1]} accentColor="#f5e9d3" />
-      <FlowerCluster position={[2.25, 0, 3.45]} accentColor="#d9896c" />
-      <FlowerCluster position={[3.8, 0, -0.5]} accentColor="#edd58a" />
-      <FlowerCluster position={[2.55, 0, -3.1]} accentColor="#f5e9d3" />
-      <FlowerCluster position={[-2.5, 0, -3.8]} accentColor="#d9896c" />
+      {/* Realistic blooming flower clusters (Warm Cream, Terracotta, Champagne) */}
+      <RealisticFlowerBed position={[-3.3, 0, 0.35]} accentColor="#f5e9d3" seed={1.5} />
+      <RealisticFlowerBed position={[-1.9, 0, 3.9]} accentColor="#d9896c" seed={2.7} />
+      <RealisticFlowerBed position={[-0.55, 0, 4.15]} accentColor="#edd58a" seed={3.9} />
+      <RealisticFlowerBed position={[0.75, 0, 4.1]} accentColor="#f5e9d3" seed={5.1} />
+      <RealisticFlowerBed position={[2.25, 0, 3.45]} accentColor="#d9896c" seed={6.3} />
+      <RealisticFlowerBed position={[3.8, 0, -0.5]} accentColor="#edd58a" seed={7.5} />
+      <RealisticFlowerBed position={[2.55, 0, -3.1]} accentColor="#f5e9d3" seed={8.7} />
+      <RealisticFlowerBed position={[-2.5, 0, -3.8]} accentColor="#d9896c" seed={9.9} />
 
       {/* Warm Garden Path Lanterns */}
       <GardenLantern position={[4.5, 0, 1.05]} />
