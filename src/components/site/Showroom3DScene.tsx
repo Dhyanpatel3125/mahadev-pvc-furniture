@@ -13,6 +13,7 @@ import {
 } from "./InteriorHallAndStairs";
 import { LuxuryGarden } from "./LuxuryGarden";
 import { MercedesAmgGt } from "./MercedesAmgGt";
+import { ShowroomTvAd } from "./ShowroomTvAd";
 import { GLTFModel, LUXURY_PALETTE } from "./ShowroomFurniture";
 import { HERO_HOTSPOTS, type HotspotData } from "./tourData";
 import {
@@ -760,7 +761,8 @@ function ShowroomWorld({
     };
   }, [textures]);
 
-  useFrame((_, delta) => {
+  useFrame((_, rawDelta) => {
+    const delta = Math.min(rawDelta, 0.05);
     const isFirstFrame = !readyFired.current;
     const p = THREE.MathUtils.clamp(scrollProgressRef.current ?? 0, 0, 1);
 
@@ -798,6 +800,7 @@ function ShowroomWorld({
       }
     }
 
+    const doorDamp = 1 - Math.exp(-8.5 * delta);
     // Scene 3 (p = 0.21 -> 0.275): Both wooden main entrance panels open inward smoothly
     const mainDoorRatio = THREE.MathUtils.smoothstep(p, 0.21, 0.275);
     const mainDoorAngle = mainDoorRatio * 1.56;
@@ -805,12 +808,12 @@ function ShowroomWorld({
       leftDoorRef.current.rotation.y = THREE.MathUtils.lerp(
         leftDoorRef.current.rotation.y,
         mainDoorAngle,
-        Math.min(1, delta * 7.5),
+        doorDamp,
       );
       rightDoorRef.current.rotation.y = THREE.MathUtils.lerp(
         rightDoorRef.current.rotation.y,
         -mainDoorAngle,
-        Math.min(1, delta * 7.5),
+        doorDamp,
       );
     }
 
@@ -822,7 +825,7 @@ function ShowroomWorld({
       kitchenDoorRef.current.rotation.y = THREE.MathUtils.lerp(
         kitchenDoorRef.current.rotation.y,
         kitchenDoorAngle,
-        Math.min(1, delta * 7.5),
+        doorDamp,
       );
     }
 
@@ -833,7 +836,7 @@ function ShowroomWorld({
       suiteDoorRef.current.rotation.y = THREE.MathUtils.lerp(
         suiteDoorRef.current.rotation.y,
         suiteDoorAngle,
-        Math.min(1, delta * 7.5),
+        doorDamp,
       );
     }
 
@@ -855,7 +858,7 @@ function ShowroomWorld({
 
     const mx = mouseRef.current?.x ?? 0;
     const my = mouseRef.current?.y ?? 0;
-    const damp = isFirstFrame ? 1 : Math.min(1, delta * 6.5);
+    const damp = isFirstFrame ? 1 : 1 - Math.exp(-7.2 * delta);
 
     camState.current.px = THREE.MathUtils.lerp(camState.current.px, scratchPos.x + mx * 0.14, damp);
     camState.current.py = THREE.MathUtils.lerp(camState.current.py, scratchPos.y + my * 0.08, damp);
@@ -1299,24 +1302,8 @@ function ShowroomWorld({
           <planeGeometry args={[5.0, 0.04]} />
           <meshStandardMaterial color="#ffe4b5" emissive="#ffd088" emissiveIntensity={1.1} />
         </mesh>
-        {/* Ultra-Thin Architectural OLED TV Display over Walnut Media Panel */}
-        <group position={[5.68, 1.68, -12.5]} rotation={[0, -Math.PI / 2, 0]}>
-          <mesh>
-            <boxGeometry args={[2.38, 1.34, 0.04]} />
-            <meshStandardMaterial color="#181715" roughness={0.18} metalness={0.7} />
-          </mesh>
-          <mesh position={[0, 0, 0.024]}>
-            <planeGeometry args={[2.3, 1.26]} />
-            <meshPhysicalMaterial
-              color="#14171c"
-              roughness={0.08}
-              metalness={0.1}
-              clearcoat={0.95}
-              emissive="#2b333d"
-              emissiveIntensity={0.22}
-            />
-          </mesh>
-        </group>
+        {/* Ultra-Thin Architectural OLED TV playing live animated Mahadev P.V.C. Furniture commercial */}
+        <ShowroomTvAd position={[5.68, 1.68, -12.5]} rotation={[0, -Math.PI / 2, 0]} />
 
         {/* Luxury Interior Wall Moldings, Backlit CNC Feature Wall, Sconces & Layered Foot/Hall Carpets */}
         <InteriorHallDecor teakLouverTex={textures.teakLouver} castShadow={preset.shadows} />

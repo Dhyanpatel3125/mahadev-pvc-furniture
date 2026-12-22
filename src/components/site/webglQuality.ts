@@ -63,68 +63,64 @@ function releaseTempContext(gl: WebGLRenderingContext | WebGL2RenderingContext |
   }
 }
 
-export function checkWebGLSupport(): boolean {
-  if (typeof window === "undefined" || typeof document === "undefined") return false;
-  if (cachedWebGLSupport !== null) return cachedWebGLSupport;
+/**
+ * Probes WebGL support and initial quality tier using a SINGLE temporary context
+ * to avoid context churn/exhaustion before R3F mounts its main Canvas.
+ */
+function probeWebGLOnce(): { supported: boolean; tier: QualityTier } {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return { supported: false, tier: "performance" };
+  }
+  if (cachedWebGLSupport !== null && cachedQualityTier !== null) {
+    return { supported: cachedWebGLSupport, tier: cachedQualityTier };
+  }
   if (!("WebGLRenderingContext" in window)) {
     cachedWebGLSupport = false;
-    return false;
+    cachedQualityTier = "performance";
+    return { supported: false, tier: "performance" };
   }
-  let gl: WebGLRenderingContext | WebGL2RenderingContext | null = null;
-  try {
-    const canvas = document.createElement("canvas");
-    gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-    cachedWebGLSupport = Boolean(gl);
-    return cachedWebGLSupport;
-  } catch {
-    cachedWebGLSupport = false;
-    return false;
-  } finally {
-    releaseTempContext(gl);
-  }
-}
-
-/**
- * Selects the initial rendering tier based on viewport, CPU cores, device memory,
- * and WebGL2 availability while preserving full high quality on capable desktops.
- */
-export function detectInitialQuality(): QualityTier {
-  if (typeof window === "undefined") return "high";
-  if (cachedQualityTier !== null) return cachedQualityTier;
 
   const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
   const isTablet = window.matchMedia("(min-width: 768px) and (max-width: 1024px)").matches;
   const cores = navigator.hardwareConcurrency ?? 4;
   const memory = (navigator as { deviceMemory?: number }).deviceMemory;
 
+  let supported = false;
   let hasWebGL2 = false;
   let isSoftwareRenderer = false;
-  if ("WebGLRenderingContext" in window) {
-    let gl: WebGLRenderingContext | WebGL2RenderingContext | null = null;
-    try {
-      const canvas = document.createElement("canvas");
-      const gl2 = canvas.getContext("webgl2");
-      hasWebGL2 = Boolean(gl2);
-      gl = gl2 ?? canvas.getContext("webgl");
-      if (gl) {
-        const dbg = gl.getExtension("WEBGL_debug_renderer_info");
-        if (dbg) {
-          const renderer = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) ?? "").toLowerCase();
-          isSoftwareRenderer =
-            renderer.includes("swiftshader") ||
-            renderer.includes("llvmpipe") ||
-            renderer.includes("software");
-        }
+  let gl: WebGLRenderingContext | WebGL2RenderingContext | null = null;
+
+  try {
+    const canvas = document.createElement("canvas");
+    const gl2 = canvas.getContext("webgl2");
+    hasWebGL2 = Boolean(gl2);
+    gl = gl2 ?? canvas.getContext("webgl");
+    supported = Boolean(gl);
+    if (gl) {
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      if (dbg) {
+        const renderer = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) ?? "").toLowerCase();
+        isSoftwareRenderer =
+          renderer.includes("swiftshader") ||
+          renderer.includes("llvmpipe") ||
+          renderer.includes("software");
       }
-    } catch {
-      hasWebGL2 = false;
-    } finally {
-      releaseTempContext(gl);
     }
+  } catch {
+    supported = false;
+    hasWebGL2 = false;
+  } finally {
+    releaseTempContext(gl);
   }
 
   let tier: QualityTier = "high";
-  if (isSoftwareRenderer || !hasWebGL2 || (memory !== undefined && memory <= 2) || cores <= 2) {
+  if (
+    !supported ||
+    isSoftwareRenderer ||
+    !hasWebGL2 ||
+    (memory !== undefined && memory <= 2) ||
+    cores <= 2
+  ) {
     tier = "performance";
   } else if (isSmallScreen) {
     tier = (memory !== undefined && memory <= 3) || cores <= 4 ? "performance" : "balanced";
@@ -132,8 +128,21 @@ export function detectInitialQuality(): QualityTier {
     tier = "balanced";
   }
 
+  cachedWebGLSupport = supported;
   cachedQualityTier = tier;
-  return tier;
+  return { supported, tier };
+}
+
+export function checkWebGLSupport(): boolean {
+  return probeWebGLOnce().supported;
+}
+
+/**
+ * Selects the initial rendering tier based on viewport, CPU cores, device memory,
+ * and WebGL2 availability while preserving full high quality on capable desktops.
+ */
+export function detectInitialQuality(): QualityTier {
+  return probeWebGLOnce().tier;
 }
 
 export function downgradeQualityTier(current: QualityTier): QualityTier {

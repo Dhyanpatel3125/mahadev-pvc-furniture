@@ -151,11 +151,13 @@ function RootComponent() {
   const [introComplete, setIntroComplete] = useState(false);
 
   // Sync fast for repeat visits in the same browser session or deep sub-routes
+  // and silently preload the 3D Showroom chunk during the splash intro so it opens instantaneously!
   useEffect(() => {
     if (!isHome) {
       setIntroComplete(true);
       return;
     }
+    void import("@/components/site/Showroom3DScene");
     try {
       if (window.sessionStorage.getItem(SPLASH_SEEN_KEY) === "1") {
         setIntroComplete(true);

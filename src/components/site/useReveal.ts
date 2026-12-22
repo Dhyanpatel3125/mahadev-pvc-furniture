@@ -13,34 +13,36 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.from(el, {
-          y: 50,
+          y: 38,
           opacity: 0,
-          duration: 1.1,
+          duration: 0.95,
+          force3D: true,
           ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%" },
+          scrollTrigger: { trigger: el, start: "top 89%", once: true },
         });
       });
       gsap.utils.toArray<HTMLElement>("[data-clip]").forEach((el) => {
         gsap.fromTo(
           el,
-          { clipPath: "inset(18% 0% 18% 0%)" },
+          { clipPath: "inset(14% 0% 14% 0%)" },
           {
             clipPath: "inset(0% 0% 0% 0%)",
-            duration: 1.4,
+            duration: 1.15,
             ease: "power3.inOut",
-            scrollTrigger: { trigger: el, start: "top 85%" },
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
           },
         );
         const img = el.querySelector("img");
         if (img && !el.hasAttribute("data-zoom"))
           gsap.fromTo(
             img,
-            { scale: 1.2 },
+            { scale: 1.14 },
             {
               scale: 1,
-              duration: 1.6,
+              duration: 1.25,
+              force3D: true,
               ease: "power3.out",
-              scrollTrigger: { trigger: el, start: "top 85%" },
+              scrollTrigger: { trigger: el, start: "top 88%", once: true },
             },
           );
       });
@@ -51,20 +53,20 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
         // One reversible timeline, measured from the unscaled frame.
         gsap
           .timeline({
-            scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: 0.6 },
+            scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: 0.65 },
           })
-          .fromTo(img, { scale: 1.14 }, { scale: 1, duration: 1, ease: "none" })
+          .fromTo(img, { scale: 1.14, force3D: true }, { scale: 1, duration: 1, ease: "none" })
           .to(img, { scale: 1.1, duration: 1, ease: "none" });
       });
       if (desktop) {
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
           gsap.fromTo(
             el,
-            { yPercent: -8 },
+            { yPercent: -7, force3D: true },
             {
-              yPercent: 8,
+              yPercent: 7,
               ease: "none",
-              scrollTrigger: { trigger: el.parentElement, scrub: true },
+              scrollTrigger: { trigger: el.parentElement, scrub: 0.75 },
             },
           );
         });

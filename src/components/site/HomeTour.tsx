@@ -41,34 +41,6 @@ class WebGLErrorBoundary extends Component<
   }
 }
 
-const MOBILE_FALLBACK_FRAMES = [
-  {
-    cls: "mob-frame-living",
-    img: "/images/col-sofa-minimalist.jpg",
-    alt: "Luxury living room featuring cream sofa, marble coffee table, windows, and carpet",
-  },
-  {
-    cls: "mob-frame-kitchen",
-    img: "/images/col-kitchen.jpg",
-    alt: "Beige and walnut modular kitchen with marble island and wooden bar stools",
-  },
-  {
-    cls: "mob-frame-return",
-    img: "/images/tour-living.webp",
-    alt: "Connected living hall with designer chairs and sculpted walnut tables",
-  },
-  {
-    cls: "mob-frame-stairs",
-    img: "/images/col-interior-foyer.jpg",
-    alt: "Natural oak wooden staircase with glass railing and architectural courtyard windows",
-  },
-  {
-    cls: "mob-frame-interiors",
-    img: "/images/col-wardrobe-dressing.jpg",
-    alt: "Custom fluted walnut wardrobes, dressing console, and luxury home interior showcase",
-  },
-] as const;
-
 function getSceneIndexForProgress(p: number): number {
   if (p < 0.14) return 0; // Scene 1: Main Road & House
   if (p < 0.22) return 1; // Scene 2: Approach House & Double Door Focus
@@ -91,8 +63,6 @@ function getSceneIndexForProgress(p: number): number {
  */
 export function HomeTour() {
   const sectionRef = useRef<HTMLElement>(null);
-  const exteriorStageRef = useRef<HTMLDivElement>(null);
-  const exteriorCanvasRef = useRef<HTMLDivElement>(null);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -139,34 +109,6 @@ export function HomeTour() {
   }, [reduceMotion]);
 
   useEffect(() => {
-    const outer = exteriorStageRef.current;
-    const inner = exteriorCanvasRef.current;
-    if (!outer || !inner) return;
-    if (
-      typeof CSS !== "undefined" &&
-      typeof CSS.supports === "function" &&
-      CSS.supports("width", "1cqw")
-    ) {
-      return;
-    }
-
-    const updateSize = () => {
-      const w = outer.clientWidth;
-      const h = outer.clientHeight;
-      if (!w || !h) return;
-      const ratio = 1792 / 1008;
-      inner.style.width = `${Math.max(w, h * ratio)}px`;
-      inner.style.height = `${Math.max(h, w / ratio)}px`;
-    };
-
-    updateSize();
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(updateSize);
-    ro.observe(outer);
-    return () => ro.disconnect();
-  }, []);
-
-  useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
 
@@ -181,7 +123,9 @@ export function HomeTour() {
     const lenis =
       !isTouchPrimary && typeof ResizeObserver !== "undefined"
         ? new Lenis({
-            duration: 1.25,
+            duration: 1.1,
+            lerp: 0.085,
+            wheelMultiplier: 0.95,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             smoothWheel: true,
           })
@@ -194,7 +138,7 @@ export function HomeTour() {
     if (lenis) {
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(onTick);
-      gsap.ticker.lagSmoothing(0);
+      gsap.ticker.lagSmoothing(500, 33);
     }
 
     const ctx = gsap.context(() => {
@@ -209,22 +153,18 @@ export function HomeTour() {
           ".tour-scene-suite-door",
           ".tour-scene-interiors",
           ".tour-scene-finale",
-          ".mob-frame-living",
-          ".mob-frame-kitchen",
-          ".mob-frame-return",
-          ".mob-frame-stairs",
-          ".mob-frame-interiors",
         ].join(", "),
         { autoAlpha: 0 },
       );
 
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         gsap.from(".tour-scene-road > *", {
-          y: 24,
+          y: 18,
           opacity: 0,
-          duration: 0.95,
-          stagger: 0.1,
-          ease: "power3.out",
+          duration: 0.65,
+          stagger: 0.06,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
         });
       }
 
@@ -235,7 +175,7 @@ export function HomeTour() {
           start: "top top",
           end: isCompactViewport ? "+=380%" : "+=860%",
           pin: true,
-          scrub: isTouchPrimary ? 0.45 : 0.9,
+          scrub: isTouchPrimary ? 0.5 : 0.72,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -256,53 +196,8 @@ export function HomeTour() {
 
       scrollTriggerRef.current = tl.scrollTrigger ?? null;
 
-      // Mobile / fallback CSS exterior approach + inward door open + complete interior sequence
-      tl.fromTo(
-        ".css-exterior-stage",
-        { scale: 1 },
-        { scale: 1.26, duration: 0.2, ease: "power1.inOut" },
-        0.02,
-      )
-        .to(".css-door-l", { rotateY: -96, duration: 0.06, ease: "power1.inOut" }, 0.215)
-        .to(".css-door-r", { rotateY: 96, duration: 0.06, ease: "power1.inOut" }, 0.215)
-        .to(".css-exterior-stage", { scale: 2.05, autoAlpha: 0, duration: 0.06 }, 0.265)
-        .fromTo(
-          ".mob-frame-living",
-          { autoAlpha: 0, scale: 1.05 },
-          { autoAlpha: 1, scale: 1, duration: 0.05 },
-          0.275,
-        )
-        .to(".mob-frame-living", { autoAlpha: 0, duration: 0.045 }, 0.435)
-        .fromTo(
-          ".mob-frame-kitchen",
-          { autoAlpha: 0, xPercent: 4 },
-          { autoAlpha: 1, xPercent: 0, duration: 0.05 },
-          0.44,
-        )
-        .to(".mob-frame-kitchen", { autoAlpha: 0, duration: 0.04 }, 0.555)
-        .fromTo(
-          ".mob-frame-return",
-          { autoAlpha: 0, xPercent: -4 },
-          { autoAlpha: 1, xPercent: 0, duration: 0.04 },
-          0.56,
-        )
-        .to(".mob-frame-return", { autoAlpha: 0, duration: 0.04 }, 0.625)
-        .fromTo(
-          ".mob-frame-stairs",
-          { autoAlpha: 0, yPercent: 4 },
-          { autoAlpha: 1, yPercent: 0, duration: 0.045 },
-          0.63,
-        )
-        .to(".mob-frame-stairs", { autoAlpha: 0, duration: 0.045 }, 0.775)
-        .fromTo(
-          ".mob-frame-interiors",
-          { autoAlpha: 0, scale: 1.04 },
-          { autoAlpha: 1, scale: 1, duration: 0.055 },
-          0.79,
-        )
-
-        // 01: Main Road & House (0.00 - 0.14)
-        .to(".tour-scene-road", { autoAlpha: 0, y: -22, duration: 0.035 }, 0.115)
+      // 01: Main Road & House (0.00 - 0.14)
+      tl.to(".tour-scene-road", { autoAlpha: 0, y: -22, duration: 0.035 }, 0.115)
 
         // 02: Approach House & Double Door (0.14 - 0.22)
         .fromTo(
@@ -431,72 +326,20 @@ export function HomeTour() {
       <section
         ref={sectionRef}
         aria-label={`${BRAND_NAME} 3D luxury home walkthrough`}
-        className="homepage-hero relative h-svh min-h-[420px] overflow-hidden bg-[#292724]"
+        className="homepage-hero relative h-svh min-h-[420px] overflow-hidden bg-[#EDE4DB]"
       >
-        {/* Static 2D fallback shown only when WebGL is unavailable or fails */}
-        {(!mounted || !use3D || webglError) && (
-          <div className="absolute inset-0">
-            <div
-              ref={exteriorStageRef}
-              style={{ containerType: "size" }}
-              className="absolute inset-0 overflow-hidden"
-            >
-              {/* Keep exterior photo & door overlay locked in the same 16:9 coordinate box across all aspect ratios */}
-              <div className="css-exterior-stage flex h-full w-full items-center justify-center">
-                <div
-                  ref={exteriorCanvasRef}
-                  className="relative shrink-0"
-                  style={{
-                    width: "max(100cqw, calc(100cqh * 1792 / 1008))",
-                    height: "max(100cqh, calc(100cqw * 1008 / 1792))",
-                  }}
-                >
-                  <img
-                    src="/images/tour-exterior.webp"
-                    alt="Luxury modern house exterior with travertine columns, olive trees, and wooden double doors"
-                    className="h-full w-full object-fill"
-                    width={1792}
-                    height={1008}
-                    fetchPriority="high"
-                  />
+        {/* Direct Real-time Three.js + R3F + Drei 3D House Exterior & Interiors (no 2D photo cover page) */}
+        {mounted && use3D && !webglError && (
+          <div className="absolute inset-0 opacity-100">
+            <WebGLErrorBoundary onError={handleWebGLError}>
+              <Suspense
+                fallback={
                   <div
                     aria-hidden="true"
-                    className="absolute flex perspective-[1400px]"
-                    style={{ left: "27.96%", top: "10.02%", width: "43.97%", height: "56.45%" }}
-                  >
-                    <img
-                      src="/images/tour-door-left.webp"
-                      alt=""
-                      className="css-door-l h-full w-1/2 origin-left object-fill backface-hidden"
-                    />
-                    <img
-                      src="/images/tour-door-right.webp"
-                      alt=""
-                      className="css-door-r h-full w-1/2 origin-right object-fill backface-hidden"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {MOBILE_FALLBACK_FRAMES.map((frame) => (
-              <div key={frame.cls} className={`${frame.cls} invisible absolute inset-0`}>
-                <img
-                  src={frame.img}
-                  alt={frame.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Real-time Three.js + R3F + Drei 3D House Exterior & Interiors displayed directly */}
-        {mounted && use3D && !webglError && (
-          <div className="absolute inset-0">
-            <WebGLErrorBoundary onError={handleWebGLError}>
-              <Suspense fallback={null}>
+                    className="h-full w-full bg-[radial-gradient(ellipse_78%_70%_at_50%_40%,#F5EFE9_0%,#EDE4DB_58%,#DFD2C0_100%)]"
+                  />
+                }
+              >
                 <Showroom3DScene
                   scrollProgressRef={scrollProgressRef}
                   mouseRef={mouseRef}
@@ -513,16 +356,25 @@ export function HomeTour() {
           </div>
         )}
 
+        {/* Minimal warm-ivory message shown ONLY if WebGL fails or is unsupported */}
+        {mounted && (!use3D || webglError) && (
+          <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_78%_70%_at_50%_40%,#F5EFE9_0%,#EDE4DB_65%,#DFD2C0_100%)] px-6 text-center">
+            <p className="max-w-md font-sans text-xs tracking-[0.2em] text-[#96734A] uppercase">
+              3D showroom requires WebGL. Please refresh or enable hardware acceleration.
+            </p>
+          </div>
+        )}
+
         {/* Top Ivory Veil for Fixed Navbar Legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#F7F4EF]/90 via-[#F7F4EF]/40 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-[#F7F4EF]/85 via-[#F7F4EF]/35 to-transparent"
         />
 
-        {/* Bottom Atmospheric Contrast Scrim */}
+        {/* Soft Bottom Atmospheric Contrast Scrim (keeps sunlit house bright & vivid) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#292724]/88 via-[#292724]/20 to-transparent"
+          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#292724]/66 via-[#292724]/12 to-transparent"
         />
 
         {/* ================= SCENE 1: MAIN ROAD & HOUSE ================= */}

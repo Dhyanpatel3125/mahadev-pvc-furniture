@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
+import { loadSharedMahadevLogo } from "./sharedLogo";
 
 const INT = {
   brass: "#c8a462",
@@ -224,13 +225,12 @@ function createQuotePosterTexture({
   accentColor: string;
 }): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
-  // Render at 2x HD (1536x2048) for razor-sharp typography up close and at distance
-  canvas.width = 1536;
-  canvas.height = 2048;
+  // Balanced HD (768x1024) — razor-sharp via meshBasicMaterial without stalling GPU memory
+  canvas.width = 768;
+  canvas.height = 1024;
   const ctx = canvas.getContext("2d");
 
   if (ctx) {
-    ctx.scale(2, 2);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     // Rich matte fine-art paper / velvet background
@@ -304,7 +304,7 @@ function createQuotePosterTexture({
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
-  tex.anisotropy = 16;
+  tex.anisotropy = 8;
   return tex;
 }
 
@@ -422,13 +422,12 @@ function createBrandAdTexture({
   const isEmerald = variant === "emerald";
   const isDark = isWalnut || isEmerald;
   const canvas = document.createElement("canvas");
-  // Render at 2K Ultra-HD (2048x2560) for razor-sharp legible fonts inside & from outside
-  canvas.width = 2048;
-  canvas.height = 2560;
+  // Balanced crisp HD (1024x1280) — 4x less VRAM than 2K with instant GPU upload
+  canvas.width = 1024;
+  canvas.height = 1280;
   const ctx = canvas.getContext("2d");
 
   if (ctx) {
-    ctx.scale(2, 2);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     // Deep rich museum-grade velvet base tones (rendered true 1:1 via meshBasicMaterial)
@@ -626,13 +625,13 @@ function createBrandAdTexture({
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
-  tex.anisotropy = 16;
+  tex.anisotropy = 8;
   return tex;
 }
 
 /**
  * Museum-framed luxury brand advertisement wall panel embedding the real
- * Mahadev P.V.C. Furniture 4K logo, services, partner badge, and contact info.
+ * Mahadev P.V.C. Furniture logo, services, partner badge, and contact info.
  */
 function BrandAdWallPanel({
   position,
@@ -655,22 +654,22 @@ function BrandAdWallPanel({
 
   useEffect(() => {
     let active = true;
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      if (!active) return;
+    void loadSharedMahadevLogo().then((img) => {
+      if (!active || !img) return;
       const updated = createBrandAdTexture({ variant, eyebrow, logoImg: img });
       const canvas = updated.image as HTMLCanvasElement;
       const targetCanvas = posterTex.image as HTMLCanvasElement;
       const ctx = targetCanvas.getContext("2d");
       if (ctx) {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
-        ctx.drawImage(canvas, 0, 0);
+        ctx.drawImage(canvas, 0, 0, targetCanvas.width, targetCanvas.height);
+        ctx.restore();
         posterTex.needsUpdate = true;
       }
       updated.dispose();
-    };
-    img.src = "/images/mahadev_pvc_furniture_logo_4k.png";
+    });
     return () => {
       active = false;
       posterTex.dispose();
@@ -881,29 +880,29 @@ export function InteriorHallDecor({
       ))}
 
       {/* ================= BACK WALL FLANKING STAIRCASE: WELCOME & OFFICIAL BRAND ADVERTISEMENT BOARDS ================= */}
-      {/* Left Back Wall (directly facing visitors entering the front double doors): Deep Royal Emerald Welcome Ad */}
+      {/* Left Back Wall (centered inside 3.7m bay with generous margin): Deep Royal Emerald Welcome Ad */}
       <BrandAdWallPanel
-        position={[-4.05, 2.38, -15.66]}
-        width={2.62}
-        height={3.18}
+        position={[-4.05, 2.32, -15.66]}
+        width={2.22}
+        height={2.76}
         variant="emerald"
         eyebrow="WELCOME TO"
         castShadow={castShadow}
       />
-      <InteriorWallSconce position={[-5.55, 2.6, -15.64]} />
-      <InteriorWallSconce position={[-2.55, 2.6, -15.64]} />
+      <InteriorWallSconce position={[-5.48, 2.55, -15.64]} />
+      <InteriorWallSconce position={[-2.62, 2.55, -15.64]} />
 
-      {/* Right Back Wall flanking staircase (symmetrical pair): Deep Espresso Walnut Official Brand Ad */}
+      {/* Right Back Wall flanking staircase (symmetrical pair, zero edge clipping): Deep Espresso Walnut Official Brand Ad */}
       <BrandAdWallPanel
-        position={[4.05, 2.38, -15.66]}
-        width={2.62}
-        height={3.18}
+        position={[4.05, 2.32, -15.66]}
+        width={2.22}
+        height={2.76}
         variant="walnut"
         eyebrow="OFFICIAL SHOWROOM"
         castShadow={castShadow}
       />
-      <InteriorWallSconce position={[2.55, 2.6, -15.64]} />
-      <InteriorWallSconce position={[5.45, 2.6, -15.64]} />
+      <InteriorWallSconce position={[2.62, 2.55, -15.64]} />
+      <InteriorWallSconce position={[5.48, 2.55, -15.64]} />
 
       {/* Warm Ceiling Cove LED Accent Strips along Living Room Beams */}
       {[-3.2, -6.5, -9.8, -13.1].map((bz) => (
@@ -1192,49 +1191,15 @@ export function UpperSuiteFeatureWall({
         </mesh>
       ))}
 
-      {/* Deep Walnut & Brass Museum Frame around Central Artwork + Overhead Picture Light */}
-      <group position={[0, 2.75, -39.49]}>
-        <mesh position={[0, 0.82, 0.025]} castShadow={castShadow}>
-          <boxGeometry args={[2.38, 0.09, 0.075]} />
-          <meshStandardMaterial color={INT.walnutDark} roughness={0.44} />
-        </mesh>
-        <mesh position={[0, -0.82, 0.025]} castShadow={castShadow}>
-          <boxGeometry args={[2.38, 0.09, 0.075]} />
-          <meshStandardMaterial color={INT.walnutDark} roughness={0.44} />
-        </mesh>
-        {[-1.145, 1.145].map((fx) => (
-          <mesh key={fx} position={[fx, 0, 0.025]} castShadow={castShadow}>
-            <boxGeometry args={[0.09, 1.72, 0.075]} />
-            <meshStandardMaterial color={INT.walnutDark} roughness={0.44} />
-          </mesh>
-        ))}
-        {/* Inner champagne-brass bezel */}
-        {[-0.765, 0.765].map((by) => (
-          <mesh key={by} position={[0, by, 0.055]}>
-            <boxGeometry args={[2.22, 0.022, 0.02]} />
-            <meshStandardMaterial color={INT.brass} metalness={0.92} roughness={0.18} />
-          </mesh>
-        ))}
-        {/* Brushed-brass Gallery Picture Light above artwork */}
-        <mesh position={[0, 1.0, 0.14]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.022, 0.022, 0.96, 12]} />
-          <meshStandardMaterial color={INT.brass} metalness={0.9} roughness={0.2} />
-        </mesh>
-        <mesh position={[0, 0.985, 0.14]}>
-          <boxGeometry args={[0.88, 0.016, 0.02]} />
-          <meshStandardMaterial
-            color={INT.led}
-            emissive={INT.ledEmissive}
-            emissiveIntensity={1.65}
-          />
-        </mesh>
-        {[-0.32, 0.32].map((ax) => (
-          <mesh key={ax} position={[ax, 1.0, 0.06]}>
-            <boxGeometry args={[0.025, 0.025, 0.16]} />
-            <meshStandardMaterial color={INT.brass} metalness={0.9} roughness={0.2} />
-          </mesh>
-        ))}
-      </group>
+      {/* Flagship Dead-Center Mahadev P.V.C. Furniture Information Poster on Marble Focal Wall */}
+      <BrandAdWallPanel
+        position={[0, 2.55, -39.48]}
+        width={2.28}
+        height={2.82}
+        variant="walnut"
+        eyebrow="OFFICIAL SHOWROOM"
+        castShadow={castShadow}
+      />
 
       {/* Subtle architectural up/down sconces flanking the central marble slab */}
       <InteriorWallSconce position={[-1.95, 2.75, -39.49]} />

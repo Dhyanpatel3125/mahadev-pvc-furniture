@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
+import { loadSharedMahadevLogo } from "./sharedLogo";
 
 export interface ExteriorWallDesignProps {
   travertineTex: THREE.CanvasTexture;
@@ -754,11 +755,13 @@ function BalconyPlanterBox({
 function createEntranceHeaderSignTexture(logoImg?: HTMLImageElement | null): THREE.CanvasTexture {
   const w = 2560;
   const h = 320;
+  const scale = 0.6;
   const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
   const ctx = canvas.getContext("2d");
   if (ctx) {
+    ctx.scale(scale, scale);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
 
@@ -867,7 +870,7 @@ function createEntranceHeaderSignTexture(logoImg?: HTMLImageElement | null): THR
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
-  tex.anisotropy = 16;
+  tex.anisotropy = 8;
   return tex;
 }
 
@@ -877,11 +880,13 @@ function createEntranceHeaderSignTexture(logoImg?: HTMLImageElement | null): THR
 function createFasciaSignTexture(): THREE.CanvasTexture {
   const w = 2560;
   const h = 192;
+  const scale = 0.6;
   const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
   const ctx = canvas.getContext("2d");
   if (ctx) {
+    ctx.scale(scale, scale);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.fillStyle = "#1b110b";
@@ -922,7 +927,7 @@ function createFasciaSignTexture(): THREE.CanvasTexture {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
-  tex.anisotropy = 16;
+  tex.anisotropy = 8;
   return tex;
 }
 
@@ -931,33 +936,48 @@ function createFasciaSignTexture(): THREE.CanvasTexture {
  */
 function createDoorCrestTexture(logoImg?: HTMLImageElement | null): THREE.CanvasTexture {
   const s = 1024;
+  const scale = 0.5;
   const canvas = document.createElement("canvas");
-  canvas.width = s;
-  canvas.height = s;
+  canvas.width = Math.round(s * scale);
+  canvas.height = Math.round(s * scale);
   const ctx = canvas.getContext("2d");
   if (ctx) {
+    ctx.scale(scale, scale);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    ctx.fillStyle = "#1b110b";
-    ctx.fillRect(0, 0, s, s);
+    ctx.clearRect(0, 0, s, s);
 
+    // Rich dark espresso circular medallion ring backing
     ctx.beginPath();
-    ctx.arc(s / 2, s / 2, 468, 0, Math.PI * 2);
-    ctx.strokeStyle = "#dfb968";
-    ctx.lineWidth = 18;
+    ctx.arc(s / 2, s / 2, 508, 0, Math.PI * 2);
+    ctx.fillStyle = "#1b110b";
+    ctx.fill();
+
+    // Double champagne-gold circular trim ring
+    ctx.beginPath();
+    ctx.arc(s / 2, s / 2, 472, 0, Math.PI * 2);
+    ctx.strokeStyle = "#e2b963";
+    ctx.lineWidth = 20;
     ctx.stroke();
 
+    ctx.beginPath();
+    ctx.arc(s / 2, s / 2, 438, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(244, 216, 150, 0.55)";
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    // Centered crisp ivory round medallion field with real Mahadev logo
     ctx.save();
     ctx.beginPath();
-    ctx.arc(s / 2, s / 2, 418, 0, Math.PI * 2);
+    ctx.arc(s / 2, s / 2, 424, 0, Math.PI * 2);
     ctx.fillStyle = "#fbf7f0";
     ctx.fill();
     ctx.clip();
     if (logoImg) {
-      ctx.drawImage(logoImg, s / 2 - 410, s / 2 - 410, 820, 820);
+      ctx.drawImage(logoImg, s / 2 - 388, s / 2 - 388, 776, 776);
     } else {
       ctx.fillStyle = "#4b2e1b";
-      ctx.font = "bold 360px Georgia, serif";
+      ctx.font = "bold 340px Georgia, serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("M", s / 2, s / 2 + 12);
@@ -968,7 +988,7 @@ function createDoorCrestTexture(logoImg?: HTMLImageElement | null): THREE.Canvas
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
-  tex.anisotropy = 16;
+  tex.anisotropy = 8;
   return tex;
 }
 
@@ -978,11 +998,13 @@ function createDoorCrestTexture(logoImg?: HTMLImageElement | null): THREE.Canvas
 function createDoorNameplateTexture(): THREE.CanvasTexture {
   const w = 1280;
   const h = 640;
+  const scale = 0.6;
   const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
   const ctx = canvas.getContext("2d");
   if (ctx) {
+    ctx.scale(scale, scale);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.fillStyle = "#1c120b";
@@ -1034,7 +1056,7 @@ function createDoorNameplateTexture(): THREE.CanvasTexture {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
-  tex.anisotropy = 16;
+  tex.anisotropy = 8;
   return tex;
 }
 
@@ -1047,22 +1069,22 @@ export function EntranceHeaderSign({ castShadow = true }: { castShadow?: boolean
 
   useEffect(() => {
     let active = true;
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      if (!active) return;
+    void loadSharedMahadevLogo().then((img) => {
+      if (!active || !img) return;
       const updated = createEntranceHeaderSignTexture(img);
       const src = updated.image as HTMLCanvasElement;
       const dst = signTex.image as HTMLCanvasElement;
       const ctx = dst.getContext("2d");
       if (ctx) {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, dst.width, dst.height);
-        ctx.drawImage(src, 0, 0);
+        ctx.drawImage(src, 0, 0, dst.width, dst.height);
+        ctx.restore();
         signTex.needsUpdate = true;
       }
       updated.dispose();
-    };
-    img.src = "/images/mahadev_pvc_furniture_logo_4k.png";
+    });
     return () => {
       active = false;
       signTex.dispose();
@@ -1114,22 +1136,22 @@ export function MainDoorLeafAccents({ side }: { side: "left" | "right" }) {
   useEffect(() => {
     if (!crestTex) return;
     let active = true;
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      if (!active) return;
+    void loadSharedMahadevLogo().then((img) => {
+      if (!active || !img) return;
       const updated = createDoorCrestTexture(img);
       const src = updated.image as HTMLCanvasElement;
       const dst = crestTex.image as HTMLCanvasElement;
       const ctx = dst.getContext("2d");
       if (ctx) {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, dst.width, dst.height);
-        ctx.drawImage(src, 0, 0);
+        ctx.drawImage(src, 0, 0, dst.width, dst.height);
+        ctx.restore();
         crestTex.needsUpdate = true;
       }
       updated.dispose();
-    };
-    img.src = "/images/mahadev_pvc_furniture_logo_4k.png";
+    });
     return () => {
       active = false;
       crestTex.dispose();

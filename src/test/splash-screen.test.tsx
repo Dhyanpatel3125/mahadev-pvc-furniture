@@ -1,8 +1,13 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { SPLASH_CATEGORIES, SPLASH_SEEN_KEY, SplashScreen } from "@/components/site/SplashScreen";
-import { BRAND_LOGO, BRAND_NAME } from "@/lib/site";
+import {
+  SPLASH_CATEGORIES,
+  SPLASH_LOGO,
+  SPLASH_SEEN_KEY,
+  SplashScreen,
+} from "@/components/site/SplashScreen";
+import { BRAND_NAME } from "@/lib/site";
 
 function mockMatchMedia(reducedMotion = false) {
   Object.defineProperty(window, "matchMedia", {
@@ -52,18 +57,19 @@ describe("Root Entry Splash Screen & 3D Showroom Initialization Gate", () => {
     expect(screen.queryByTestId("showroom-entry")).not.toBeInTheDocument();
     expect(document.body.style.overflow).toBe("hidden");
 
-    expect(screen.getByText("CRAFTING YOUR DREAM SPACES")).toBeInTheDocument();
+    expect(screen.getByText("MAHADEV")).toBeInTheDocument();
+    expect(screen.getByText("P.V.C. FURNITURE")).toBeInTheDocument();
+    expect(screen.getByText("Inspired by Divinity. Crafted with Precision.")).toBeInTheDocument();
+    expect(screen.getByText(SPLASH_CATEGORIES[0])).toBeInTheDocument();
+
     const logoImgs = screen.getAllByAltText(BRAND_NAME);
-    expect(logoImgs.some((img) => img.getAttribute("src") === BRAND_LOGO)).toBe(true);
-    for (const label of SPLASH_CATEGORIES) {
-      expect(screen.getByText(label)).toBeInTheDocument();
-    }
+    expect(logoImgs.some((img) => img.getAttribute("src") === SPLASH_LOGO)).toBe(true);
 
     fireEvent.click(screen.getByRole("button", { name: /Skip Intro/i }));
     expect(window.sessionStorage.getItem(SPLASH_SEEN_KEY)).toBe("1");
 
     act(() => {
-      vi.advanceTimersByTime(600);
+      vi.advanceTimersByTime(750);
     });
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -75,7 +81,7 @@ describe("Root Entry Splash Screen & 3D Showroom Initialization Gate", () => {
     const first = render(<SplashScreen />);
     fireEvent.click(screen.getByRole("button", { name: /Skip Intro/i }));
     act(() => {
-      vi.advanceTimersByTime(600);
+      vi.advanceTimersByTime(750);
     });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     first.unmount();
@@ -96,7 +102,7 @@ describe("Root Entry Splash Screen & 3D Showroom Initialization Gate", () => {
     expect(screen.getByText("100%")).toBeInTheDocument();
 
     act(() => {
-      vi.advanceTimersByTime(2900);
+      vi.advanceTimersByTime(2600);
     });
 
     expect(onFinished).toHaveBeenCalledTimes(1);
