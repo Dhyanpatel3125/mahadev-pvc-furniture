@@ -1,6 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { ADDRESS, BRAND_NAME, EMAIL, MAPS_URL, OWNER_NAME, PHONE, PHONE_HREF, TAGLINE_PRIMARY, whatsappLink } from "@/lib/site";
+import {
+  ADDRESS,
+  BRAND_NAME,
+  EMAIL,
+  MAPS_URL,
+  OWNER_NAME,
+  PHONE,
+  PHONE_HREF,
+  TAGLINE_PRIMARY,
+  whatsappLink,
+} from "@/lib/site";
 
 /**
  * Reusable luxury showroom highlight with showroom photography,
@@ -10,9 +20,9 @@ export function ShowroomSection({ compact = false }: { compact?: boolean }) {
   return (
     <section
       id="showroom"
-      className={`scroll-mt-24 overflow-x-clip ${compact ? "py-16 sm:py-24" : "py-24 sm:py-32"}`}
+      className={`scroll-mt-24 overflow-x-clip ${compact ? "py-8 sm:py-14 lg:py-24" : "py-10 sm:py-16 lg:py-32"}`}
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div
           data-col-clip
           className="hover-fx relative aspect-[16/10] overflow-hidden rounded-3xl border border-[#DDD4C7] md:aspect-[21/9]"
@@ -28,10 +38,10 @@ export function ShowroomSection({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
 
-        <div className="-mt-14 grid gap-10 md:-mt-24 md:grid-cols-12">
+        <div className="-mt-8 grid gap-6 sm:-mt-14 sm:gap-10 md:-mt-24 md:grid-cols-12">
           <div
             data-col-reveal
-            className="relative rounded-3xl border border-[#E0D7C8] bg-[#FFFFFF] p-8 shadow-[0_30px_60px_-28px_rgba(37,34,30,0.18)] sm:p-10 md:col-span-8 md:col-start-5 lg:col-span-7 lg:col-start-6 lg:p-14"
+            className="relative rounded-3xl border border-[#E0D7C8] bg-[#FFFFFF] p-5 shadow-[0_30px_60px_-28px_rgba(37,34,30,0.18)] sm:p-8 md:col-span-8 md:col-start-5 lg:col-span-7 lg:col-start-6 lg:p-14"
           >
             <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
               OUR SHOWROOM
@@ -40,8 +50,8 @@ export function ShowroomSection({ compact = false }: { compact?: boolean }) {
               Experience Furniture in Person.
             </h2>
             <p className="mt-5 font-sans text-base leading-relaxed text-[#5C5349]">
-              Visit {BRAND_NAME} ({TAGLINE_PRIMARY}) owned by {OWNER_NAME} in Manjalpur, Vadodara
-              to explore PVC modular kitchens, aluminium furniture, wooden doors, and custom
+              Visit {BRAND_NAME} ({TAGLINE_PRIMARY}) owned by {OWNER_NAME} in Manjalpur, Vadodara to
+              explore PVC modular kitchens, aluminium furniture, wooden doors, and custom
               fabrication works in person.
             </p>
 

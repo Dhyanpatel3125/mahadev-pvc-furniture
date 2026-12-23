@@ -6,11 +6,17 @@ import { useCollectionsMotion } from "@/components/collections/useCollectionsMot
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
 import { ShowroomSection } from "@/components/site/ShowroomSection";
-import { ADDRESS, BRAND_NAME, OWNER_NAME, PROFILE_PARTNER, TAGLINE_PRIMARY, TAGLINE_SECONDARY, whatsappLink } from "@/lib/site";
+import {
+  ADDRESS,
+  BRAND_NAME,
+  OWNER_NAME,
+  PROFILE_PARTNER,
+  TAGLINE_PRIMARY,
+  TAGLINE_SECONDARY,
+  whatsappLink,
+} from "@/lib/site";
 
-const AboutFurniture3DCarousel = lazy(
-  () => import("@/components/site/AboutFurniture3DCarousel"),
-);
+const AboutFurniture3DCarousel = lazy(() => import("@/components/site/AboutFurniture3DCarousel"));
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -64,7 +70,7 @@ function AboutPage() {
         {/* Cinematic Brand Story Hero */}
         <section
           data-col-hero
-          className="relative flex min-h-[78svh] items-end overflow-hidden bg-[#28231E] pt-28 pb-16 sm:pb-24"
+          className="relative flex min-h-[54svh] items-end overflow-hidden bg-[#28231E] pt-24 pb-9 sm:min-h-[68svh] sm:pt-28 sm:pb-16 lg:min-h-[78svh] lg:pb-24"
         >
           <div data-col-hero-parallax className="pointer-events-none absolute inset-[-5%]">
             <img
@@ -83,7 +89,7 @@ function AboutPage() {
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#25221E]/92 via-[#25221E]/40 to-transparent"
           />
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-6">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
             <div data-col-hero-text className="max-w-3xl text-[#F6F3ED]">
               <p className="font-nav text-xs font-semibold tracking-[0.34em] text-[#B8D0BC] uppercase">
                 ABOUT {BRAND_NAME}
@@ -101,9 +107,12 @@ function AboutPage() {
         </section>
 
         {/* Brand Philosophy & Craftsmanship Editorial */}
-        <section className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
-          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-            <div data-col-clip className="relative overflow-hidden rounded-3xl shadow-[0_28px_64px_-28px_rgba(43,28,20,0.28)] lg:col-span-6">
+        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:py-32">
+          <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-16">
+            <div
+              data-col-clip
+              className="relative overflow-hidden rounded-3xl shadow-[0_28px_64px_-28px_rgba(43,28,20,0.28)] lg:col-span-6"
+            >
               <Suspense
                 fallback={
                   <div className="aspect-[4/5] overflow-hidden bg-[#EAE4DA]">
@@ -129,8 +138,8 @@ function AboutPage() {
               </h2>
               <p className="mt-6 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
                 {BRAND_NAME} is owned and led by {OWNER_NAME} at {ADDRESS} We specialize in
-                waterproof PVC furniture, PVC modular kitchens, aluminium doors and windows,
-                wooden furniture, CNC partitions, and steel railing fabrication using quality{" "}
+                waterproof PVC furniture, PVC modular kitchens, aluminium doors and windows, wooden
+                furniture, CNC partitions, and steel railing fabrication using quality{" "}
                 {PROFILE_PARTNER} materials.
               </p>
               <p className="mt-4 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
@@ -158,8 +167,8 @@ function AboutPage() {
         </section>
 
         {/* Quality & Craftsmanship Four Pillars */}
-        <section className="border-y border-[#E2DACD] bg-[#EFE8DC]/70 py-24 sm:py-28">
-          <div className="mx-auto max-w-7xl px-6">
+        <section className="border-y border-[#E2DACD] bg-[#EFE8DC]/70 py-10 sm:py-16 lg:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div data-col-reveal className="max-w-2xl">
               <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
                 QUALITY &amp; DESIGN
@@ -169,19 +178,23 @@ function AboutPage() {
               </h2>
             </div>
 
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-7 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:mt-14 lg:grid-cols-4">
               {pillars.map((p) => (
                 <article
                   key={p.title}
                   data-col-reveal
-                  className="group rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#3A5A40]/55 hover:shadow-[0_24px_48px_-24px_rgba(47,78,55,0.16)]"
+                  className="group rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-[#3A5A40]/55 hover:shadow-[0_24px_48px_-24px_rgba(47,78,55,0.16)] sm:p-6 lg:p-8"
                 >
                   <p.icon
                     strokeWidth={1.3}
                     className="h-9 w-9 text-[#2F4E37] transition-transform duration-500 group-hover:-translate-y-1"
                   />
-                  <h3 className="mt-7 font-display text-2xl text-[#25221E]">{p.title}</h3>
-                  <p className="mt-3 font-sans text-sm leading-relaxed text-[#5C5349]">{p.text}</p>
+                  <h3 className="mt-4 font-display text-2xl text-[#25221E] sm:mt-6 lg:mt-7">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-[#5C5349] sm:mt-3">
+                    {p.text}
+                  </p>
                 </article>
               ))}
             </div>
@@ -189,8 +202,8 @@ function AboutPage() {
         </section>
 
         {/* Custom Furniture Solutions */}
-        <section className="bg-[#28231E] py-24 text-[#F6F3ED] sm:py-32">
-          <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12 lg:gap-16">
+        <section className="bg-[#28231E] py-10 text-[#F6F3ED] sm:py-16 lg:py-32">
+          <div className="mx-auto grid max-w-7xl items-center gap-7 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:gap-16">
             <div data-col-reveal className="lg:col-span-5">
               <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#B8D0BC] uppercase">
                 CUSTOM FURNITURE SOLUTIONS

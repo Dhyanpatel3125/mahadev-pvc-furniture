@@ -84,9 +84,9 @@ function CategorySection({ category }: { category: CategoryCollection }) {
   return (
     <section
       id={safeCategory.slug}
-      className={`relative scroll-mt-36 overflow-hidden border-t border-current/10 py-20 sm:py-28 ${theme.section}`}
+      className={`relative scroll-mt-36 overflow-hidden border-t border-current/10 py-10 sm:py-16 lg:py-28 ${theme.section}`}
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="relative">
           <span
             data-col-num
@@ -138,14 +138,16 @@ function CategorySection({ category }: { category: CategoryCollection }) {
                   className={`link-underline inline-flex items-center gap-1.5 font-nav text-xs font-semibold tracking-[0.18em] uppercase ${theme.heading}`}
                 >
                   <span>Enquire</span>
-                  <ArrowUpRight className={`h-3.5 w-3.5 ${theme.dark ? "text-[#B8D0BC]" : "text-[#2F4E37]"}`} />
+                  <ArrowUpRight
+                    className={`h-3.5 w-3.5 ${theme.dark ? "text-[#B8D0BC]" : "text-[#2F4E37]"}`}
+                  />
                 </Link>
               </div>
             </div>
           </div>
         </div>
 
-        <div data-col-reveal className="mt-14">
+        <div data-col-reveal className="mt-7 sm:mt-10 lg:mt-14">
           <Link
             to="/collections/$category"
             params={{ category: safeCategory.slug }}
@@ -185,7 +187,7 @@ function CategorySection({ category }: { category: CategoryCollection }) {
         {safeCategory.layout === "horizontal" ? (
           <HorizontalGallery products={safeCategory.products} dark={theme.dark} />
         ) : (
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
             {safeCategory.products.map((product, idx) => (
               <ProductCard
                 key={product.slug}
@@ -204,8 +206,8 @@ function CategorySection({ category }: { category: CategoryCollection }) {
 export function CollectionSections() {
   return (
     <>
-      <div className="border-t border-[#DDD4C7] bg-[#EFE8DC]/55 py-16 text-center text-[#292724]">
-        <div data-col-reveal className="mx-auto max-w-3xl px-6">
+      <div className="border-t border-[#DDD4C7] bg-[#EFE8DC]/55 py-10 text-center text-[#292724] sm:py-12 lg:py-16">
+        <div data-col-reveal className="mx-auto max-w-3xl px-4 sm:px-6">
           <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
             CURATED PRODUCT CATALOG
           </p>
@@ -224,8 +226,8 @@ export function CollectionSections() {
       ))}
 
       {/* Bespoke Showroom Consultation Closing Band */}
-      <section className="border-t border-[#DDD4C7] bg-[#F6F3ED] py-24 sm:py-28">
-        <div data-col-reveal className="mx-auto max-w-4xl px-6 text-center">
+      <section className="border-t border-[#DDD4C7] bg-[#F6F3ED] py-10 sm:py-16 lg:py-28">
+        <div data-col-reveal className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <p className="font-nav text-xs font-semibold tracking-[0.32em] text-[#2F4E37] uppercase">
             BESPOKE CONSULTATION
           </p>
@@ -233,9 +235,8 @@ export function CollectionSections() {
             Tailored Dimensions, Woods &amp; Profiles for Your Space.
           </h2>
           <p className="mx-auto mt-5 max-w-2xl font-nav text-base leading-relaxed text-[#5C5349] md:text-lg">
-            Every PVC cabinet, aluminium door, CNC partition, and custom piece is fabricated to
-            your exact site measurements. Visit our Manjalpur, Vadodara workshop or chat with our
-            team.
+            Every PVC cabinet, aluminium door, CNC partition, and custom piece is fabricated to your
+            exact site measurements. Visit our Manjalpur, Vadodara workshop or chat with our team.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link

@@ -9,9 +9,7 @@ function EditorialServiceCard({ service }: { service: EditorialServiceItem }) {
       data-col-reveal
       className={`group flex flex-col overflow-hidden rounded-3xl border border-[#DFD6C7] bg-[#FFFFFF] p-4 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#3A5A40]/55 hover:shadow-[0_32px_64px_-28px_rgba(47,78,55,0.16)] sm:p-5 ${service.gridClass}`}
     >
-      <div
-        className={`relative overflow-hidden rounded-2xl bg-[#EAE2D6] ${service.aspectClass}`}
-      >
+      <div className={`relative overflow-hidden rounded-2xl bg-[#EAE2D6] ${service.aspectClass}`}>
         <img
           src={service.img}
           alt={service.alt}
@@ -76,12 +74,12 @@ export function ServicesShowcase() {
     <section
       id="services-showcase"
       aria-labelledby="services-showcase-heading"
-      className="scroll-mt-36 bg-[#F6F3ED] py-20 text-[#351B0B] sm:py-28"
+      className="scroll-mt-36 bg-[#F6F3ED] py-10 text-[#351B0B] sm:py-16 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div
           data-col-reveal
-          className="flex flex-col justify-between gap-8 border-b border-[#DDD4C7] pb-12 lg:flex-row lg:items-end"
+          className="flex flex-col justify-between gap-5 border-b border-[#DDD4C7] pb-7 sm:gap-6 sm:pb-10 lg:flex-row lg:items-end lg:gap-8 lg:pb-12"
         >
           <div className="max-w-2xl">
             <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
@@ -97,11 +95,12 @@ export function ServicesShowcase() {
 
           <p className="max-w-md font-nav text-sm leading-relaxed text-[#5C5349] sm:text-base">
             From moisture-proof modular cabinetry to custom CNC partitions and steel railings, each
-            commission by {BRAND_NAME} unites enduring materials with {TAGLINE_SECONDARY.toLowerCase()}.
+            commission by {BRAND_NAME} unites enduring materials with{" "}
+            {TAGLINE_SECONDARY.toLowerCase()}.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-7 grid grid-cols-1 items-start gap-5 sm:mt-10 sm:gap-7 md:grid-cols-2 lg:mt-14 lg:grid-cols-12 lg:gap-10">
           {EDITORIAL_SERVICES.map((service) => (
             <EditorialServiceCard key={service.id} service={service} />
           ))}

@@ -79,12 +79,12 @@ function ProductDetailsPage() {
         initial={reduceMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
-        className="mx-auto max-w-7xl px-6 pt-32 pb-28"
+        className="mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-28"
       >
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-10 flex flex-wrap items-center gap-2 font-nav text-xs tracking-[0.18em] text-[#5C5349] uppercase"
+          className="mb-6 flex flex-wrap items-center gap-2 font-nav text-xs tracking-[0.18em] text-[#5C5349] uppercase sm:mb-8 lg:mb-10"
         >
           <Link to="/" className="transition-colors hover:text-[#2F4E37]">
             Home
@@ -106,7 +106,7 @@ function ProductDetailsPage() {
         </nav>
 
         {/* Main Product Presentation */}
-        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-start gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left: Large Main Image + Additional Product Gallery */}
           <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-3xl border border-[#E0D7C8] bg-[#EAE4DA] p-3 shadow-[0_24px_56px_-28px_rgba(37,34,30,0.2)] sm:p-4">
@@ -167,13 +167,13 @@ function ProductDetailsPage() {
               {product.name}
             </h1>
 
-            <p className="mt-6 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
+            <p className="mt-4 font-sans text-base leading-relaxed text-[#5C5349] sm:mt-6 md:text-lg">
               {product.description}
             </p>
 
             {/* Available Materials & Finishes (only shown when provided) */}
             {product.materials && product.materials.length > 0 && (
-              <div className="mt-8 rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-6">
+              <div className="mt-5 rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4 sm:mt-8 sm:p-6">
                 <p className="font-nav text-[11px] font-semibold tracking-[0.24em] text-[#2F4E37] uppercase">
                   Materials &amp; Finishes
                 </p>
@@ -191,7 +191,7 @@ function ProductDetailsPage() {
               </div>
             )}
 
-            <div className="mt-6 rounded-2xl border border-[#DFD6C7] bg-[#EFE8DC]/70 p-6">
+            <div className="mt-4 rounded-2xl border border-[#DFD6C7] bg-[#EFE8DC]/70 p-4 sm:mt-6 sm:p-6">
               <p className="font-nav text-[11px] font-semibold tracking-[0.22em] text-[#25221E] uppercase">
                 Custom Sizing &amp; Consultation
               </p>
@@ -200,7 +200,7 @@ function ProductDetailsPage() {
               </p>
             </div>
 
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-3.5">
               <Link
                 to="/contact"
                 search={{ product: product.name }}
@@ -224,7 +224,7 @@ function ProductDetailsPage() {
 
         {/* Related Products in the same Category */}
         {related.length > 0 && (
-          <section className="mt-28 border-t border-[#DDD4C7] pt-16">
+          <section className="mt-10 border-t border-[#DDD4C7] pt-8 sm:mt-16 sm:pt-12 lg:mt-28 lg:pt-16">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#2F4E37] uppercase">
@@ -243,7 +243,7 @@ function ProductDetailsPage() {
               </Link>
             </div>
 
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:mt-12 lg:grid-cols-3 lg:gap-8">
               {related.map((item) => (
                 <ProductCard key={item.slug} product={item} />
               ))}

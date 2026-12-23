@@ -164,10 +164,15 @@
 }
 
 html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   overscroll-behavior-y: none;
   -webkit-text-size-adjust: 100%;
 }
 body {
+  width: 100%;
+  max-width: 100%;
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;

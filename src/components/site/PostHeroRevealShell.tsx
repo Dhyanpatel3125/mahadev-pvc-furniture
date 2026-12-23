@@ -191,7 +191,7 @@ export function ShowroomExitCurvedSheet({ children }: { children: ReactNode }) {
     <div
       ref={triggerRef}
       data-cinema-stage
-      className="cinema-stage relative z-20 -mt-10 overflow-x-clip rounded-t-[2rem] border-t border-[#C9A46C]/45 bg-[#F7F4EF] shadow-[0_-28px_72px_-20px_rgba(43,28,20,0.22)] sm:-mt-14 sm:rounded-t-[3rem]"
+      className="cinema-stage relative z-20 -mt-10 w-full overflow-x-clip rounded-t-[2rem] border-t border-[#C9A46C]/45 bg-[#F7F4EF] shadow-[0_-28px_72px_-20px_rgba(43,28,20,0.22)] sm:-mt-14 sm:rounded-t-[3rem]"
     >
       {/* Subtle architectural side border accents running continuously along all pages */}
       <div
@@ -206,7 +206,7 @@ export function ShowroomExitCurvedSheet({ children }: { children: ReactNode }) {
       {/* Animated Royal Ivory top crest & champagne-gold opening cue */}
       <motion.div
         style={reduceMotion ? {} : { y: lipY }}
-        className="relative mx-auto flex max-w-7xl flex-col items-center px-6 pt-7 pb-2 text-center sm:pt-9"
+        className="relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-4 pb-0 text-center sm:px-6 sm:pt-7 lg:pt-9 lg:pb-2"
       >
         <motion.div
           aria-hidden="true"
@@ -217,7 +217,7 @@ export function ShowroomExitCurvedSheet({ children }: { children: ReactNode }) {
         <motion.div
           aria-hidden="true"
           style={reduceMotion ? {} : { scaleX: lineScaleX }}
-          className="mt-5 h-px w-full max-w-2xl origin-center bg-gradient-to-r from-transparent via-[#C9A46C]/70 to-transparent"
+          className="mt-3 h-px w-full max-w-2xl origin-center bg-gradient-to-r from-transparent via-[#C9A46C]/70 to-transparent sm:mt-4 lg:mt-5"
         />
 
         <motion.div
@@ -225,7 +225,7 @@ export function ShowroomExitCurvedSheet({ children }: { children: ReactNode }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={reduceMotion ? { duration: 0 } : { duration: 0.72, ease: LUXURY_EASE }}
-          className="mt-3.5 flex items-center gap-2.5 font-nav text-[10px] font-semibold tracking-[0.28em] text-[#96734A] uppercase sm:text-[11px]"
+          className="mt-2 flex items-center gap-2.5 font-nav text-[10px] font-semibold tracking-[0.28em] text-[#96734A] uppercase sm:mt-3 sm:text-[11px] lg:mt-3.5"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#C9A46C]" />
           <span>{BRAND_NAME} · Showroom Pages</span>
@@ -278,14 +278,16 @@ export function AnimatedPageChapter({
   const curtainPanelColor =
     curtain === "walnut" ? "bg-[#292724] border-[#C9A46C]/35" : "bg-[#EDE4DB] border-[#C9A46C]/45";
 
+  const chapterBg = tone === "dark" ? "bg-[#292724]" : "";
+
   return (
     <div
       data-cinema-stack={stack ? "" : undefined}
       data-cinema-dir={direction}
       data-cinema-curtain={curtain !== "none" ? curtain : undefined}
-      className={`cinema-chapter relative origin-top overflow-x-clip ${className}`}
+      className={`cinema-chapter relative w-full origin-top overflow-x-clip ${chapterBg} ${className}`}
     >
-      <div className="cinema-chapter-inner relative">
+      <div className="cinema-chapter-inner relative w-full">
         {accentLine && (
           <div
             data-line-grow

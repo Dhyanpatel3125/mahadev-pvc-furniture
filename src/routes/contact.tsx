@@ -6,7 +6,18 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
-import { ADDRESS, BRAND_NAME, EMAIL, MAPS_URL, OWNER_NAME, PHONE, PHONE_HREF, TAGLINE_PRIMARY, WHATSAPP_NUMBER, whatsappLink } from "@/lib/site";
+import {
+  ADDRESS,
+  BRAND_NAME,
+  EMAIL,
+  MAPS_URL,
+  OWNER_NAME,
+  PHONE,
+  PHONE_HREF,
+  TAGLINE_PRIMARY,
+  WHATSAPP_NUMBER,
+  whatsappLink,
+} from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (s: Record<string, unknown>): { product?: string } =>
@@ -73,9 +84,9 @@ function Contact() {
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
-        className="mx-auto max-w-7xl px-6 pt-36 pb-28 sm:pt-40"
+        className="mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-32 sm:pb-16 lg:pt-40 lg:pb-28"
       >
-        <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left: Location, Contact Information & Direct WhatsApp */}
           <div className="lg:col-span-5">
             <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#2F4E37] uppercase">
@@ -89,7 +100,7 @@ function Contact() {
               for measurements, estimates, and custom furniture or fabrication orders.
             </p>
 
-            <div className="mt-10 space-y-4 font-sans text-sm sm:text-base">
+            <div className="mt-6 space-y-3 font-sans text-sm sm:mt-8 sm:space-y-4 sm:text-base lg:mt-10">
               <p className="flex items-start gap-3.5">
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#2F4E37]" />
                 <span>{ADDRESS}</span>
@@ -110,7 +121,7 @@ function Contact() {
               </a>
             </div>
 
-            <div className="mt-9 flex flex-wrap gap-3.5">
+            <div className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-3.5 lg:mt-9">
               <a
                 href={PHONE_HREF}
                 className="inline-flex items-center gap-2 rounded-full bg-[#2F4E37] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#233B29]"
@@ -138,7 +149,7 @@ function Contact() {
               </a>
             </div>
 
-            <div className="mt-10 overflow-hidden rounded-2xl border border-[#E0D7C8] bg-[#EAE4DA] p-2.5">
+            <div className="mt-6 overflow-hidden rounded-2xl border border-[#E0D7C8] bg-[#EAE4DA] p-2 sm:mt-8 sm:p-2.5 lg:mt-10">
               <div className="aspect-[16/10] overflow-hidden rounded-xl">
                 <img
                   src="/images/tour-exterior.webp"
@@ -154,7 +165,7 @@ function Contact() {
           <form
             onSubmit={submit}
             noValidate
-            className="space-y-7 rounded-3xl border border-[#DFD6C7] bg-[#FFFFFF] p-8 shadow-[0_28px_60px_-28px_rgba(37,34,30,0.14)] sm:p-12 lg:col-span-7"
+            className="space-y-5 rounded-3xl border border-[#DFD6C7] bg-[#FFFFFF] p-5 shadow-[0_28px_60px_-28px_rgba(37,34,30,0.14)] sm:space-y-6 sm:p-8 lg:col-span-7 lg:space-y-7 lg:p-12"
           >
             <div>
               <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#2F4E37] uppercase">

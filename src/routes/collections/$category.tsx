@@ -76,7 +76,7 @@ function CategoryDetailPage() {
         {/* Cinematic Category Hero Banner */}
         <section
           data-col-hero
-          className="relative flex min-h-[76svh] items-end overflow-hidden bg-[#28231E] pt-28 pb-16 sm:pb-24"
+          className="relative flex min-h-[54svh] items-end overflow-hidden bg-[#28231E] pt-24 pb-10 sm:min-h-[68svh] sm:pt-28 sm:pb-16 lg:min-h-[76svh] lg:pb-24"
         >
           <div data-col-hero-parallax className="pointer-events-none absolute inset-[-5%]">
             <img
@@ -95,7 +95,7 @@ function CategoryDetailPage() {
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#25221E]/90 via-[#25221E]/38 to-transparent"
           />
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-6">
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6">
             <div data-col-hero-text className="max-w-3xl text-[#F6F3ED]">
               <Link
                 to="/collections"
@@ -163,7 +163,7 @@ function CategoryDetailPage() {
         </nav>
 
         {/* Category Product Grid */}
-        <section className="mx-auto max-w-7xl overflow-x-clip px-6 py-24">
+        <section className="mx-auto max-w-7xl overflow-x-clip px-4 py-10 sm:px-6 sm:py-16 lg:py-24">
           <div
             data-col-reveal
             className="flex flex-col justify-between gap-4 md:flex-row md:items-end"
@@ -180,7 +180,7 @@ function CategoryDetailPage() {
             </p>
           </div>
 
-          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:mt-14 lg:grid-cols-3 lg:gap-8">
             {category.products.map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}
@@ -188,7 +188,7 @@ function CategoryDetailPage() {
 
           {/* Horizontal Related Gallery if category has 3+ pieces */}
           {category.products.length >= 3 && (
-            <div className="mt-24 border-t border-[#DDD4C7] pt-16">
+            <div className="mt-10 border-t border-[#DDD4C7] pt-8 sm:mt-16 sm:pt-12 lg:mt-24 lg:pt-16">
               <p className="font-nav text-xs font-semibold tracking-[0.28em] text-[#2F4E37] uppercase">
                 GALLERY STRIP
               </p>

@@ -230,8 +230,8 @@ function GalleryPage() {
         transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
       >
         {/* Editorial Gallery Header */}
-        <section className="mx-auto max-w-7xl px-6 pt-36 pb-12 sm:pt-40">
-          <div data-col-reveal className="grid items-end gap-8 lg:grid-cols-12">
+        <section className="mx-auto max-w-7xl px-4 pt-24 pb-6 sm:px-6 sm:pt-32 sm:pb-10 lg:pt-40 lg:pb-12">
+          <div data-col-reveal className="grid items-end gap-5 sm:gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="font-nav text-xs font-semibold tracking-[0.32em] text-[#2F4E37] uppercase">
                 INTERIOR PHOTOGRAPHY GALLERY
@@ -247,7 +247,7 @@ function GalleryPage() {
           </div>
 
           {/* Filter Pills */}
-          <div className="mt-10 flex flex-wrap gap-2.5 border-y border-[#DDD4C7] py-4">
+          <div className="mt-6 flex flex-wrap gap-2 border-y border-[#DDD4C7] py-3 sm:mt-8 sm:gap-2.5 sm:py-4 lg:mt-10">
             {GALLERY_CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -258,7 +258,7 @@ function GalleryPage() {
                     setSelectedCategory(cat);
                     setLightboxIdx(null);
                   }}
-                  className={`rounded-full px-5 py-2.5 font-nav text-xs font-semibold tracking-[0.18em] uppercase transition-colors ${
+                  className={`rounded-full px-3.5 py-2 font-nav text-[11px] font-semibold tracking-[0.16em] uppercase transition-colors sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.18em] ${
                     active
                       ? "bg-[#2F4E37] text-[#FFFFFF]"
                       : "bg-[#EFE8DC] text-[#5C5349] hover:bg-[#E9EFE9] hover:text-[#2F4E37]"
@@ -272,8 +272,8 @@ function GalleryPage() {
         </section>
 
         {/* Uniform Responsive Photo Grid */}
-        <section className="mx-auto max-w-7xl px-6 pb-20">
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 sm:pb-14 lg:pb-20">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
             {filtered.map((photo, index) => (
               <figure
                 key={photo.id}

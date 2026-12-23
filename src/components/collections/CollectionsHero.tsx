@@ -17,15 +17,15 @@ export function CollectionsHero() {
   return (
     <section
       data-col-hero
-      className="relative overflow-hidden border-b border-[#DDD4C7] bg-[#F6F3ED] pt-32 pb-16 text-[#351B0B] sm:pt-36 sm:pb-24"
+      className="relative overflow-hidden border-b border-[#DDD4C7] bg-[#F6F3ED] pt-24 pb-10 text-[#351B0B] sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-24"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 right-0 h-[420px] w-[420px] rounded-full bg-[#DCE7DC]/45 blur-3xl"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="grid items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-14">
           <div data-col-hero-text className="lg:col-span-6">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#C7D6C8] bg-[#E9EFE9] px-3.5 py-1 font-nav text-[11px] font-semibold tracking-[0.24em] text-[#2F4E37] uppercase">
               <Sparkles className="h-3.5 w-3.5 text-[#2F4E37]" />
@@ -73,7 +73,7 @@ export function CollectionsHero() {
               </a>
             </div>
 
-            <div className="mt-10 grid grid-cols-3 gap-6 border-t border-[#DDD4C7] pt-7">
+            <div className="mt-6 grid grid-cols-3 gap-4 border-t border-[#DDD4C7] pt-5 sm:mt-8 sm:gap-6 sm:pt-6 lg:mt-10 lg:pt-7">
               <div>
                 <p className="font-display text-2xl text-[#292724] sm:text-3xl">09</p>
                 <p className="mt-1 font-nav text-[11px] font-medium tracking-[0.16em] text-[#5C5349] uppercase">

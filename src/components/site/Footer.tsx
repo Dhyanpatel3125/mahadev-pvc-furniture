@@ -19,8 +19,8 @@ import {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#40342A] bg-[#292724] text-[#F7F4EF]">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-2 lg:grid-cols-12">
+    <footer className="w-full border-t border-[#40342A] bg-[#292724] text-[#F7F4EF]">
+      <div className="mx-auto grid max-w-7xl gap-7 px-4 py-10 sm:gap-9 sm:px-6 sm:py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-12 lg:py-20">
         <div className="lg:col-span-4">
           <Link to="/" className="inline-flex items-center gap-3.5">
             <img
@@ -45,7 +45,7 @@ export function Footer() {
             <span>Featuring {PROFILE_PARTNER}</span>
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
             <a
               href={whatsappLink()}
               target="_blank"
@@ -79,10 +79,10 @@ export function Footer() {
         </div>
 
         <div className="font-sans text-sm lg:col-span-2">
-          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#B8D0BC] uppercase">
+          <p className="mb-3 text-xs font-medium tracking-[0.26em] text-[#B8D0BC] uppercase sm:mb-4 lg:mb-5">
             QUICK LINKS
           </p>
-          <ul className="space-y-3 text-[#D8C7B1]">
+          <ul className="space-y-2 text-[#D8C7B1] sm:space-y-2.5 lg:space-y-3">
             <li>
               <Link to="/" className="link-underline transition-colors hover:text-[#F7F4EF]">
                 Home
@@ -115,7 +115,7 @@ export function Footer() {
         </div>
 
         <div className="font-sans text-sm lg:col-span-3">
-          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#B8D0BC] uppercase">
+          <p className="mb-3 text-xs font-medium tracking-[0.26em] text-[#B8D0BC] uppercase sm:mb-4 lg:mb-5">
             SERVICES &amp; COLLECTIONS
           </p>
           <ul className="space-y-2 text-[#D8C7B1]">
@@ -145,7 +145,7 @@ export function Footer() {
         </div>
 
         <div className="font-sans text-sm text-[#D8C7B1] lg:col-span-3">
-          <p className="mb-5 text-xs font-medium tracking-[0.26em] text-[#B8D0BC] uppercase">
+          <p className="mb-3 text-xs font-medium tracking-[0.26em] text-[#B8D0BC] uppercase sm:mb-4 lg:mb-5">
             VISIT SHOWROOM
           </p>
           <p className="flex items-start gap-3 leading-relaxed">
@@ -178,9 +178,11 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-[#40342A] bg-[#211F1C] py-6">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 text-center text-xs text-[#A79E92] sm:flex-row">
-          <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
+      <div className="border-t border-[#40342A] bg-[#211F1C] py-4 sm:py-5 lg:py-6">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-center text-xs text-[#A79E92] sm:flex-row sm:gap-3 sm:px-6">
+          <p>
+            © {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
+          </p>
           <p className="tracking-widest uppercase">Manjalpur, Vadodara, Gujarat, India</p>
         </div>
       </div>

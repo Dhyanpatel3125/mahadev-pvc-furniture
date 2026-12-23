@@ -78,7 +78,7 @@ function Index() {
   const root = useRef<HTMLDivElement>(null);
   useScrollAnimations(root);
   return (
-    <div ref={root} id="top" className="overflow-x-clip bg-[#F7F4EF] text-[#292724]">
+    <div ref={root} id="top" className="w-full overflow-x-clip bg-[#F7F4EF] text-[#292724]">
       <Navbar overHero />
       <main>
         <HomeTour />
@@ -124,7 +124,7 @@ function AboutSection() {
   return (
     <section
       id="about"
-      className="mx-auto grid max-w-7xl scroll-mt-20 items-center gap-14 px-6 py-28 lg:grid-cols-12 lg:gap-16"
+      className="mx-auto grid max-w-7xl scroll-mt-20 items-center gap-7 px-4 pt-6 pb-10 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:py-28"
     >
       <div className="group/about-photo relative lg:col-span-6">
         <div
@@ -169,7 +169,7 @@ function AboutSection() {
           <p className="mt-3 font-sans text-xs font-semibold tracking-[0.22em] text-[#6B4935] uppercase">
             {TAGLINE_SECONDARY}
           </p>
-          <p className="mt-6 font-sans text-base leading-relaxed text-[#5C5349] md:text-lg">
+          <p className="mt-4 font-sans text-base leading-relaxed text-[#5C5349] sm:mt-6 md:text-lg">
             {BRAND_NAME} is a furniture and fabrication business owned by{" "}
             <span className="font-medium text-[#292724]">{OWNER_NAME}</span> in Manjalpur, Vadodara.
             We specialize in PVC furniture, PVC modular kitchens, aluminium furniture, wooden
@@ -177,7 +177,7 @@ function AboutSection() {
             comfort.
           </p>
         </div>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4">
           <div
             data-stagger-item
             className="about-info-card group rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4 shadow-xs"
@@ -204,7 +204,7 @@ function AboutSection() {
             <p className="mt-0.5 font-sans text-xs text-[#5C5349]">Waterproof PVC &amp; Hardware</p>
           </div>
         </div>
-        <div data-stagger-item className="mt-8 flex flex-wrap gap-4">
+        <div data-stagger-item className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
           <Link to="/about" data-magnetic className={`${btnLine} group cinema-btn-mag`}>
             Our Story &amp; Details{" "}
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -230,10 +230,10 @@ function ServicesSection() {
   return (
     <section
       id="services"
-      className="scroll-mt-20 border-y border-[#E2DACD] bg-gradient-to-b from-[#FAF7F2] via-[#F7F4EF] to-[#EFE8DC]/70 py-24 text-[#292724] sm:py-28"
+      className="w-full scroll-mt-20 border-t border-[#E2DACD] bg-gradient-to-b from-[#FAF7F2] via-[#F7F4EF] to-[#EFE8DC]/70 py-10 text-[#292724] sm:py-16 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
           <div data-flow-left data-cinema-text className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#C7D6C8] bg-[#E9EFE9] px-3.5 py-1 font-nav text-[11px] font-semibold tracking-[0.24em] text-[#2F4E37] uppercase">
               {BRAND_NAME} • {TAGLINE_PRIMARY}
@@ -268,7 +268,7 @@ function ServicesSection() {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-8">
           {SHOWROOM_SERVICES.map((service, idx) => (
             <div key={service.id} data-service-fan={idx % 3} className="h-full">
               <Link
@@ -287,7 +287,7 @@ function ServicesSection() {
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col px-1 pt-5 pb-1">
+                <div className="flex flex-1 flex-col px-1 pt-4 pb-1 sm:pt-5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center rounded-full bg-[#EDF2ED] px-3 py-1 font-nav text-[10px] font-semibold tracking-[0.18em] text-[#2F4E37] uppercase transition-colors duration-300 group-hover:bg-[#2F4E37] group-hover:text-[#F7F4EF]">
                       {service.tagline}
@@ -305,7 +305,7 @@ function ServicesSection() {
                     {service.desc}
                   </p>
 
-                  <div className="mt-5 border-t border-[#EEE8DD] pt-4">
+                  <div className="mt-4 border-t border-[#EEE8DD] pt-3.5 sm:mt-5 sm:pt-4">
                     <span className="service-cta-shimmer relative inline-flex w-full items-center justify-between gap-2 overflow-hidden rounded-full bg-[#2F4E37] px-5 py-3 font-nav text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors duration-300 group-hover:bg-[#233B29]">
                       <span className="relative z-10">Explore Service</span>
                       <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
@@ -326,10 +326,10 @@ function CollectionsSection() {
   return (
     <section
       id="collections"
-      className="scroll-mt-20 border-y border-[#D8C7B1]/60 bg-[#D8C7B1]/25 py-28"
+      className="w-full scroll-mt-20 border-t border-[#D8C7B1]/60 bg-[#D8C7B1]/25 py-10 sm:py-16 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
           <div data-flow-left className="max-w-2xl">
             <p className={eyebrow}>02 — COLLECTIONS</p>
             <div
@@ -352,7 +352,7 @@ function CollectionsSection() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-8">
           {CATEGORIES.map((c, idx) => (
             <div key={c.slug} data-service-fan={idx % 3} className={idx === 1 ? "lg:mt-8" : ""}>
               <Link
@@ -413,8 +413,11 @@ function FeaturedSection() {
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
-    <section id="featured" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-28">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <section
+      id="featured"
+      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-10 sm:px-6 sm:py-16 lg:py-28"
+    >
+      <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
         <div data-flow-left>
           <p className={eyebrow}>03 — FEATURED PRODUCTS</p>
           <div
@@ -439,7 +442,7 @@ function FeaturedSection() {
         </div>
       </div>
 
-      <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-7 grid gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:mt-14 lg:grid-cols-3 lg:gap-8">
         {featured.map((product, i) => (
           <div key={product.slug} data-cinema-depth-col className={i % 3 === 1 ? "lg:mt-10" : ""}>
             <div data-service-fan={i % 3} className="h-full">
@@ -457,8 +460,11 @@ function FeaturedSection() {
 /* 4. OUR CRAFTSMANSHIP */
 function CraftsmanshipSection() {
   return (
-    <section id="craftsmanship" className="bg-[#292724] py-28 text-[#F7F4EF]">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-12 lg:gap-16">
+    <section
+      id="craftsmanship"
+      className="w-full bg-[#292724] py-10 text-[#F7F4EF] sm:py-16 lg:py-28"
+    >
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:gap-16">
         <div data-flow-left data-cinema-text className="lg:col-span-6">
           <p className="font-nav text-xs font-semibold tracking-[0.3em] text-[#B8D0BC] uppercase">
             04 — OUR CRAFTSMANSHIP
@@ -476,7 +482,7 @@ function CraftsmanshipSection() {
             profiles, precision joinery, and hand-sanded edges. Our finishers apply matte oils and
             durable architectural finishes designed to age gracefully over years of daily use.
           </p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          <div className="mt-6 grid gap-3.5 sm:mt-8 sm:grid-cols-2 sm:gap-5">
             {[
               {
                 label: "Solid Wood Joinery",
@@ -499,7 +505,7 @@ function CraftsmanshipSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-5 lg:col-span-6">
+        <div className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:col-span-6">
           <div
             data-curtain-right
             className="flow-sheen group aspect-[3/4] overflow-hidden rounded-2xl shadow-xl ring-1 ring-[#C9A46C]/20 transition-all duration-500 hover:shadow-[0_32px_68px_-20px_rgba(0,0,0,0.65)] hover:ring-[#C9A46C]/65"
@@ -513,7 +519,7 @@ function CraftsmanshipSection() {
           </div>
           <div
             data-curtain-right
-            className="flow-sheen group mt-10 aspect-[3/4] overflow-hidden rounded-2xl shadow-xl ring-1 ring-[#C9A46C]/20 transition-all duration-500 hover:shadow-[0_32px_68px_-20px_rgba(0,0,0,0.65)] hover:ring-[#C9A46C]/65"
+            className="flow-sheen group mt-5 aspect-[3/4] overflow-hidden rounded-2xl shadow-xl ring-1 ring-[#C9A46C]/20 transition-all duration-500 hover:shadow-[0_32px_68px_-20px_rgba(0,0,0,0.65)] hover:ring-[#C9A46C]/65 sm:mt-8 lg:mt-10"
           >
             <img
               src="/images/col-dining-chair.jpg"
@@ -542,8 +548,11 @@ const galleryShowcase = [
 
 function InteriorGallerySection() {
   return (
-    <section id="gallery" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-28">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <section
+      id="gallery"
+      className="mx-auto max-w-7xl scroll-mt-20 px-4 py-10 sm:px-6 sm:py-16 lg:py-28"
+    >
+      <div className="flex flex-col justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
         <div data-flow-left data-cinema-text>
           <p className={eyebrow}>05 — INTERIOR GALLERY</p>
           <div
@@ -563,8 +572,8 @@ function InteriorGallerySection() {
       </div>
 
       {/* Horizontal scroll-linked dual gallery rows preserving every image, title & link */}
-      <div className="mt-14 space-y-6">
-        <div data-cinema-hrow="left" className="grid gap-6 sm:grid-cols-2">
+      <div className="mt-7 space-y-4 sm:mt-10 sm:space-y-6 lg:mt-14">
+        <div data-cinema-hrow="left" className="grid gap-4 sm:grid-cols-2 sm:gap-6">
           {galleryShowcase.slice(0, 2).map((g, idx) => (
             <Link
               key={g.title}
@@ -590,7 +599,7 @@ function InteriorGallerySection() {
             </Link>
           ))}
         </div>
-        <div data-cinema-hrow="right" className="grid gap-6 sm:grid-cols-2">
+        <div data-cinema-hrow="right" className="grid gap-4 sm:grid-cols-2 sm:gap-6">
           {galleryShowcase.slice(2, 4).map((g, idx) => (
             <Link
               key={g.title}
@@ -647,8 +656,14 @@ const reasons = [
 
 function WhyChooseUsSection() {
   return (
-    <section id="why-choose-us" className="scroll-mt-20 border-y border-[#E2DACD] bg-[#EFE8DC]/55">
-      <div data-flow-left className="mx-auto max-w-7xl px-6 pt-20 pb-8">
+    <section
+      id="why-choose-us"
+      className="w-full scroll-mt-20 border-y border-[#E2DACD] bg-[#EFE8DC]/55"
+    >
+      <div
+        data-flow-left
+        className="mx-auto max-w-7xl px-4 pt-10 pb-3 sm:px-6 sm:pt-14 sm:pb-6 lg:pt-20 lg:pb-8"
+      >
         <p className={eyebrow}>06 — WHY CHOOSE US</p>
         <div
           data-line-grow-left
@@ -662,16 +677,18 @@ function WhyChooseUsSection() {
           <div
             key={r.title}
             data-flow-wave
-            className="pillar-cinema-card group border-[#DFD6C7] px-6 py-12 md:border-r last:border-r-0"
+            className="pillar-cinema-card group border-b border-[#DFD6C7]/70 px-4 py-5 sm:px-6 sm:py-8 md:border-r lg:border-b-0 lg:py-12 last:border-r-0 last:border-b-0"
           >
             <r.icon
               strokeWidth={1.25}
               className="h-9 w-9 text-[#2F4E37] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-110 group-hover:text-[#96734A]"
             />
-            <h3 className="mt-7 font-display text-2xl transition-transform duration-300 group-hover:translate-x-1">
+            <h3 className="mt-4 font-display text-2xl transition-transform duration-300 group-hover:translate-x-1 sm:mt-6 lg:mt-7">
               {r.title}
             </h3>
-            <p className="mt-3 font-sans text-sm leading-relaxed text-[#5C5349]">{r.text}</p>
+            <p className="mt-2 font-sans text-sm leading-relaxed text-[#5C5349] sm:mt-3">
+              {r.text}
+            </p>
           </div>
         ))}
       </div>
@@ -707,7 +724,7 @@ function FaqSection() {
   return (
     <section
       id="faq"
-      className="mx-auto grid max-w-7xl scroll-mt-20 gap-12 px-6 py-28 lg:grid-cols-12"
+      className="mx-auto grid max-w-7xl scroll-mt-20 gap-6 px-4 py-10 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-28"
     >
       <div data-flow-left data-cinema-text className="lg:col-span-4">
         <p className={eyebrow}>07 — FAQ</p>
@@ -726,10 +743,10 @@ function FaqSection() {
             data-stagger-item
             className="faq-cinema-row px-3"
           >
-            <AccordionTrigger className="py-6 text-left font-display text-xl font-normal hover:no-underline sm:text-2xl">
+            <AccordionTrigger className="py-4 text-left font-display text-xl font-normal hover:no-underline sm:py-5 sm:text-2xl lg:py-6">
               {f.q}
             </AccordionTrigger>
-            <AccordionContent className="pb-6 font-sans text-base text-[#5C5349]">
+            <AccordionContent className="pb-4 font-sans text-base text-[#5C5349] sm:pb-5 lg:pb-6">
               {f.a}
             </AccordionContent>
           </AccordionItem>
@@ -774,8 +791,11 @@ function HomeContactSection() {
   }
 
   return (
-    <section id="showroom" className="scroll-mt-20 border-t border-[#E2DACD] bg-[#EFE8DC]/60 py-28">
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12">
+    <section
+      id="showroom"
+      className="w-full scroll-mt-20 border-t border-[#E2DACD] bg-[#EFE8DC]/60 py-10 sm:py-16 lg:py-28"
+    >
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:gap-14">
         <div data-flow-left data-cinema-text className="lg:col-span-5">
           <p className={eyebrow}>08 — CONTACT US &amp; WORKSHOP</p>
           <div
@@ -791,7 +811,7 @@ function HomeContactSection() {
             furniture, modular kitchens, aluminium doors, wooden furniture, or fabrication works.
           </p>
 
-          <div className="mt-8 space-y-4 font-sans text-sm">
+          <div className="mt-5 space-y-3 font-sans text-sm sm:mt-8 sm:space-y-4">
             <p className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2F4E37]" />
               <span>{ADDRESS}</span>
@@ -809,7 +829,7 @@ function HomeContactSection() {
             </a>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3.5">
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-3.5">
             <a href={PHONE_HREF} data-magnetic className={`${btnDark} cinema-btn-mag`}>
               <Phone className="h-4 w-4" /> Call Now
             </a>
@@ -838,7 +858,7 @@ function HomeContactSection() {
           onSubmit={handleSubmit}
           noValidate
           data-flow-right
-          className="about-info-card space-y-6 rounded-3xl border border-[#DFD6C7] bg-[#FFFFFF] p-8 shadow-[0_28px_60px_-28px_rgba(41,39,36,0.16)] sm:p-10 lg:col-span-7"
+          className="about-info-card space-y-4 rounded-3xl border border-[#DFD6C7] bg-[#FFFFFF] p-5 shadow-[0_28px_60px_-28px_rgba(41,39,36,0.16)] sm:space-y-6 sm:p-8 lg:col-span-7 lg:p-10"
         >
           <div className="grid gap-6 sm:grid-cols-2">
             <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#2F4E37] uppercase">

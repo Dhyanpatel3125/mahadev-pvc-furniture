@@ -39,9 +39,9 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
 
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const slideDist = desktop ? 64 : 24;
-    const tiltDeg = desktop ? 2.6 : 0;
-    const revealDur = desktop ? 0.92 : 0.72;
+    const slideDist = desktop ? 56 : 0;
+    const tiltDeg = desktop ? 2.2 : 0;
+    const revealDur = desktop ? 0.92 : 0.65;
     const scrubVal = desktop ? 0.95 : 0.45;
 
     const pendingNodes = new Set<HTMLElement>(
@@ -77,19 +77,29 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
 
     const ctx = gsap.context(() => {
       // =========================================================================
-      // 01. SIGNATURE 3D STACKED SECTION SCROLLING (scale 1 -> 0.94, reversible)
+      // 01. SIGNATURE 3D STACKED SECTION SCROLLING (full-bleed backgrounds stay edge-to-edge!)
       // =========================================================================
+      // Scale/tilt ONLY inner section content on desktop so colored section backgrounds
+      // and borders NEVER pull inward from the left/right viewport edges or expose white strips.
       const stackChapters = gsap.utils.toArray<HTMLElement>("[data-cinema-stack]");
       stackChapters.forEach((chapter, idx) => {
         const inner = chapter.querySelector<HTMLElement>(".cinema-chapter-inner");
         const nextChapter = stackChapters[idx + 1];
-        if (!inner) return;
+        if (!inner || !desktop) return;
 
-        // Gentle arrival lift on the incoming chapter (desktop scrub, lighter on phones)
-        if (idx > 0 && desktop) {
+        const section = inner.querySelector<HTMLElement>(":scope > section");
+        const targets = section
+          ? Array.from(section.children).filter(
+              (child): child is HTMLElement => child instanceof HTMLElement,
+            )
+          : [inner];
+        if (targets.length === 0) return;
+
+        // Gentle arrival lift on incoming chapter content (full-bleed background stays flush)
+        if (idx > 0) {
           gsap.fromTo(
-            inner,
-            { y: 36 },
+            targets,
+            { y: 28 },
             {
               y: 0,
               ease: "none",
@@ -97,29 +107,28 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
               scrollTrigger: {
                 trigger: chapter,
                 start: "top bottom",
-                end: "top 38%",
+                end: "top 40%",
                 scrub: scrubVal,
               },
             },
           );
         }
 
-        // Previous chapter scales gently 1 -> 0.94 with subtle perspective tilt on desktop
-        // (simplified GPU scale-only on mobile phones for silky 60 FPS touch scrolling)
+        // Previous chapter content gently scales 1 -> 0.96 with subtle perspective tilt
         if (nextChapter) {
           gsap.fromTo(
-            inner,
+            targets,
             {
               scale: 1,
               rotateX: 0,
               opacity: 1,
-              transformPerspective: desktop ? 1400 : 0,
+              transformPerspective: 1400,
               transformOrigin: "center bottom",
             },
             {
-              scale: desktop ? 0.94 : 0.985,
+              scale: 0.96,
               rotateX: tiltDeg,
-              opacity: desktop ? 0.88 : 1,
+              opacity: 0.9,
               ease: "none",
               force3D: true,
               scrollTrigger: {
@@ -293,15 +302,17 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
           node,
           {
             x: -slideDist,
+            y: desktop ? 0 : 18,
             rotateY: desktop ? 2.8 : 0,
             opacity: 0,
-            transformPerspective: 1400,
+            transformPerspective: desktop ? 1400 : 0,
           },
           {
             x: 0,
+            y: 0,
             rotateY: 0,
             opacity: 1,
-            duration: 1.0,
+            duration: desktop ? 1.0 : 0.65,
             force3D: true,
             clearProps: "transform",
             ease: "expo.out",
@@ -323,15 +334,17 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
           node,
           {
             x: slideDist,
+            y: desktop ? 0 : 18,
             rotateY: desktop ? -2.8 : 0,
             opacity: 0,
-            transformPerspective: 1400,
+            transformPerspective: desktop ? 1400 : 0,
           },
           {
             x: 0,
+            y: 0,
             rotateY: 0,
             opacity: 1,
-            duration: 1.0,
+            duration: desktop ? 1.0 : 0.65,
             force3D: true,
             clearProps: "transform",
             ease: "expo.out",
@@ -354,9 +367,9 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
       const waveItems = gsap.utils.toArray<HTMLElement>("[data-flow-wave]");
       if (waveItems.length > 0) {
         gsap.set(waveItems, {
-          x: desktop ? -28 : -12,
-          y: 28,
-          scale: 0.96,
+          x: desktop ? -24 : 0,
+          y: desktop ? 28 : 18,
+          scale: desktop ? 0.96 : 0.985,
           opacity: 0,
           force3D: true,
         });
@@ -436,10 +449,10 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
       const setupCurtain = (selector: string, dir: "left" | "right") => {
         gsap.utils.toArray<HTMLElement>(selector).forEach((node) => {
           const fromClip = dir === "left" ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)";
-          const fromX = dir === "left" ? -30 : 30;
+          const fromX = desktop ? (dir === "left" ? -30 : 30) : 0;
           gsap.fromTo(
             node,
-            { clipPath: fromClip, x: fromX, scale: 0.94, opacity: 0.45 },
+            { clipPath: fromClip, x: fromX, scale: desktop ? 0.94 : 0.98, opacity: 0.45 },
             {
               clipPath: "inset(0% 0% 0% 0%)",
               x: 0,
