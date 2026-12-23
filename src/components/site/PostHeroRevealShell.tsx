@@ -283,7 +283,7 @@ export function AnimatedPageChapter({
         {children}
       </div>
 
-      {/* Optional cinematic center-opening architectural curtain panels */}
+      {/* Cinematic center-opening architectural double-door curtain panels */}
       {curtain !== "none" && (
         <div
           aria-hidden="true"
@@ -291,12 +291,17 @@ export function AnimatedPageChapter({
         >
           <div
             data-curtain-panel-left
-            className={`h-full w-1/2 border-r ${curtainPanelColor} shadow-[inset_-12px_0_32px_rgba(43,28,20,0.08)]`}
-          />
+            className={`relative h-full w-1/2 border-r ${curtainPanelColor} shadow-[inset_-18px_0_42px_rgba(43,28,20,0.12)]`}
+          >
+            <div className="absolute top-0 right-3 bottom-0 w-px bg-gradient-to-b from-transparent via-[#C9A46C]/40 to-transparent" />
+            <div className="absolute top-1/2 right-0 h-3 w-3 translate-x-1/2 -translate-y-1/2 rotate-45 border border-[#C9A46C] bg-[#FAF6F0]/90" />
+          </div>
           <div
             data-curtain-panel-right
-            className={`h-full w-1/2 border-l ${curtainPanelColor} shadow-[inset_12px_0_32px_rgba(43,28,20,0.08)]`}
-          />
+            className={`relative h-full w-1/2 border-l ${curtainPanelColor} shadow-[inset_18px_0_42px_rgba(43,28,20,0.12)]`}
+          >
+            <div className="absolute top-0 bottom-0 left-3 w-px bg-gradient-to-b from-transparent via-[#C9A46C]/40 to-transparent" />
+          </div>
         </div>
       )}
     </div>

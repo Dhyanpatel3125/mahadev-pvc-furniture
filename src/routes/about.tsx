@@ -1,12 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Gem, Hammer, HeartHandshake, Ruler } from "lucide-react";
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import { useCollectionsMotion } from "@/components/collections/useCollectionsMotion";
 import { Footer } from "@/components/site/Footer";
 import { Navbar } from "@/components/site/Navbar";
 import { ShowroomSection } from "@/components/site/ShowroomSection";
 import { ADDRESS, BRAND_NAME, OWNER_NAME, PROFILE_PARTNER, TAGLINE_PRIMARY, TAGLINE_SECONDARY, whatsappLink } from "@/lib/site";
+
+const AboutFurniture3DCarousel = lazy(
+  () => import("@/components/site/AboutFurniture3DCarousel"),
+);
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -99,16 +103,21 @@ function AboutPage() {
         {/* Brand Philosophy & Craftsmanship Editorial */}
         <section className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-            <div data-col-clip className="overflow-hidden rounded-3xl lg:col-span-6">
-              <div className="aspect-[4/5] overflow-hidden bg-[#EAE4DA]">
-                <img
-                  data-col-parallax
-                  src="/images/chairs.webp"
-                  alt="Handcrafted wooden and cane lounge chairs in warm sunlit living room"
-                  loading="lazy"
-                  className="h-[115%] w-full object-cover"
-                />
-              </div>
+            <div data-col-clip className="relative overflow-hidden rounded-3xl shadow-[0_28px_64px_-28px_rgba(43,28,20,0.28)] lg:col-span-6">
+              <Suspense
+                fallback={
+                  <div className="aspect-[4/5] overflow-hidden bg-[#EAE4DA]">
+                    <img
+                      src="/images/about-showroom-luxury.jpg"
+                      alt={`${BRAND_NAME} modular kitchen, aluminium door, and custom furniture showroom`}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                }
+              >
+                <AboutFurniture3DCarousel />
+              </Suspense>
             </div>
 
             <div data-col-reveal className="lg:col-span-6">

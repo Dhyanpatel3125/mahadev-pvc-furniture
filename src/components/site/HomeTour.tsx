@@ -465,62 +465,62 @@ export function HomeTour() {
         </div>
 
         {/* ================= SCENE 2: APPROACH HOUSE & DOOR ================= */}
-        <div className="tour-scene-approach pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-4xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
-          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.34em]">
+        <div className="tour-scene-approach pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#1E140E]/78 via-[#1E140E]/38 to-transparent px-5 pt-28 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pt-36 sm:pb-20">
+          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#E4C282] uppercase drop-shadow-sm sm:text-xs sm:tracking-[0.34em]">
             02 — ARCHITECTURAL ENTRANCE
           </p>
-          <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.08] sm:mt-3 sm:text-6xl md:text-7xl">
+          <h2 className="mt-2.5 max-w-4xl font-display text-[1.95rem] leading-[1.08] drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:mt-3 sm:text-6xl md:text-7xl">
             Crafted Timber, Brass &amp; Stone.
           </h2>
-          <p className="mt-3 max-w-xl font-sans text-sm text-[#D8C7B1] sm:mt-4 sm:text-base md:text-lg">
+          <p className="mt-3 max-w-xl font-sans text-sm text-[#F2E6D4] drop-shadow-sm sm:mt-4 sm:text-base md:text-lg">
             Approaching the monumental wooden double entrance doors, warm stone portico, and brushed
             champagne brass hardware.
           </p>
         </div>
 
         {/* ================= SCENE 3: OPEN MAIN DOOR ================= */}
-        <div className="tour-scene-open pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-4xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
-          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.34em]">
+        <div className="tour-scene-open pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#1E140E]/82 via-[#1E140E]/42 to-transparent px-5 pt-28 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pt-36 sm:pb-20">
+          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#E4C282] uppercase drop-shadow-sm sm:text-xs sm:tracking-[0.34em]">
             03 — ENTERING THE RESIDENCE
           </p>
-          <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.08] sm:mt-3 sm:text-6xl md:text-7xl">
+          <h2 className="mt-2.5 max-w-4xl font-display text-[1.95rem] leading-[1.08] drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:mt-3 sm:text-6xl md:text-7xl">
             Stepping Into Quiet Luxury.
           </h2>
-          <p className="mt-3 max-w-xl font-sans text-sm text-[#D8C7B1] sm:mt-4 sm:text-base md:text-lg">
+          <p className="mt-3 max-w-xl font-sans text-sm text-[#F2E6D4] drop-shadow-sm sm:mt-4 sm:text-base md:text-lg">
             Both solid wood panels swing inward, opening into the sunlit travertine foyer.
           </p>
         </div>
 
         {/* ================= SCENE 4: LIVING ROOM ================= */}
-        <div className="tour-scene-living pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-5xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
-          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.34em]">
+        <div className="tour-scene-living pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#1E140E]/82 via-[#1E140E]/42 to-transparent px-5 pt-28 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pt-36 sm:pb-20">
+          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#E4C282] uppercase drop-shadow-sm sm:text-xs sm:tracking-[0.34em]">
             04 — LUXURY LIVING ROOM
           </p>
-          <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.08] sm:mt-3 sm:text-6xl md:text-7xl">
+          <h2 className="mt-2.5 max-w-4xl font-display text-[1.95rem] leading-[1.08] drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:mt-3 sm:text-6xl md:text-7xl">
             Designed for Living.
           </h2>
-          <p className="mt-3 max-w-2xl font-sans text-sm text-[#D8C7B1] sm:mt-4 sm:text-base md:text-lg">
+          <p className="mt-3 max-w-2xl font-sans text-sm text-[#F2E6D4] drop-shadow-sm sm:mt-4 sm:text-base md:text-lg">
             Cream bouclé sofa, sculpted designer chairs, marble coffee table, fluted walnut TV wall,
             and floor-to-ceiling courtyard windows.
           </p>
         </div>
 
         {/* ================= SCENE 5: TURN RIGHT INTO KITCHEN ================= */}
-        <div className="tour-scene-kitchen pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-5xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
-          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.34em]">
+        <div className="tour-scene-kitchen pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#1E140E]/82 via-[#1E140E]/42 to-transparent px-5 pt-28 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pt-36 sm:pb-20">
+          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#E4C282] uppercase drop-shadow-sm sm:text-xs sm:tracking-[0.34em]">
             05 — MODULAR KITCHEN
           </p>
-          <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.08] sm:mt-3 sm:text-6xl md:text-7xl">
+          <h2 className="mt-2.5 max-w-4xl font-display text-[1.95rem] leading-[1.08] drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:mt-3 sm:text-6xl md:text-7xl">
             The Heart of Every Home.
           </h2>
-          <p className="mt-3 max-w-2xl font-sans text-sm text-[#D8C7B1] sm:mt-4 sm:text-base md:text-lg">
+          <p className="mt-3 max-w-2xl font-sans text-sm text-[#F2E6D4] drop-shadow-sm sm:mt-4 sm:text-base md:text-lg">
             Beige and fluted walnut cabinetry, built-in appliances, marble waterfall island, wooden
             bar stools, and warm under-cabinet illumination.
           </p>
           <Link
             to="/collections/$category"
             params={{ category: "kitchen-furniture" }}
-            className="pointer-events-auto mt-4 inline-flex min-h-10 items-center gap-2 border-b border-[#D8C7B1]/60 pb-1 font-sans text-xs font-medium tracking-[0.2em] text-[#F7F4EF] uppercase hover:border-[#C5A46D] hover:text-[#C5A46D] sm:mt-5"
+            className="pointer-events-auto mt-4 inline-flex min-h-10 items-center gap-2 border-b border-[#E4C282]/75 pb-1 font-sans text-xs font-medium tracking-[0.2em] text-[#F7F4EF] uppercase hover:border-[#C5A46D] hover:text-[#E4C282] sm:mt-5"
           >
             <span>Explore Kitchen Furniture</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -528,62 +528,62 @@ export function HomeTour() {
         </div>
 
         {/* ================= SCENE 6: RETURN TO LIVING ROOM ================= */}
-        <div className="tour-scene-return pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-4xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
-          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.34em]">
+        <div className="tour-scene-return pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#1E140E]/82 via-[#1E140E]/42 to-transparent px-5 pt-28 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pt-36 sm:pb-20">
+          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#E4C282] uppercase drop-shadow-sm sm:text-xs sm:tracking-[0.34em]">
             06 — RETURNING TO LIVING ROOM
           </p>
-          <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.08] sm:mt-3 sm:text-6xl">
+          <h2 className="mt-2.5 max-w-4xl font-display text-[1.95rem] leading-[1.08] drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:mt-3 sm:text-6xl">
             Seamless Architectural Flow.
           </h2>
-          <p className="mt-3 max-w-xl font-sans text-sm text-[#D8C7B1] sm:mt-4 sm:text-base md:text-lg">
+          <p className="mt-3 max-w-xl font-sans text-sm text-[#F2E6D4] drop-shadow-sm sm:mt-4 sm:text-base md:text-lg">
             Exiting back through the kitchen entrance into the living hall toward the oak staircase.
           </p>
         </div>
 
         {/* ================= SCENE 7: MOVE TOWARD & CLIMB STAIRCASE ================= */}
-        <div className="tour-scene-staircase pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-5xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
-          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.34em]">
+        <div className="tour-scene-staircase pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#1E140E]/82 via-[#1E140E]/42 to-transparent px-5 pt-28 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pt-36 sm:pb-20">
+          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#E4C282] uppercase drop-shadow-sm sm:text-xs sm:tracking-[0.34em]">
             07 — ARCHITECTURAL STAIRCASE
           </p>
-          <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.08] sm:mt-3 sm:text-6xl md:text-7xl">
+          <h2 className="mt-2.5 max-w-4xl font-display text-[1.95rem] leading-[1.08] drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:mt-3 sm:text-6xl md:text-7xl">
             Ascending in Natural Oak &amp; Glass.
           </h2>
-          <p className="mt-3 max-w-2xl font-sans text-sm text-[#D8C7B1] sm:mt-4 sm:text-base md:text-lg">
+          <p className="mt-3 max-w-2xl font-sans text-sm text-[#F2E6D4] drop-shadow-sm sm:mt-4 sm:text-base md:text-lg">
             Natural oak wooden treads, transparent glass balustrades, and matte black metal
             handrails rising toward the private upper floor.
           </p>
         </div>
 
         {/* ================= SCENE 8: APPROACH & OPEN SUITE DOOR ================= */}
-        <div className="tour-scene-suite-door pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-4xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
-          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.34em]">
+        <div className="tour-scene-suite-door pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#1E140E]/82 via-[#1E140E]/42 to-transparent px-5 pt-28 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pt-36 sm:pb-20">
+          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#E4C282] uppercase drop-shadow-sm sm:text-xs sm:tracking-[0.34em]">
             08 — PRIVATE SUITE ENTRANCE
           </p>
-          <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.08] sm:mt-3 sm:text-6xl md:text-7xl">
+          <h2 className="mt-2.5 max-w-4xl font-display text-[1.95rem] leading-[1.08] drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:mt-3 sm:text-6xl md:text-7xl">
             Stepping Into Custom Interiors.
           </h2>
-          <p className="mt-3 max-w-xl font-sans text-sm text-[#D8C7B1] sm:mt-4 sm:text-base md:text-lg">
+          <p className="mt-3 max-w-xl font-sans text-sm text-[#F2E6D4] drop-shadow-sm sm:mt-4 sm:text-base md:text-lg">
             The solid fluted walnut suite door pivots inward, welcoming you into the calm upper
             interior showcase.
           </p>
         </div>
 
         {/* ================= SCENE 9: CUSTOM HOME INTERIORS ================= */}
-        <div className="tour-scene-interiors pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-5xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
-          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.34em]">
+        <div className="tour-scene-interiors pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#1E140E]/82 via-[#1E140E]/42 to-transparent px-5 pt-28 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pt-36 sm:pb-20">
+          <p className="font-sans text-[11px] font-medium tracking-[0.3em] text-[#E4C282] uppercase drop-shadow-sm sm:text-xs sm:tracking-[0.34em]">
             09 — CUSTOM HOME INTERIORS
           </p>
-          <h2 className="mt-2.5 font-display text-[1.95rem] leading-[1.08] sm:mt-3 sm:text-6xl md:text-7xl">
+          <h2 className="mt-2.5 max-w-4xl font-display text-[1.95rem] leading-[1.08] drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:mt-3 sm:text-6xl md:text-7xl">
             Serene Architectural Craft.
           </h2>
-          <p className="mt-3 max-w-2xl font-sans text-sm text-[#D8C7B1] sm:mt-4 sm:text-base md:text-lg">
+          <p className="mt-3 max-w-2xl font-sans text-sm text-[#F2E6D4] drop-shadow-sm sm:mt-4 sm:text-base md:text-lg">
             Fluted walnut wardrobes, custom wall paneling, designer lounge seating, dressing
             console, and warm chandelier glow.
           </p>
           <Link
             to="/collections/$category"
             params={{ category: "home-interiors" }}
-            className="pointer-events-auto mt-4 inline-flex min-h-10 items-center gap-2 border-b border-[#D8C7B1]/60 pb-1 font-sans text-xs font-medium tracking-[0.2em] text-[#F7F4EF] uppercase hover:border-[#C5A46D] hover:text-[#C5A46D] sm:mt-5"
+            className="pointer-events-auto mt-4 inline-flex min-h-10 items-center gap-2 border-b border-[#E4C282]/75 pb-1 font-sans text-xs font-medium tracking-[0.2em] text-[#F7F4EF] uppercase hover:border-[#C5A46D] hover:text-[#E4C282] sm:mt-5"
           >
             <span>Explore Home Interiors</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -591,13 +591,13 @@ export function HomeTour() {
         </div>
 
         {/* ================= SCENE 10: FINAL EXPERIENCE ================= */}
-        <div className="tour-scene-finale pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 mx-auto flex max-w-5xl flex-col items-center px-5 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pb-20">
-          <p className="font-sans text-[11px] font-medium tracking-[0.38em] text-[#C5A46D] uppercase">
+        <div className="tour-scene-finale pointer-events-none invisible absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#1E140E]/82 via-[#1E140E]/42 to-transparent px-5 pt-28 pb-10 text-center text-[#F7F4EF] sm:px-6 sm:pt-36 sm:pb-20">
+          <p className="font-sans text-[11px] font-medium tracking-[0.38em] text-[#E4C282] uppercase drop-shadow-sm">
             {BRAND_NAME}
           </p>
-          <h2 className="mt-3 font-display text-[1.95rem] leading-[1.08] sm:mt-4 sm:text-6xl md:text-7xl">
+          <h2 className="mt-3 max-w-5xl font-display text-[1.95rem] leading-[1.08] drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)] sm:mt-4 sm:text-6xl md:text-7xl">
             Designed for Comfort.
-            <span className="mt-1 block italic text-[#D8C7B1]">Crafted for Living.</span>
+            <span className="mt-1 block italic text-[#EBDCC4]">Crafted for Living.</span>
           </h2>
           <p className="mt-3 max-w-xl font-sans text-sm text-[#F7F4EF]/90 sm:mt-4 sm:text-base md:text-lg">
             Discover furniture that transforms your home.

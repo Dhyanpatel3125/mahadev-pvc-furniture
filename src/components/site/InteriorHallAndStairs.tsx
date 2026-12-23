@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 import * as THREE from "three";
+import { getRealisticPBRTextures } from "./pbrMaterialTextures";
 import { loadSharedMahadevLogo } from "./sharedLogo";
 
 const INT = {
@@ -725,7 +726,7 @@ function BrandAdWallPanel({
  * Brass Sconces, Warm Cove LEDs, Baseboards & Layered Foot/Area Carpets.
  */
 export function InteriorHallDecor({
-  teakLouverTex,
+  teakLouverTex: _teakLouverTex,
   castShadow = true,
 }: {
   teakLouverTex: THREE.CanvasTexture;
@@ -733,6 +734,7 @@ export function InteriorHallDecor({
 }) {
   const rugTex = useMemo(() => createAreaRugTexture(), []);
   const runnerTex = useMemo(() => createBorderedCarpetTexture(1, 2), []);
+  const pbr = useMemo(() => getRealisticPBRTextures(), []);
 
   useEffect(() => {
     return () => {
@@ -747,12 +749,12 @@ export function InteriorHallDecor({
       {/* Entrance Foyer Runner Carpet welcoming feet right inside the double doors */}
       <mesh position={[0, 0.051, -3.55]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[2.35, 6.2]} />
-        <meshStandardMaterial map={runnerTex} roughness={0.94} />
+        <meshStandardMaterial map={runnerTex} color="#E6DAC8" roughness={0.94} />
       </mesh>
       {/* Main Living Room Plush Bordered Area Carpet */}
       <mesh position={[-0.35, 0.053, -10.5]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[6.9, 6.4]} />
-        <meshStandardMaterial map={rugTex} roughness={0.96} />
+        <meshStandardMaterial map={rugTex} color="#E5D9C7" roughness={0.96} />
       </mesh>
 
       {/* ================= LEFT WALL: WAINSCOTING, MOTIVATIONAL FURNITURE QUOTES & TRIM (x = -5.88) ================= */}
@@ -847,39 +849,74 @@ export function InteriorHallDecor({
         <meshStandardMaterial color={INT.walnutDark} roughness={0.46} />
       </mesh>
 
-      {/* Real 3D Protruding Vertical Walnut Louver Slats flanking the OLED TV Wall (z = -10.0..-15.0) */}
+      {/* Recessed dark espresso backing behind TV slats for real architectural shadow depth */}
+      <mesh position={[5.755, 2.34, -12.5]} receiveShadow>
+        <boxGeometry args={[0.04, 4.38, 5.18]} />
+        <meshStandardMaterial color="#251810" roughness={0.76} />
+      </mesh>
+      {/* Real American Walnut Wood-Grain Vertical Louver Slats flanking the OLED TV Wall (z = -10.0..-15.0) */}
       {Array.from({ length: 22 }).map((_, i) => {
         const zPos = -10.05 - i * 0.23;
         return (
-          <mesh key={i} position={[5.72, 2.34, zPos]} castShadow={castShadow} receiveShadow>
-            <boxGeometry args={[0.05, 4.35, 0.06]} />
+          <mesh key={i} position={[5.715, 2.34, zPos]} castShadow={castShadow} receiveShadow>
+            <boxGeometry args={[0.062, 4.35, 0.072]} />
             <meshStandardMaterial
-              map={teakLouverTex}
-              color={i % 2 === 0 ? "#8a5a3a" : "#6c452c"}
-              roughness={0.48}
+              map={pbr.walnutMap}
+              bumpMap={pbr.walnutBump}
+              bumpScale={0.018}
+              color={i % 2 === 0 ? "#D4BEAA" : "#B0967C"}
+              roughness={0.44}
+              metalness={0.04}
             />
           </mesh>
         );
       })}
-      {/* Brushed-brass horizontal accent rails & soft backlit TV glow perimeter */}
+      {/* Brushed-brass horizontal accent rails & warm backlit TV wash */}
       {[0.65, 3.92].map((by) => (
-        <mesh key={by} position={[5.69, by, -12.5]}>
-          <boxGeometry args={[0.03, 0.038, 5.15]} />
-          <meshStandardMaterial color={INT.brass} metalness={0.9} roughness={0.2} />
+        <mesh key={by} position={[5.685, by, -12.5]}>
+          <boxGeometry args={[0.032, 0.038, 5.15]} />
+          <meshStandardMaterial
+            color={INT.brass}
+            bumpMap={pbr.brassBump}
+            bumpScale={0.003}
+            metalness={0.92}
+            roughness={0.18}
+          />
         </mesh>
       ))}
       {[-1.36, 1.36].map((oz) => (
-        <mesh key={oz} position={[5.71, 1.68, -12.5 + oz]}>
+        <mesh key={oz} position={[5.705, 1.68, -12.5 + oz]}>
           <boxGeometry args={[0.02, 1.48, 0.03]} />
           <meshStandardMaterial
             color={INT.led}
             emissive={INT.ledEmissive}
-            emissiveIntensity={1.25}
+            emissiveIntensity={1.55}
+            toneMapped={false}
           />
         </mesh>
       ))}
+      <pointLight position={[5.15, 2.0, -12.5]} intensity={1.8} color="#FFDBA0" distance={6.5} />
 
-      {/* ================= BACK WALL FLANKING STAIRCASE: WELCOME & OFFICIAL BRAND ADVERTISEMENT BOARDS ================= */}
+      {/* ================= BACK WALL FLANKING STAIRCASE: VEINED TRAVERTINE BAYS + WELCOME & OFFICIAL BRAND BOARDS ================= */}
+      {/* Honed veined travertine stone feature backing behind BOTH rear brand posters */}
+      {([-4.05, 4.05] as const).map((bx) => (
+        <group key={bx}>
+          <mesh position={[bx, 2.32, -15.72]} receiveShadow>
+            <boxGeometry args={[3.48, 4.38, 0.04]} />
+            <meshPhysicalMaterial
+              map={pbr.travertineMap}
+              bumpMap={pbr.travertineBump}
+              bumpScale={0.014}
+              color="#EAE0D1"
+              roughness={0.38}
+              clearcoat={0.22}
+              clearcoatRoughness={0.35}
+            />
+          </mesh>
+          <pointLight position={[bx, 3.65, -14.7]} intensity={1.7} color="#FFDFAA" distance={5.8} />
+        </group>
+      ))}
+
       {/* Left Back Wall (centered inside 3.7m bay with generous margin): Deep Royal Emerald Welcome Ad */}
       <BrandAdWallPanel
         position={[-4.05, 2.32, -15.66]}
@@ -904,17 +941,19 @@ export function InteriorHallDecor({
       <InteriorWallSconce position={[2.62, 2.55, -15.64]} />
       <InteriorWallSconce position={[5.48, 2.55, -15.64]} />
 
-      {/* Warm Ceiling Cove LED Accent Strips along Living Room Beams */}
+      {/* Warm Ceiling Cove LED Accent Strips + Soft Overhead Warm Hall Lighting */}
       {[-3.2, -6.5, -9.8, -13.1].map((bz) => (
         <mesh key={bz} position={[0, 4.39, bz]}>
           <boxGeometry args={[11.2, 0.022, 0.04]} />
           <meshStandardMaterial
             color={INT.led}
             emissive={INT.ledEmissive}
-            emissiveIntensity={1.15}
+            emissiveIntensity={1.3}
+            toneMapped={false}
           />
         </mesh>
       ))}
+      <pointLight position={[0, 3.85, -10.5]} intensity={2.0} color="#FFE4B5" distance={10} />
     </group>
   );
 }
@@ -931,7 +970,7 @@ export function InteriorHallDecor({
 export function DesignerStaircase({
   oakTex,
   plasterTex,
-  teakLouverTex,
+  teakLouverTex: _teakLouverTex,
   castShadow = true,
   courtyardWindowSlot,
 }: {
@@ -943,6 +982,7 @@ export function DesignerStaircase({
 }) {
   const stepCarpetTex = useMemo(() => createBorderedCarpetTexture(1, 0.45), []);
   const landingRunnerTex = useMemo(() => createBorderedCarpetTexture(1, 1.8), []);
+  const pbr = useMemo(() => getRealisticPBRTextures(), []);
 
   useEffect(() => {
     return () => {
@@ -959,25 +999,30 @@ export function DesignerStaircase({
         const stepZ = -15.8 - i * 0.58;
         return (
           <group key={i}>
-            {/* Dark walnut solid riser */}
+            {/* Real American Walnut wood-grain solid riser */}
             <mesh position={[0, stepY - 0.02, stepZ + 0.01]} castShadow={castShadow} receiveShadow>
               <boxGeometry args={[4.42, 0.24, 0.58]} />
-              <meshStandardMaterial color={INT.walnut} roughness={0.48} />
+              <meshStandardMaterial
+                map={pbr.walnutMap}
+                bumpMap={pbr.walnutBump}
+                bumpScale={0.014}
+                color="#B59B82"
+                roughness={0.46}
+              />
             </mesh>
             {/* Thick beveled-style Natural Oak bullnose tread */}
             <mesh position={[0, stepY + 0.11, stepZ]} castShadow={castShadow} receiveShadow>
               <boxGeometry args={[4.52, 0.055, 0.64]} />
-              <meshStandardMaterial map={oakTex} color="#dec09a" roughness={0.46} />
+              <meshStandardMaterial map={oakTex} color="#D8BA92" roughness={0.44} />
             </mesh>
-            {/* Plush Bordered Carpet Runner wrapping the Tread */}
+            {/* Rich Woven Champagne-Ivory Wool Carpet Runner wrapping Tread & Riser */}
             <mesh position={[0, stepY + 0.142, stepZ + 0.01]} receiveShadow>
               <boxGeometry args={[2.08, 0.018, 0.645]} />
-              <meshStandardMaterial map={stepCarpetTex} roughness={0.95} />
+              <meshStandardMaterial map={stepCarpetTex} color="#E6D9C7" roughness={0.95} />
             </mesh>
-            {/* Plush Bordered Carpet Runner wrapping the Riser */}
             <mesh position={[0, stepY - 0.005, stepZ + 0.305]} receiveShadow>
               <boxGeometry args={[2.08, 0.265, 0.018]} />
-              <meshStandardMaterial map={stepCarpetTex} roughness={0.95} />
+              <meshStandardMaterial map={stepCarpetTex} color="#E6D9C7" roughness={0.95} />
             </mesh>
             {/* Champagne-Brass Stair Rod with Finial End Caps holding the carpet in step crease */}
             <group position={[0, stepY + 0.155, stepZ - 0.275]}>
@@ -1029,15 +1074,22 @@ export function DesignerStaircase({
       {courtyardWindowSlot}
       <mesh position={[2.38, 4.1, -20.2]} rotation={[0, -Math.PI / 2, 0]} receiveShadow>
         <planeGeometry args={[10.4, 8.4]} />
-        <meshStandardMaterial map={teakLouverTex} color="#8c5c3c" roughness={0.5} />
+        <meshStandardMaterial color="#2C1D13" roughness={0.72} />
       </mesh>
-      {/* Real 3D vertical teak slats climbing along the right stairwell accent wall */}
+      {/* Real American Walnut wood-grain vertical slats climbing along the right stairwell accent wall */}
       {Array.from({ length: 20 }).map((_, i) => (
         <mesh key={i} position={[2.33, 4.1, -15.6 - i * 0.48]} receiveShadow>
-          <boxGeometry args={[0.05, 7.8, 0.06]} />
-          <meshStandardMaterial color={i % 2 === 0 ? INT.teak : INT.walnut} roughness={0.48} />
+          <boxGeometry args={[0.06, 7.8, 0.075]} />
+          <meshStandardMaterial
+            map={pbr.walnutMap}
+            bumpMap={pbr.walnutBump}
+            bumpScale={0.016}
+            color={i % 2 === 0 ? "#D4BEAA" : "#B0967C"}
+            roughness={0.46}
+          />
         </mesh>
       ))}
+      <pointLight position={[0, 3.8, -19.2]} intensity={1.8} color="#FFE0A6" distance={8} />
       {/* Ascending brushed-brass wall sconces guiding visitors upstairs */}
       {[
         { z: -17.2, y: 2.35 },
@@ -1137,8 +1189,8 @@ export function DesignerStaircase({
  * - Full-width walnut baseboard, sconces, side wall moldings & matching bordered wool rug
  */
 export function UpperSuiteFeatureWall({
-  marbleTex,
-  teakLouverTex,
+  marbleTex: _marbleTex,
+  teakLouverTex: _teakLouverTex,
   castShadow = true,
 }: {
   marbleTex: THREE.CanvasTexture;
@@ -1146,6 +1198,7 @@ export function UpperSuiteFeatureWall({
   castShadow?: boolean;
 }) {
   const suiteRugTex = useMemo(() => createAreaRugTexture(), []);
+  const pbr = useMemo(() => getRealisticPBRTextures(), []);
 
   useEffect(() => {
     return () => {
@@ -1155,15 +1208,18 @@ export function UpperSuiteFeatureWall({
 
   return (
     <group name="upper-suite-feature-wall">
-      {/* Center Honed Carrara Marble Architectural Slab */}
+      {/* Center Honed Veined Travertine Architectural Slab */}
       <mesh position={[0, 2.28, -39.55]} receiveShadow>
         <boxGeometry args={[4.6, 4.38, 0.08]} />
         <meshPhysicalMaterial
-          map={marbleTex}
-          color="#f6f0e6"
-          roughness={0.22}
-          metalness={0.05}
-          clearcoat={0.72}
+          map={pbr.travertineMap}
+          bumpMap={pbr.travertineBump}
+          bumpScale={0.015}
+          color="#EDE3D5"
+          roughness={0.34}
+          metalness={0.04}
+          clearcoat={0.28}
+          clearcoatRoughness={0.32}
         />
       </mesh>
       {/* Brushed Champagne-Brass Perimeter Channels & Concealed Vertical Halo LEDs */}
@@ -1171,14 +1227,20 @@ export function UpperSuiteFeatureWall({
         <group key={bx}>
           <mesh position={[bx, 2.28, -39.49]}>
             <boxGeometry args={[0.045, 4.42, 0.05]} />
-            <meshStandardMaterial color={INT.brass} metalness={0.92} roughness={0.18} />
+            <meshStandardMaterial
+              color={INT.brass}
+              bumpMap={pbr.brassBump}
+              bumpScale={0.003}
+              metalness={0.92}
+              roughness={0.2}
+            />
           </mesh>
           <mesh position={[bx + (bx < 0 ? -0.04 : 0.04), 2.28, -39.53]}>
-            <boxGeometry args={[0.032, 4.34, 0.03]} />
+            <boxGeometry args={[0.026, 4.34, 0.03]} />
             <meshStandardMaterial
               color={INT.led}
               emissive={INT.ledEmissive}
-              emissiveIntensity={1.2}
+              emissiveIntensity={1.45}
             />
           </mesh>
         </group>
@@ -1201,79 +1263,133 @@ export function UpperSuiteFeatureWall({
         castShadow={castShadow}
       />
 
-      {/* Subtle architectural up/down sconces flanking the central marble slab */}
+      {/* Warm Architectural Sconces + Real Soft Golden Wall-Wash Light Pools */}
       <InteriorWallSconce position={[-1.95, 2.75, -39.49]} />
       <InteriorWallSconce position={[1.95, 2.75, -39.49]} />
+      <pointLight position={[0, 3.65, -38.45]} intensity={2.2} color="#FFE0A6" distance={6.5} />
 
-      {/* Left & Right 3D Fluted Walnut Louver Wings with Backlit Recessed Display Niches */}
+      {/* Left & Right Real Walnut-Grain Fluted Louver Wings with Travertine Display Niches */}
       {[-4.15, 4.15].map((wx) => (
         <group key={wx}>
-          {/* Backing walnut panel */}
+          {/* Deep recessed espresso backing behind walnut slats for crisp architectural contrast */}
           <mesh position={[wx, 2.28, -39.54]} receiveShadow>
             <boxGeometry args={[3.45, 4.38, 0.06]} />
-            <meshStandardMaterial map={teakLouverTex} color="#7c5236" roughness={0.5} />
+            <meshStandardMaterial color="#2C1D13" roughness={0.72} />
           </mesh>
-          {/* Real 3D protruding vertical louver slats */}
+          {/* Real American Walnut Wood-Grain Vertical Louver Slats */}
           {Array.from({ length: 15 }).map((_, i) => {
             const sx = wx - 1.54 + i * 0.22;
             return (
               <mesh key={i} position={[sx, 2.28, -39.47]} castShadow={castShadow} receiveShadow>
-                <boxGeometry args={[0.055, 4.32, 0.085]} />
+                <boxGeometry args={[0.068, 4.32, 0.092]} />
                 <meshStandardMaterial
-                  map={teakLouverTex}
-                  color={i % 2 === 0 ? "#9c6a47" : "#6c452c"}
-                  roughness={0.48}
+                  map={pbr.walnutMap}
+                  bumpMap={pbr.walnutBump}
+                  bumpScale={0.018}
+                  color={i % 2 === 0 ? "#D6C1AA" : "#B59C84"}
+                  roughness={0.44}
+                  metalness={0.04}
                 />
               </mesh>
             );
           })}
           {/* Horizontal brushed-brass reveal trims */}
           {[0.88, 3.88].map((by) => (
-            <mesh key={by} position={[wx, by, -39.42]}>
-              <boxGeometry args={[3.46, 0.036, 0.04]} />
-              <meshStandardMaterial color={INT.brass} metalness={0.9} roughness={0.2} />
+            <mesh key={by} position={[wx, by, -39.415]}>
+              <boxGeometry args={[3.46, 0.036, 0.042]} />
+              <meshStandardMaterial
+                color={INT.brass}
+                bumpMap={pbr.brassBump}
+                bumpScale={0.003}
+                metalness={0.92}
+                roughness={0.2}
+              />
             </mesh>
           ))}
-          {/* Backlit Recessed Floating Display Niche & Styled Ceramic/Brass Decor */}
+          {/* Realistic Honed Travertine Recessed Display Niche & Styled Editorial Decor */}
           <group position={[wx, 2.38, -39.41]}>
             <mesh>
               <boxGeometry args={[1.55, 1.48, 0.08]} />
-              <meshStandardMaterial color={INT.walnutDark} roughness={0.48} />
+              <meshStandardMaterial
+                map={pbr.walnutMap}
+                bumpMap={pbr.walnutBump}
+                bumpScale={0.014}
+                color="#8A725B"
+                roughness={0.48}
+              />
             </mesh>
             <mesh position={[0, 0, 0.042]}>
               <planeGeometry args={[1.38, 1.32]} />
               <meshStandardMaterial
-                color="#f7ebd8"
-                emissive={INT.ledEmissive}
-                emissiveIntensity={0.42}
-                roughness={0.62}
+                map={pbr.travertineMap}
+                bumpMap={pbr.travertineBump}
+                bumpScale={0.01}
+                color="#DFD3C2"
+                roughness={0.56}
               />
             </mesh>
-            {/* Middle floating shelf with warm LED strip */}
-            <mesh position={[0, -0.02, 0.09]} castShadow={castShadow}>
-              <boxGeometry args={[1.42, 0.045, 0.2]} />
-              <meshStandardMaterial color={INT.walnut} roughness={0.44} />
+            {/* Middle floating walnut shelf with warm recessed LED down-wash */}
+            <mesh position={[0, -0.02, 0.095]} castShadow={castShadow}>
+              <boxGeometry args={[1.42, 0.048, 0.22]} />
+              <meshStandardMaterial
+                map={pbr.walnutMap}
+                bumpMap={pbr.walnutBump}
+                bumpScale={0.014}
+                color="#B59C84"
+                roughness={0.42}
+              />
             </mesh>
             <mesh position={[0, 0.63, 0.09]}>
-              <boxGeometry args={[1.36, 0.022, 0.03]} />
+              <boxGeometry args={[1.36, 0.02, 0.028]} />
               <meshStandardMaterial
                 color={INT.led}
                 emissive={INT.ledEmissive}
-                emissiveIntensity={1.35}
+                emissiveIntensity={1.6}
+                toneMapped={false}
               />
             </mesh>
-            {/* Sculptural decorative vessels on niche shelves */}
-            <mesh position={[-0.28, 0.16, 0.11]} castShadow={castShadow}>
-              <cylinderGeometry args={[0.06, 0.09, 0.32, 16]} />
-              <meshStandardMaterial color="#e8dfd2" roughness={0.55} />
+            <pointLight
+              position={[0, 0.45, 0.28]}
+              intensity={0.95}
+              color="#FFDBA0"
+              distance={2.6}
+            />
+            {/* Upper Shelf: Ceramic vase with real alpha-cutout olive sprig + brass sculpture */}
+            <mesh position={[-0.3, 0.14, 0.12]} castShadow={castShadow}>
+              <cylinderGeometry args={[0.055, 0.088, 0.28, 22]} />
+              <meshStandardMaterial color="#EFE7DA" roughness={0.28} />
             </mesh>
-            <mesh position={[0.26, 0.12, 0.11]} castShadow={castShadow}>
-              <sphereGeometry args={[0.1, 16, 14]} />
-              <meshStandardMaterial color={INT.brass} metalness={0.88} roughness={0.22} />
+            <mesh position={[-0.3, 0.36, 0.12]} rotation={[0, 0.22, -0.1]}>
+              <planeGeometry args={[0.28, 0.32]} />
+              <meshStandardMaterial
+                map={pbr.oliveBranchMap}
+                alphaTest={0.35}
+                side={THREE.DoubleSide}
+                roughness={0.72}
+              />
             </mesh>
-            <mesh position={[0, -0.44, 0.11]} castShadow={castShadow}>
-              <cylinderGeometry args={[0.08, 0.11, 0.36, 16]} />
-              <meshStandardMaterial color="#cbb9a0" roughness={0.6} />
+            <mesh position={[0.28, 0.09, 0.12]} castShadow={castShadow}>
+              <cylinderGeometry args={[0.11, 0.085, 0.16, 22]} />
+              <meshStandardMaterial
+                color={INT.brass}
+                bumpMap={pbr.brassBump}
+                bumpScale={0.002}
+                metalness={0.9}
+                roughness={0.2}
+              />
+            </mesh>
+            {/* Lower Shelf: Stacked hardcover linen design books + ribbed stone vessel */}
+            <mesh position={[-0.24, -0.58, 0.12]} castShadow={castShadow}>
+              <boxGeometry args={[0.38, 0.055, 0.2]} />
+              <meshStandardMaterial color="#2F4E37" roughness={0.76} />
+            </mesh>
+            <mesh position={[-0.22, -0.528, 0.12]} castShadow={castShadow}>
+              <boxGeometry args={[0.32, 0.048, 0.18]} />
+              <meshStandardMaterial color="#E5D8C5" roughness={0.74} />
+            </mesh>
+            <mesh position={[0.28, -0.46, 0.12]} castShadow={castShadow}>
+              <cylinderGeometry args={[0.068, 0.095, 0.32, 22]} />
+              <meshStandardMaterial color="#D5C4AE" roughness={0.36} />
             </mesh>
           </group>
         </group>
@@ -1282,31 +1398,62 @@ export function UpperSuiteFeatureWall({
       {/* Full-Width Dark Walnut Baseboard & Upper Warm Cove LED */}
       <mesh position={[0, 0.09, -39.46]}>
         <boxGeometry args={[12.0, 0.18, 0.08]} />
-        <meshStandardMaterial color={INT.walnutDark} roughness={0.46} />
+        <meshStandardMaterial
+          map={pbr.walnutMap}
+          bumpMap={pbr.walnutBump}
+          bumpScale={0.01}
+          color="#6B523E"
+          roughness={0.46}
+        />
       </mesh>
       <mesh position={[0, 4.42, -39.42]}>
         <boxGeometry args={[11.6, 0.032, 0.06]} />
-        <meshStandardMaterial color={INT.led} emissive={INT.ledEmissive} emissiveIntensity={1.2} />
+        <meshStandardMaterial
+          color={INT.led}
+          emissive={INT.ledEmissive}
+          emissiveIntensity={1.4}
+          toneMapped={false}
+        />
       </mesh>
 
-      {/* Side Wall Molding Framing */}
-      <WallMoldingPanel
-        position={[-5.86, 2.28, -37.8]}
-        rotationY={Math.PI / 2}
-        width={2.1}
-        height={3.2}
-      />
-      <WallMoldingPanel
-        position={[5.86, 2.28, -37.8]}
-        rotationY={-Math.PI / 2}
-        width={2.1}
-        height={3.2}
-      />
+      {/* Enriched Side Walls: Recessed Travertine Panels, Walnut Pilasters & Brass Sconces */}
+      {([-5.86, 5.86] as const).map((sideX) => {
+        const inward = sideX < 0 ? 1 : -1;
+        const rotY = sideX < 0 ? Math.PI / 2 : -Math.PI / 2;
+        return (
+          <group key={sideX}>
+            <WallMoldingPanel position={[sideX, 2.28, -37.8]} rotationY={rotY} width={2.3} height={3.2} />
+            <mesh position={[sideX + inward * 0.015, 2.28, -37.8]} rotation={[0, rotY, 0]} receiveShadow>
+              <planeGeometry args={[2.02, 2.94]} />
+              <meshStandardMaterial
+                map={pbr.travertineMap}
+                bumpMap={pbr.travertineBump}
+                bumpScale={0.01}
+                color="#E5DACB"
+                roughness={0.55}
+              />
+            </mesh>
+            {[-1.32, 1.32].map((dz) => (
+              <mesh key={dz} position={[sideX + inward * 0.03, 2.28, -37.8 + dz]} rotation={[0, rotY, 0]}>
+                <boxGeometry args={[0.14, 4.38, 0.05]} />
+                <meshStandardMaterial
+                  map={pbr.walnutMap}
+                  bumpMap={pbr.walnutBump}
+                  bumpScale={0.014}
+                  color="#967B62"
+                  roughness={0.46}
+                />
+              </mesh>
+            ))}
+            <InteriorWallSconce position={[sideX + inward * 0.04, 2.6, -37.8]} rotationY={rotY} />
+          </group>
+        );
+      })}
 
-      {/* Matching Luxury Bordered Cream/Walnut/Gold Wool Lounge Carpet */}
+      {/* Richer Luxury Bordered Cream/Walnut/Gold Wool Lounge Carpet */}
       <mesh position={[0, 0.014, -35.4]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[6.4, 5.4]} />
-        <meshStandardMaterial map={suiteRugTex} roughness={0.96} />
+        <meshStandardMaterial map={suiteRugTex} color="#E6DDD0" roughness={0.96} />
       </mesh>
     </group>
   );
@@ -1388,16 +1535,25 @@ export function BrassFloorLamp({
         <cylinderGeometry args={[0.014, 0.018, 1.56, 12]} />
         <meshStandardMaterial color={INT.brass} metalness={0.92} roughness={0.18} />
       </mesh>
-      {/* Warm cream linen drum shade */}
+      {/* Warm natural woven linen drum shade with brushed-brass trim rings */}
       <mesh position={[0, 1.56, 0]} castShadow={castShadow}>
-        <cylinderGeometry args={[0.2, 0.24, 0.34, 24]} />
+        <cylinderGeometry args={[0.195, 0.245, 0.34, 28]} />
         <meshStandardMaterial
-          color="#fff6e6"
-          emissive="#ffd48a"
-          emissiveIntensity={0.92}
-          roughness={0.82}
+          color="#EDE0CB"
+          emissive="#E8B464"
+          emissiveIntensity={0.48}
+          roughness={0.88}
         />
       </mesh>
+      <mesh position={[0, 1.73, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.196, 0.008, 10, 28]} />
+        <meshStandardMaterial color={INT.brass} metalness={0.92} roughness={0.18} />
+      </mesh>
+      <mesh position={[0, 1.39, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.246, 0.008, 10, 28]} />
+        <meshStandardMaterial color={INT.brass} metalness={0.92} roughness={0.18} />
+      </mesh>
+      <pointLight position={[0, 1.36, 0]} intensity={0.85} color="#FFD696" distance={3.8} />
       {/* Brass top finial */}
       <mesh position={[0, 1.75, 0]}>
         <sphereGeometry args={[0.024, 12, 12]} />

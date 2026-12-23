@@ -7,6 +7,7 @@ const REVEAL_SELECTOR = [
   "[data-flow-left]",
   "[data-flow-right]",
   "[data-flow-wave]",
+  "[data-service-fan]",
   "[data-stagger-item]",
   "[data-col-reveal]",
   "[data-cinema-text]",
@@ -38,10 +39,18 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
 
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const slideDist = desktop ? 64 : 28;
+    const slideDist = desktop ? 64 : 24;
     const tiltDeg = desktop ? 2.6 : 0;
+    const revealDur = desktop ? 0.92 : 0.72;
+    const scrubVal = desktop ? 0.95 : 0.45;
 
-    const pendingNodes = new Set<HTMLElement>(gsap.utils.toArray<HTMLElement>(REVEAL_SELECTOR, el));
+    const pendingNodes = new Set<HTMLElement>(
+      gsap.utils
+        .toArray<HTMLElement>(REVEAL_SELECTOR, el)
+        .filter(
+          (node) => !(node.hasAttribute("data-col-reveal") && node.closest("[data-service-fan]")),
+        ),
+    );
 
     const revealNodes = (nodes: Element[], delay = 0) => {
       if (nodes.length === 0) return;
@@ -55,7 +64,7 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
         scale: 1,
         opacity: 1,
         clipPath: "inset(0% 0% 0% 0%)",
-        duration: 0.92,
+        duration: revealDur,
         delay,
         stagger: { each: 0.06, from: "start" },
         force3D: true,
@@ -76,11 +85,11 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
         const nextChapter = stackChapters[idx + 1];
         if (!inner) return;
 
-        // Gentle arrival lift on the incoming chapter (never traps opacity at 0)
-        if (idx > 0) {
+        // Gentle arrival lift on the incoming chapter (desktop scrub, lighter on phones)
+        if (idx > 0 && desktop) {
           gsap.fromTo(
             inner,
-            { y: desktop ? 38 : 20 },
+            { y: 36 },
             {
               y: 0,
               ease: "none",
@@ -89,13 +98,14 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
                 trigger: chapter,
                 start: "top bottom",
                 end: "top 38%",
-                scrub: 0.9,
+                scrub: scrubVal,
               },
             },
           );
         }
 
-        // Previous chapter scales gently 1 -> 0.94 with subtle perspective tilt as next slides up
+        // Previous chapter scales gently 1 -> 0.94 with subtle perspective tilt on desktop
+        // (simplified GPU scale-only on mobile phones for silky 60 FPS touch scrolling)
         if (nextChapter) {
           gsap.fromTo(
             inner,
@@ -103,20 +113,20 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
               scale: 1,
               rotateX: 0,
               opacity: 1,
-              transformPerspective: 1400,
+              transformPerspective: desktop ? 1400 : 0,
               transformOrigin: "center bottom",
             },
             {
-              scale: desktop ? 0.94 : 0.972,
+              scale: desktop ? 0.94 : 0.985,
               rotateX: tiltDeg,
-              opacity: desktop ? 0.88 : 0.94,
+              opacity: desktop ? 0.88 : 1,
               ease: "none",
               force3D: true,
               scrollTrigger: {
                 trigger: nextChapter,
                 start: "top bottom",
                 end: "top 18%",
-                scrub: 1.0,
+                scrub: scrubVal,
               },
             },
           );
@@ -135,7 +145,7 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: chapter,
-            start: "top 86%",
+            start: "top 90%",
             once: true,
             fastScrollEnd: true,
           },
@@ -148,7 +158,7 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
           leftPanel,
           {
             xPercent: -104,
-            duration: 1.08,
+            duration: desktop ? 1.18 : 0.85,
             ease: "power3.inOut",
             force3D: true,
           },
@@ -157,7 +167,7 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
           rightPanel,
           {
             xPercent: 104,
-            duration: 1.08,
+            duration: desktop ? 1.18 : 0.85,
             ease: "power3.inOut",
             force3D: true,
           },
@@ -359,9 +369,11 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
         });
       }
 
-      const staggerItems = gsap.utils.toArray<HTMLElement>(
-        "[data-stagger-item], [data-col-reveal]",
-      );
+      const staggerItems = gsap.utils
+        .toArray<HTMLElement>("[data-stagger-item], [data-col-reveal]")
+        .filter(
+          (node) => !(node.hasAttribute("data-col-reveal") && node.closest("[data-service-fan]")),
+        );
       if (staggerItems.length > 0) {
         gsap.set(staggerItems, {
           x: desktop ? 22 : 0,
@@ -542,7 +554,101 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
       }
 
       // =========================================================================
-      // 10. SUBTLE MAGNETIC HOVER MICRO-INTERACTIONS (desktop fine-pointer only)
+      // 10. SIGNATURE SERVICES 3D FAN UNFOLD + IMAGE MASK + TACTILE CURSOR TILT
+      // =========================================================================
+      const serviceCards = gsap.utils.toArray<HTMLElement>("[data-service-fan]");
+      serviceCards.forEach((card, i) => {
+        const col = Number(card.getAttribute("data-service-fan") ?? "1");
+        const startX = desktop ? (col === 0 ? -44 : col === 2 ? 44 : 0) : 0;
+        const startY = desktop ? (col === 1 ? 52 : 38) : 26;
+        const startRotY = desktop ? (col === 0 ? 6 : col === 2 ? -6 : 0) : 0;
+        const startScale = desktop ? (col === 1 ? 0.9 : 0.94) : 0.96;
+
+        gsap.fromTo(
+          card,
+          {
+            x: startX,
+            y: startY,
+            rotateY: startRotY,
+            scale: startScale,
+            opacity: 0,
+            transformPerspective: desktop ? 1200 : 0,
+            force3D: true,
+          },
+          {
+            x: 0,
+            y: 0,
+            rotateY: 0,
+            scale: 1,
+            opacity: 1,
+            duration: desktop ? 1.04 : 0.72,
+            delay: desktop ? (i % 3) * 0.08 : 0,
+            ease: "expo.out",
+            clearProps: "transform",
+            onStart: () => {
+              pendingNodes.delete(card);
+            },
+            scrollTrigger: {
+              trigger: card,
+              start: "top 92%",
+              once: true,
+              fastScrollEnd: true,
+            },
+          },
+        );
+
+        const photo = card.querySelector<HTMLElement>(".service-photo-shell");
+        if (photo) {
+          gsap.fromTo(
+            photo,
+            { clipPath: "inset(100% 0% 0% 0%)" },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: desktop ? 1.05 : 0.75,
+              delay: desktop ? (i % 3) * 0.08 + 0.06 : 0.04,
+              ease: "power3.inOut",
+              clearProps: "clipPath",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 92%",
+                once: true,
+                fastScrollEnd: true,
+              },
+            },
+          );
+        }
+      });
+
+      // Subtle desktop 3D cursor tilt on service cards (GPU quickTo, touch-free)
+      if (desktop && finePointer) {
+        gsap.utils.toArray<HTMLElement>("[data-service-tilt]").forEach((card) => {
+          const rxTo = gsap.quickTo(card, "rotationX", { duration: 0.35, ease: "power3.out" });
+          const ryTo = gsap.quickTo(card, "rotationY", { duration: 0.35, ease: "power3.out" });
+          gsap.set(card, { transformPerspective: 1000 });
+
+          const onMove = (e: PointerEvent) => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            ryTo(Math.max(-4, Math.min(4, px * 8)));
+            rxTo(Math.max(-3.5, Math.min(3.5, -py * 7)));
+          };
+          const onLeave = () => {
+            rxTo(0);
+            ryTo(0);
+          };
+
+          card.addEventListener("pointermove", onMove);
+          card.addEventListener("pointerleave", onLeave);
+          magneticCleanups.push(() => {
+            card.removeEventListener("pointermove", onMove);
+            card.removeEventListener("pointerleave", onLeave);
+          });
+        });
+      }
+
+      // =========================================================================
+      // 11. SUBTLE MAGNETIC HOVER MICRO-INTERACTIONS (desktop fine-pointer only)
       // =========================================================================
       if (desktop && finePointer) {
         gsap.utils.toArray<HTMLElement>("[data-magnetic]").forEach((btn) => {
@@ -584,6 +690,15 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
           ready.push(node);
         }
       }
+      // Guarantee no double-door curtain layer ever stays closed over scrolled content
+      gsap.utils.toArray<HTMLElement>("[data-cinema-curtain]", el).forEach((chapter) => {
+        const layer = chapter.querySelector<HTMLElement>(".cinema-curtain-layer");
+        if (!layer || layer.style.display === "none") return;
+        const rect = chapter.getBoundingClientRect();
+        if (rect.bottom < vh * 0.25) {
+          layer.style.display = "none";
+        }
+      });
       if (ready.length > 0) {
         const extraChildren: Element[] = [];
         for (const node of ready) {
@@ -606,17 +721,23 @@ export function useScrollAnimations(scope: RefObject<HTMLElement | null>) {
       });
     };
 
+    const onOrientation = () => {
+      window.setTimeout(() => ScrollTrigger.refresh(), 180);
+    };
+
     const refreshId = window.setTimeout(() => {
       ScrollTrigger.refresh();
       sweepVisible(0.96);
     }, 420);
 
     window.addEventListener("scroll", onScrollSafety, { passive: true });
+    window.addEventListener("orientationchange", onOrientation);
 
     return () => {
       window.clearTimeout(refreshId);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScrollSafety);
+      window.removeEventListener("orientationchange", onOrientation);
       for (const clean of magneticCleanups) clean();
       ctx.revert();
     };

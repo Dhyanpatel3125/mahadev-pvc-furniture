@@ -37,13 +37,15 @@ export function ProductCard({
   return (
     <article
       data-col-reveal
-      className={`group flex flex-col overflow-hidden rounded-2xl border p-3.5 transition-all duration-500 ease-out hover:-translate-y-1.5 sm:p-4 ${cardSurface} ${className}`}
+      className={`service-cinema-card group flex flex-col overflow-hidden rounded-2xl border p-3.5 sm:p-4 ${
+        dark ? "card-dark" : ""
+      } ${cardSurface} ${className}`}
     >
       <Link
         to="/products/$slug"
         params={{ slug: product.slug }}
         aria-label={`View ${product.name}`}
-        className={`relative block overflow-hidden rounded-xl bg-[#EAE2D6] ${aspect}`}
+        className={`service-photo-shell relative block overflow-hidden rounded-xl bg-[#EAE2D6] ${aspect}`}
       >
         <img
           src={product.img}

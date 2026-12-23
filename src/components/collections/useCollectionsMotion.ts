@@ -3,8 +3,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /**
- * GSAP ScrollTrigger orchestration scoped to editorial pages.
- * Safely guards optional hero targets and respects prefers-reduced-motion.
+ * Silky 60 FPS GSAP ScrollTrigger orchestration for editorial sub-pages
+ * (/about, /gallery, /collections, /collections/$category).
+ * Tuned for both phones (touch, ignoreMobileResize, lighter transforms) and laptops.
  */
 export function useCollectionsMotion(scope: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -12,93 +13,146 @@ export function useCollectionsMotion(scope: RefObject<HTMLElement | null>) {
     if (!rootEl) return;
 
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const media = gsap.matchMedia();
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const desktop = window.matchMedia("(min-width: 1024px)").matches;
+      const slideY = desktop ? 36 : 22;
+      const revealDur = desktop ? 0.92 : 0.72;
+      const pendingNodes = new Set<HTMLElement>(
+        gsap.utils.toArray<HTMLElement>("[data-col-reveal], [data-col-num]", rootEl),
+      );
+
+      const revealBatch = (nodes: Element[]) => {
+        if (nodes.length === 0) return;
+        for (const n of nodes) {
+          if (n instanceof HTMLElement) pendingNodes.delete(n);
+        }
+        gsap.to(nodes, {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: revealDur,
+          stagger: { each: 0.065, from: "start" },
+          ease: "expo.out",
+          force3D: true,
+          clearProps: "transform",
+        });
+      };
+
       const ctx = gsap.context(() => {
         if (rootEl.querySelector("[data-col-hero-img]")) {
           gsap.fromTo(
             "[data-col-hero-img]",
-            { scale: 1.12 },
-            { scale: 1.0, duration: 2.6, ease: "power2.out" },
+            { scale: 1.09, force3D: true },
+            {
+              scale: 1.0,
+              duration: desktop ? 2.2 : 1.4,
+              ease: "power2.out",
+              clearProps: "transform",
+            },
           );
         }
 
         if (rootEl.querySelector("[data-col-hero-text] > *")) {
-          gsap.from("[data-col-hero-text] > *", {
-            y: 36,
-            opacity: 0,
-            duration: 1.1,
-            stagger: 0.14,
-            ease: "power3.out",
-            delay: 0.2,
-          });
+          gsap.fromTo(
+            "[data-col-hero-text] > *",
+            { y: desktop ? 28 : 18, opacity: 0, force3D: true },
+            {
+              y: 0,
+              opacity: 1,
+              duration: desktop ? 0.95 : 0.72,
+              stagger: 0.1,
+              ease: "expo.out",
+              delay: 0.1,
+              clearProps: "transform",
+            },
+          );
         }
 
         if (desktop && rootEl.querySelector("[data-col-hero-parallax]")) {
           gsap.to("[data-col-hero-parallax]", {
-            yPercent: 14,
+            yPercent: 12,
+            force3D: true,
             ease: "none",
             scrollTrigger: {
               trigger: "[data-col-hero]",
               start: "top top",
               end: "bottom top",
-              scrub: true,
+              scrub: 0.75,
             },
           });
         }
 
-        gsap.utils.toArray<HTMLElement>("[data-col-reveal]").forEach((el) => {
-          gsap.from(el, {
-            y: 44,
-            opacity: 0,
-            duration: 1.05,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+        // Batched wave reveal for smooth GPU card cascades on both phones and laptops
+        const revealItems = gsap.utils.toArray<HTMLElement>("[data-col-reveal]");
+        if (revealItems.length > 0) {
+          gsap.set(revealItems, { y: slideY, scale: 0.972, opacity: 0, force3D: true });
+          ScrollTrigger.batch(revealItems, {
+            start: "top 92%",
+            once: true,
+            interval: 0.06,
+            batchMax: 6,
+            onEnter: revealBatch,
           });
-        });
+        }
 
+        // Smooth architectural clip-path unmasking (clears clipPath after settle)
         gsap.utils.toArray<HTMLElement>("[data-col-clip]").forEach((el) => {
           gsap.fromTo(
             el,
-            { clipPath: "inset(14% 0% 14% 0%)", opacity: 0.7 },
+            { clipPath: "inset(10% 0% 10% 0%)", opacity: 0.75 },
             {
               clipPath: "inset(0% 0% 0% 0%)",
               opacity: 1,
-              duration: 1.35,
+              duration: desktop ? 1.1 : 0.8,
               ease: "power3.inOut",
-              scrollTrigger: { trigger: el, start: "top 86%", once: true },
+              clearProps: "clipPath",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 90%",
+                once: true,
+                fastScrollEnd: true,
+              },
             },
           );
           const img = el.querySelector("img");
           if (img) {
             gsap.fromTo(
               img,
-              { scale: 1.14 },
+              { scale: 1.1, force3D: true },
               {
                 scale: 1,
-                duration: 1.5,
-                ease: "power3.out",
-                scrollTrigger: { trigger: el, start: "top 86%", once: true },
+                duration: desktop ? 1.2 : 0.9,
+                ease: "expo.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 90%",
+                  once: true,
+                  fastScrollEnd: true,
+                },
               },
             );
           }
         });
 
+        // Desktop-only continuous parallax (keeps mobile touch scrolling buttery)
         if (desktop) {
           gsap.utils.toArray<HTMLElement>("[data-col-parallax]").forEach((el) => {
             gsap.fromTo(
               el,
-              { yPercent: -7 },
+              { yPercent: -6, force3D: true },
               {
-                yPercent: 7,
+                yPercent: 6,
                 ease: "none",
                 scrollTrigger: {
                   trigger: el.parentElement ?? el,
                   start: "top bottom",
                   end: "bottom top",
-                  scrub: true,
+                  scrub: 0.8,
                 },
               },
             );
@@ -106,29 +160,84 @@ export function useCollectionsMotion(scope: RefObject<HTMLElement | null>) {
         }
 
         gsap.utils.toArray<HTMLElement>("[data-col-num]").forEach((el) => {
-          gsap.from(el, {
-            y: 28,
-            opacity: 0,
-            duration: 1,
-            ease: "power3.out",
-            scrollTrigger: { trigger: el, start: "top 90%", once: true },
-          });
+          gsap.fromTo(
+            el,
+            { y: 24, opacity: 0, force3D: true },
+            {
+              y: 0,
+              opacity: 1,
+              duration: revealDur,
+              ease: "expo.out",
+              clearProps: "transform",
+              onStart: () => {
+                pendingNodes.delete(el);
+              },
+              scrollTrigger: {
+                trigger: el,
+                start: "top 92%",
+                once: true,
+                fastScrollEnd: true,
+              },
+            },
+          );
           if (desktop) {
             gsap.to(el, {
-              yPercent: -14,
+              yPercent: -12,
+              force3D: true,
               ease: "none",
               scrollTrigger: {
                 trigger: el.closest("section") ?? el,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: true,
+                scrub: 0.8,
               },
             });
           }
         });
       }, rootEl);
 
-      return () => ctx.revert();
+      // Lightweight RAF safety sweep so no cards ever stall invisible on fast flicks
+      let rafId: number | null = null;
+      const sweepVisible = () => {
+        if (pendingNodes.size === 0) return;
+        const vh = window.innerHeight || 900;
+        const ready: HTMLElement[] = [];
+        for (const node of pendingNodes) {
+          if (node.getBoundingClientRect().top < vh * 0.96) {
+            ready.push(node);
+          }
+        }
+        if (ready.length > 0) revealBatch(ready);
+        if (pendingNodes.size === 0) {
+          window.removeEventListener("scroll", onScrollSafety);
+        }
+      };
+      const onScrollSafety = () => {
+        if (rafId !== null || pendingNodes.size === 0) return;
+        rafId = window.requestAnimationFrame(() => {
+          rafId = null;
+          sweepVisible();
+        });
+      };
+
+      const onOrientation = () => {
+        window.setTimeout(() => ScrollTrigger.refresh(), 180);
+      };
+      const refreshId = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+        sweepVisible();
+      }, 360);
+
+      window.addEventListener("scroll", onScrollSafety, { passive: true });
+      window.addEventListener("orientationchange", onOrientation);
+
+      return () => {
+        window.clearTimeout(refreshId);
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
+        window.removeEventListener("scroll", onScrollSafety);
+        window.removeEventListener("orientationchange", onOrientation);
+        ctx.revert();
+      };
     });
 
     return () => media.revert();

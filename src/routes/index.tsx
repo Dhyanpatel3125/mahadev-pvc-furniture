@@ -11,7 +11,7 @@ import {
   Phone,
   Ruler,
 } from "lucide-react";
-import { useRef, useState, type FormEvent } from "react";
+import { Suspense, lazy, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { ProductCard } from "@/components/collections/ProductCard";
@@ -23,6 +23,8 @@ import {
   ShowroomExitCurvedSheet,
 } from "@/components/site/PostHeroRevealShell";
 import { useScrollAnimations } from "@/components/site/useReveal";
+
+const AboutFurniture3DCarousel = lazy(() => import("@/components/site/AboutFurniture3DCarousel"));
 import {
   Accordion,
   AccordionContent,
@@ -81,16 +83,16 @@ function Index() {
       <main>
         <HomeTour />
         <ShowroomExitCurvedSheet>
-          <AnimatedPageChapter accentLine={false} direction="center">
+          <AnimatedPageChapter accentLine={false} direction="center" curtain="ivory">
             <AboutSection />
           </AnimatedPageChapter>
-          <AnimatedPageChapter direction="left">
+          <AnimatedPageChapter direction="left" curtain="ivory">
             <ServicesSection />
           </AnimatedPageChapter>
-          <AnimatedPageChapter direction="right">
+          <AnimatedPageChapter direction="right" curtain="ivory">
             <CollectionsSection />
           </AnimatedPageChapter>
-          <AnimatedPageChapter direction="left">
+          <AnimatedPageChapter direction="left" curtain="ivory">
             <FeaturedSection />
           </AnimatedPageChapter>
           <AnimatedPageChapter tone="dark" direction="right" curtain="walnut">
@@ -99,7 +101,7 @@ function Index() {
           <AnimatedPageChapter direction="left" curtain="ivory">
             <InteriorGallerySection />
           </AnimatedPageChapter>
-          <AnimatedPageChapter direction="right">
+          <AnimatedPageChapter direction="right" curtain="ivory">
             <WhyChooseUsSection />
           </AnimatedPageChapter>
           <AnimatedPageChapter direction="left">
@@ -124,41 +126,44 @@ function AboutSection() {
       id="about"
       className="mx-auto grid max-w-7xl scroll-mt-20 items-center gap-14 px-6 py-28 lg:grid-cols-12 lg:gap-16"
     >
-      <div className="relative lg:col-span-6">
+      <div className="group/about-photo relative lg:col-span-6">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-3 -left-3 h-20 w-20 rounded-tl-3xl border-t-2 border-l-2 border-[#C9A46C]/65"
+          className="pointer-events-none absolute -top-3 -left-3 h-20 w-20 rounded-tl-3xl border-t-2 border-l-2 border-[#C9A46C]/65 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/about-photo:-top-4 group-hover/about-photo:-left-4 group-hover/about-photo:h-24 group-hover/about-photo:w-24 group-hover/about-photo:border-[#C9A46C]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 rounded-br-3xl border-r-2 border-b-2 border-[#2F4E37]/35"
+          className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 rounded-br-3xl border-r-2 border-b-2 border-[#2F4E37]/35 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/about-photo:-right-4 group-hover/about-photo:-bottom-4 group-hover/about-photo:h-24 group-hover/about-photo:w-24 group-hover/about-photo:border-[#2F4E37]/80"
         />
         <div
-          className="flow-sheen relative overflow-hidden rounded-3xl shadow-[0_28px_64px_-28px_rgba(43,28,20,0.28)]"
+          className="relative overflow-hidden rounded-3xl shadow-[0_28px_64px_-28px_rgba(43,28,20,0.28)] ring-1 ring-transparent transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/about-photo:-translate-y-1.5 group-hover/about-photo:shadow-[0_40px_86px_-26px_rgba(43,28,20,0.38)] group-hover/about-photo:ring-[#C9A46C]/55"
           data-curtain-left
-          data-zoom
         >
-          <div className="hover-fx relative aspect-[4/5] overflow-hidden rounded-3xl">
-            <div className="photo-hover-layer h-full w-full">
-              <img
-                src="/images/tour-exterior.webp"
-                alt={`${BRAND_NAME} showroom in Manjalpur, Vadodara`}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </div>
+          <Suspense
+            fallback={
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-[#EDE4DB]">
+                <img
+                  src="/images/about-showroom-luxury.jpg"
+                  alt={`${BRAND_NAME} luxury modular kitchen, aluminium partition, and CNC jali showroom in Manjalpur, Vadodara`}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            }
+          >
+            <AboutFurniture3DCarousel />
+          </Suspense>
         </div>
       </div>
-      <div className="lg:col-span-6">
+      <div className="group/about-copy lg:col-span-6">
         <div data-flow-right data-cinema-text>
           <p className={eyebrow}>01 — ABOUT US</p>
           <div
             data-line-grow-left
             aria-hidden="true"
-            className="mt-3 h-px w-24 bg-gradient-to-r from-[#C9A46C] to-transparent"
+            className="mt-3 h-px w-24 bg-gradient-to-r from-[#C9A46C] to-transparent transition-all duration-500 ease-out group-hover/about-copy:w-44"
           />
-          <h2 className="mt-4 font-display text-4xl leading-tight sm:text-5xl md:text-6xl">
+          <h2 className="mt-4 font-display text-4xl leading-tight transition-colors duration-500 group-hover/about-copy:text-[#1F3424] sm:text-5xl md:text-6xl">
             {TAGLINE_PRIMARY}
           </h2>
           <p className="mt-3 font-sans text-xs font-semibold tracking-[0.22em] text-[#6B4935] uppercase">
@@ -175,40 +180,44 @@ function AboutSection() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div
             data-stagger-item
-            className="rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5"
+            className="about-info-card group rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4 shadow-xs"
           >
-            <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase">
+            <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase transition-colors duration-300 group-hover:text-[#96734A]">
               Proprietor
             </p>
-            <p className="mt-1 font-display text-xl text-[#292724]">{OWNER_NAME}</p>
+            <p className="mt-1 font-display text-xl text-[#292724] transition-transform duration-300 group-hover:translate-x-1">
+              {OWNER_NAME}
+            </p>
             <p className="mt-0.5 font-sans text-xs text-[#5C5349]">Manjalpur, Vadodara</p>
           </div>
           <div
             data-stagger-item
-            className="rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4 shadow-xs transition-transform duration-300 hover:-translate-y-0.5"
+            className="about-info-card group rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-4 shadow-xs"
           >
-            <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase">
+            <p className="font-sans text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase transition-colors duration-300 group-hover:text-[#96734A]">
               Profile Partner
             </p>
-            <p className="mt-1 flex items-center gap-1.5 font-display text-xl text-[#292724]">
-              <BadgeCheck className="h-4 w-4 shrink-0 text-[#2F4E37]" />
+            <p className="mt-1 flex items-center gap-1.5 font-display text-xl text-[#292724] transition-transform duration-300 group-hover:translate-x-1">
+              <BadgeCheck className="h-4 w-4 shrink-0 text-[#2F4E37] transition-transform duration-300 group-hover:scale-110" />
               <span>{PROFILE_PARTNER}</span>
             </p>
             <p className="mt-0.5 font-sans text-xs text-[#5C5349]">Waterproof PVC &amp; Hardware</p>
           </div>
         </div>
         <div data-stagger-item className="mt-8 flex flex-wrap gap-4">
-          <Link to="/about" data-magnetic className={`${btnLine} cinema-btn-mag`}>
-            Our Story &amp; Details <ArrowRight className="h-4 w-4" />
+          <Link to="/about" data-magnetic className={`${btnLine} group cinema-btn-mag`}>
+            Our Story &amp; Details{" "}
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
           <a
             href={MAPS_URL}
             target="_blank"
             rel="noreferrer"
             data-magnetic
-            className={`${btnDark} cinema-btn-mag`}
+            className={`${btnDark} group cinema-btn-mag`}
           >
-            Google Maps Directions <ArrowUpRight className="h-4 w-4" />
+            Google Maps Directions{" "}
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
       </div>
@@ -240,7 +249,8 @@ function ServicesSection() {
           <div data-flow-right className="flex flex-wrap gap-3">
             <a
               href={PHONE_HREF}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#CFC6B8] bg-[#FFFFFF] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.18em] text-[#292724] uppercase transition-colors duration-300 hover:border-[#2F4E37] hover:text-[#2F4E37]"
+              data-magnetic
+              className="cinema-btn-mag inline-flex shrink-0 items-center gap-2 rounded-full border border-[#CFC6B8] bg-[#FFFFFF] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.18em] text-[#292724] uppercase hover:border-[#2F4E37] hover:text-[#2F4E37]"
             >
               <Phone className="h-4 w-4 text-[#3A5A40]" />
               <span>Call Now</span>
@@ -249,7 +259,8 @@ function ServicesSection() {
               href={whatsappLink("Furniture & Fabrication Services")}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#2F4E37] bg-[#2F4E37] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase transition-colors duration-300 hover:bg-[#233B29]"
+              data-magnetic
+              className="cinema-btn-mag inline-flex shrink-0 items-center gap-2 rounded-full border border-[#2F4E37] bg-[#2F4E37] px-6 py-3.5 font-nav text-xs font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase hover:bg-[#233B29]"
             >
               <span>WhatsApp Enquiry</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -258,50 +269,51 @@ function ServicesSection() {
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {SHOWROOM_SERVICES.map((service) => (
-            <Link
-              key={service.id}
-              id={service.id}
-              to={service.targetTo}
-              hash={service.targetHash}
-              data-flow-wave
-              className="group flex scroll-mt-24 flex-col overflow-hidden rounded-3xl border border-[#E2DACD] bg-[#FFFFFF] p-4 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3A5A40]/45 hover:shadow-[0_28px_56px_-22px_rgba(47,78,55,0.16)] sm:p-5"
-            >
-              <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#EFE8DC]">
-                <img
-                  src={service.img}
-                  alt={service.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col px-1 pt-5 pb-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center rounded-full bg-[#EDF2ED] px-3 py-1 font-nav text-[10px] font-semibold tracking-[0.18em] text-[#2F4E37] uppercase">
-                    {service.tagline}
-                  </span>
-                  <span className="font-nav text-xs font-semibold tracking-[0.2em] text-[#9A8F82]">
-                    {service.number}
-                  </span>
+          {SHOWROOM_SERVICES.map((service, idx) => (
+            <div key={service.id} data-service-fan={idx % 3} className="h-full">
+              <Link
+                id={service.id}
+                to={service.targetTo}
+                hash={service.targetHash}
+                data-service-tilt
+                className="service-cinema-card group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-3xl border border-[#E2DACD] bg-[#FFFFFF] p-4 shadow-xs sm:p-5"
+              >
+                <div className="service-photo-shell relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EFE8DC]">
+                  <img
+                    src={service.img}
+                    alt={service.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08]"
+                  />
                 </div>
 
-                <h3 className="mt-3 font-display text-2xl leading-snug text-[#292724] transition-colors duration-300 group-hover:text-[#2F4E37]">
-                  {service.name}
-                </h3>
+                <div className="flex flex-1 flex-col px-1 pt-5 pb-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded-full bg-[#EDF2ED] px-3 py-1 font-nav text-[10px] font-semibold tracking-[0.18em] text-[#2F4E37] uppercase transition-colors duration-300 group-hover:bg-[#2F4E37] group-hover:text-[#F7F4EF]">
+                      {service.tagline}
+                    </span>
+                    <span className="font-nav text-xs font-semibold tracking-[0.2em] text-[#9A8F82] transition-colors duration-300 group-hover:text-[#96734A]">
+                      {service.number}
+                    </span>
+                  </div>
 
-                <p className="mt-2.5 flex-1 font-nav text-sm leading-relaxed text-[#5C5349]">
-                  {service.desc}
-                </p>
+                  <h3 className="mt-3 font-display text-2xl leading-snug text-[#292724] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#2F4E37]">
+                    {service.name}
+                  </h3>
 
-                <div className="mt-5 border-t border-[#EEE8DD] pt-4">
-                  <span className="inline-flex w-full items-center justify-between gap-2 rounded-full bg-[#2F4E37] px-5 py-3 font-nav text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors duration-300 group-hover:bg-[#233B29]">
-                    <span>Explore Service</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
+                  <p className="mt-2.5 flex-1 font-nav text-sm leading-relaxed text-[#5C5349]">
+                    {service.desc}
+                  </p>
+
+                  <div className="mt-5 border-t border-[#EEE8DD] pt-4">
+                    <span className="service-cta-shimmer relative inline-flex w-full items-center justify-between gap-2 overflow-hidden rounded-full bg-[#2F4E37] px-5 py-3 font-nav text-xs font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase transition-colors duration-300 group-hover:bg-[#233B29]">
+                      <span className="relative z-10">Explore Service</span>
+                      <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                    </span>
+                  </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </div>
           ))}
         </div>
       </div>
@@ -342,36 +354,42 @@ function CollectionsSection() {
 
         <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((c, idx) => (
-            <Link
-              key={c.slug}
-              to="/collections/$category"
-              params={{ category: c.slug }}
-              data-flow-wave
-              className={`group block overflow-hidden rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-3.5 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#3A5A40]/55 hover:shadow-[0_28px_56px_-24px_rgba(47,78,55,0.16)] ${
-                idx % 3 === 1 ? "lg:mt-8" : ""
-              }`}
-            >
-              <div data-zoom className="aspect-[4/3] overflow-hidden rounded-xl bg-[#EAE2D6]">
-                <img
-                  src={c.bannerImg}
-                  alt={c.bannerAlt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
-                />
-              </div>
-              <div className="px-1.5 pt-5 pb-2">
-                <p className="font-nav text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase">
-                  {c.number} • {c.subtitle}
-                </p>
-                <div className="mt-1.5 flex items-center justify-between gap-4">
-                  <h3 className="font-display text-2xl sm:text-3xl">{c.name}</h3>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[#2F4E37] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <div key={c.slug} data-service-fan={idx % 3} className={idx === 1 ? "lg:mt-8" : ""}>
+              <Link
+                to="/collections/$category"
+                params={{ category: c.slug }}
+                data-service-tilt
+                className="service-cinema-card group flex h-full flex-col overflow-hidden rounded-2xl border border-[#DFD6C7] bg-[#FFFFFF] p-3.5 shadow-xs"
+              >
+                <div
+                  data-zoom
+                  className="service-photo-shell relative aspect-[4/3] overflow-hidden rounded-xl bg-[#EAE2D6]"
+                >
+                  <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
+                    <img
+                      src={c.bannerImg}
+                      alt={c.bannerAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                 </div>
-                <p className="mt-2 line-clamp-2 font-sans text-sm text-[#5C5349]">
-                  {c.description}
-                </p>
-              </div>
-            </Link>
+                <div className="px-1.5 pt-5 pb-2">
+                  <p className="font-nav text-[11px] font-semibold tracking-[0.2em] text-[#2F4E37] uppercase transition-colors duration-300 group-hover:text-[#96734A]">
+                    {c.number} • {c.subtitle}
+                  </p>
+                  <div className="mt-1.5 flex items-center justify-between gap-4">
+                    <h3 className="font-display text-2xl transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#2F4E37] sm:text-3xl">
+                      {c.name}
+                    </h3>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#2F4E37] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#96734A]" />
+                  </div>
+                  <p className="mt-2 line-clamp-2 font-sans text-sm text-[#5C5349]">
+                    {c.description}
+                  </p>
+                </div>
+              </Link>
+            </div>
           ))}
         </div>
       </div>
@@ -424,7 +442,11 @@ function FeaturedSection() {
       <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map((product, i) => (
           <div key={product.slug} data-cinema-depth-col className={i % 3 === 1 ? "lg:mt-10" : ""}>
-            <ProductCard product={product} />
+            <div data-service-fan={i % 3} className="h-full">
+              <div data-service-tilt className="h-full">
+                <ProductCard product={product} className="h-full" />
+              </div>
+            </div>
           </div>
         ))}
       </div>
@@ -468,7 +490,7 @@ function CraftsmanshipSection() {
               <div
                 key={item.label}
                 data-stagger-item
-                className="rounded-2xl border border-[#49423B] bg-[#332E29] p-5 transition-colors duration-300 hover:border-[#C9A46C]/50"
+                className="craft-cinema-card rounded-2xl border border-[#49423B] bg-[#332E29] p-5"
               >
                 <p className="font-display text-xl text-[#F7F4EF]">{item.label}</p>
                 <p className="mt-2 font-sans text-sm text-[#D8C7B1]">{item.desc}</p>
@@ -480,24 +502,24 @@ function CraftsmanshipSection() {
         <div className="grid grid-cols-2 gap-5 lg:col-span-6">
           <div
             data-curtain-right
-            className="flow-sheen aspect-[3/4] overflow-hidden rounded-2xl shadow-xl"
+            className="flow-sheen group aspect-[3/4] overflow-hidden rounded-2xl shadow-xl ring-1 ring-[#C9A46C]/20 transition-all duration-500 hover:shadow-[0_32px_68px_-20px_rgba(0,0,0,0.65)] hover:ring-[#C9A46C]/65"
           >
             <img
               src="/images/craft.webp"
               alt="Craftsman hand-sanding solid wood chair joinery"
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
             />
           </div>
           <div
             data-curtain-right
-            className="flow-sheen mt-10 aspect-[3/4] overflow-hidden rounded-2xl shadow-xl"
+            className="flow-sheen group mt-10 aspect-[3/4] overflow-hidden rounded-2xl shadow-xl ring-1 ring-[#C9A46C]/20 transition-all duration-500 hover:shadow-[0_32px_68px_-20px_rgba(0,0,0,0.65)] hover:ring-[#C9A46C]/65"
           >
             <img
               src="/images/col-dining-chair.jpg"
               alt="Finished sculpted walnut dining chairs"
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
             />
           </div>
         </div>
@@ -550,17 +572,19 @@ function InteriorGallerySection() {
               params={{ category: g.cat }}
               data-flow-left={idx === 0 ? "" : undefined}
               data-flow-right={idx === 1 ? "" : undefined}
-              className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE2D6] shadow-sm transition-shadow duration-500 hover:shadow-[0_24px_56px_-22px_rgba(43,28,20,0.28)]"
+              className="gallery-cinema-tile group relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE2D6] shadow-sm ring-1 ring-transparent"
             >
               <img
                 src={g.img}
                 alt={g.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#292724]/80 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#292724]/82 via-[#292724]/15 to-transparent transition-opacity duration-500 group-hover:from-[#292724]/90" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-[#F7F4EF]">
-                <h3 className="font-display text-2xl sm:text-3xl">{g.title}</h3>
+                <h3 className="font-display text-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 sm:text-3xl">
+                  {g.title}
+                </h3>
                 <ArrowUpRight className="h-5 w-5 text-[#C5A46D] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </div>
             </Link>
@@ -574,17 +598,19 @@ function InteriorGallerySection() {
               params={{ category: g.cat }}
               data-flow-left={idx === 0 ? "" : undefined}
               data-flow-right={idx === 1 ? "" : undefined}
-              className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE2D6] shadow-sm transition-shadow duration-500 hover:shadow-[0_24px_56px_-22px_rgba(43,28,20,0.28)]"
+              className="gallery-cinema-tile group relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE2D6] shadow-sm ring-1 ring-transparent"
             >
               <img
                 src={g.img}
                 alt={g.title}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#292724]/80 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#292724]/82 via-[#292724]/15 to-transparent transition-opacity duration-500 group-hover:from-[#292724]/90" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-[#F7F4EF]">
-                <h3 className="font-display text-2xl sm:text-3xl">{g.title}</h3>
+                <h3 className="font-display text-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 sm:text-3xl">
+                  {g.title}
+                </h3>
                 <ArrowUpRight className="h-5 w-5 text-[#C5A46D] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </div>
             </Link>
@@ -636,13 +662,15 @@ function WhyChooseUsSection() {
           <div
             key={r.title}
             data-flow-wave
-            className="group border-[#DFD6C7] px-6 py-12 transition-colors duration-500 hover:bg-[#FFFFFF] md:border-r last:border-r-0"
+            className="pillar-cinema-card group border-[#DFD6C7] px-6 py-12 md:border-r last:border-r-0"
           >
             <r.icon
               strokeWidth={1.25}
-              className="h-9 w-9 text-[#2F4E37] transition-transform duration-500 group-hover:-translate-y-1"
+              className="h-9 w-9 text-[#2F4E37] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-110 group-hover:text-[#96734A]"
             />
-            <h3 className="mt-7 font-display text-2xl">{r.title}</h3>
+            <h3 className="mt-7 font-display text-2xl transition-transform duration-300 group-hover:translate-x-1">
+              {r.title}
+            </h3>
             <p className="mt-3 font-sans text-sm leading-relaxed text-[#5C5349]">{r.text}</p>
           </div>
         ))}
@@ -692,7 +720,12 @@ function FaqSection() {
       </div>
       <Accordion type="single" collapsible className="lg:col-span-8">
         {faqs.map((f, i) => (
-          <AccordionItem key={f.q} value={`f${i}`} data-stagger-item>
+          <AccordionItem
+            key={f.q}
+            value={`f${i}`}
+            data-stagger-item
+            className="faq-cinema-row px-3"
+          >
             <AccordionTrigger className="py-6 text-left font-display text-xl font-normal hover:no-underline sm:text-2xl">
               {f.q}
             </AccordionTrigger>
@@ -805,7 +838,7 @@ function HomeContactSection() {
           onSubmit={handleSubmit}
           noValidate
           data-flow-right
-          className="space-y-6 rounded-3xl border border-[#DFD6C7] bg-[#FFFFFF] p-8 shadow-[0_28px_60px_-28px_rgba(41,39,36,0.14)] sm:p-10 lg:col-span-7"
+          className="about-info-card space-y-6 rounded-3xl border border-[#DFD6C7] bg-[#FFFFFF] p-8 shadow-[0_28px_60px_-28px_rgba(41,39,36,0.16)] sm:p-10 lg:col-span-7"
         >
           <div className="grid gap-6 sm:grid-cols-2">
             <label className="block font-nav text-xs font-semibold tracking-[0.18em] text-[#2F4E37] uppercase">
@@ -852,10 +885,11 @@ function HomeContactSection() {
           </label>
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#2F4E37] py-4 font-nav text-xs font-semibold tracking-[0.22em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#233B29]"
+            data-magnetic
+            className="service-cta-shimmer cinema-btn-mag group relative inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-[#2F4E37] py-4 font-nav text-xs font-semibold tracking-[0.22em] text-[#FFFFFF] uppercase hover:bg-[#233B29]"
           >
-            <span>Send Enquiry</span>
-            <ArrowRight className="h-4 w-4" />
+            <span className="relative z-10">Send Enquiry</span>
+            <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
           </button>
         </form>
       </div>
