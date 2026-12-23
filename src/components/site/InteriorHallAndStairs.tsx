@@ -895,7 +895,7 @@ export function InteriorHallDecor({
           />
         </mesh>
       ))}
-      <pointLight position={[5.15, 2.0, -12.5]} intensity={1.8} color="#FFDBA0" distance={6.5} />
+      {/* Consolidated warm TV & hall fill handled by the single living-room pointLight for fast GPU shading */}
 
       {/* ================= BACK WALL FLANKING STAIRCASE: VEINED TRAVERTINE BAYS + WELCOME & OFFICIAL BRAND BOARDS ================= */}
       {/* Honed veined travertine stone feature backing behind BOTH rear brand posters */}
@@ -913,7 +913,6 @@ export function InteriorHallDecor({
               clearcoatRoughness={0.35}
             />
           </mesh>
-          <pointLight position={[bx, 3.65, -14.7]} intensity={1.7} color="#FFDFAA" distance={5.8} />
         </group>
       ))}
 
@@ -953,7 +952,9 @@ export function InteriorHallDecor({
           />
         </mesh>
       ))}
-      <pointLight position={[0, 3.85, -10.5]} intensity={2.0} color="#FFE4B5" distance={10} />
+      {castShadow && (
+        <pointLight position={[0, 3.85, -11.5]} intensity={2.6} color="#FFE4B5" distance={12} />
+      )}
     </group>
   );
 }
@@ -1089,7 +1090,9 @@ export function DesignerStaircase({
           />
         </mesh>
       ))}
-      <pointLight position={[0, 3.8, -19.2]} intensity={1.8} color="#FFE0A6" distance={8} />
+      {castShadow && (
+        <pointLight position={[0, 3.8, -19.2]} intensity={2.0} color="#FFE0A6" distance={9} />
+      )}
       {/* Ascending brushed-brass wall sconces guiding visitors upstairs */}
       {[
         { z: -17.2, y: 2.35 },
@@ -1266,7 +1269,9 @@ export function UpperSuiteFeatureWall({
       {/* Warm Architectural Sconces + Real Soft Golden Wall-Wash Light Pools */}
       <InteriorWallSconce position={[-1.95, 2.75, -39.49]} />
       <InteriorWallSconce position={[1.95, 2.75, -39.49]} />
-      <pointLight position={[0, 3.65, -38.45]} intensity={2.2} color="#FFE0A6" distance={6.5} />
+      {castShadow && (
+        <pointLight position={[0, 3.65, -38.45]} intensity={2.6} color="#FFE0A6" distance={8.5} />
+      )}
 
       {/* Left & Right Real Walnut-Grain Fluted Louver Wings with Travertine Display Niches */}
       {[-4.15, 4.15].map((wx) => (
@@ -1348,12 +1353,6 @@ export function UpperSuiteFeatureWall({
                 toneMapped={false}
               />
             </mesh>
-            <pointLight
-              position={[0, 0.45, 0.28]}
-              intensity={0.95}
-              color="#FFDBA0"
-              distance={2.6}
-            />
             {/* Upper Shelf: Ceramic vase with real alpha-cutout olive sprig + brass sculpture */}
             <mesh position={[-0.3, 0.14, 0.12]} castShadow={castShadow}>
               <cylinderGeometry args={[0.055, 0.088, 0.28, 22]} />
@@ -1553,7 +1552,6 @@ export function BrassFloorLamp({
         <torusGeometry args={[0.246, 0.008, 10, 28]} />
         <meshStandardMaterial color={INT.brass} metalness={0.92} roughness={0.18} />
       </mesh>
-      <pointLight position={[0, 1.36, 0]} intensity={0.85} color="#FFD696" distance={3.8} />
       {/* Brass top finial */}
       <mesh position={[0, 1.75, 0]}>
         <sphereGeometry args={[0.024, 12, 12]} />

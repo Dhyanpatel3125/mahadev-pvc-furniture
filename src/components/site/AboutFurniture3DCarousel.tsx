@@ -15,7 +15,7 @@ import {
 } from "react";
 import * as THREE from "three";
 import { getRealisticPBRTextures, type RealisticPBRSet } from "./pbrMaterialTextures";
-import { checkWebGLSupport } from "./webglQuality";
+import { checkWebGLSupport, detectInitialQuality, QUALITY_PRESETS } from "./webglQuality";
 
 type CarouselItem =
   | {
@@ -1188,11 +1188,14 @@ function ShowcaseStage({
       </group>
 
       <ContactShadows
+        key={activeItem.id}
         position={[0, -0.635, 0]}
         opacity={0.48}
         scale={4.8}
-        blur={2.3}
+        blur={2.2}
         far={2.6}
+        resolution={256}
+        frames={1}
         color="#2B1C14"
       />
     </>
@@ -1208,8 +1211,11 @@ export default function AboutFurniture3DCarousel() {
   const dragSpinRef = useRef(0);
   const draggingRef = useRef<{ active: boolean; lastX: number }>({ active: false, lastX: 0 });
   const reduceMotion = useReducedMotion();
+  const initialPreset = useMemo(() => QUALITY_PRESETS[detectInitialQuality()], []);
 
-  const [inView, setInView] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [tabVisible, setTabVisible] = useState(true);
   const [webglOk, setWebglOk] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
@@ -1221,30 +1227,38 @@ export default function AboutFurniture3DCarousel() {
 
   useEffect(() => {
     const node = containerRef.current;
+    const onVis = () => setTabVisible(document.visibilityState === "visible");
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+
     if (!node || typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return;
+      setHasEntered(true);
+      setIsVisible(true);
+      return () => document.removeEventListener("visibilitychange", onVis);
     }
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (entry?.isIntersecting) {
-          setInView(true);
-        }
+        if (!entry) return;
+        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) setHasEntered(true);
       },
-      { rootMargin: "280px 0px" },
+      { rootMargin: "260px 0px" },
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
-    if (!inView || !webglOk) return;
+    if (!hasEntered || !webglOk) return;
     const nextItem = SHOWCASE_ITEMS[(activeIndex + 1) % SHOWCASE_ITEMS.length];
     if (nextItem?.kind === "gltf") {
       useGLTF.preload(nextItem.url);
     }
-  }, [activeIndex, inView, webglOk]);
+  }, [activeIndex, hasEntered, webglOk]);
 
   const handleNext = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % SHOWCASE_ITEMS.length);
@@ -1269,7 +1283,8 @@ export default function AboutFurniture3DCarousel() {
   };
 
   const activeItem = SHOWCASE_ITEMS[activeIndex] ?? SHOWCASE_ITEMS[0]!;
-  const showCanvas = inView && webglOk && !reduceMotion;
+  const showCanvas = hasEntered && webglOk && !reduceMotion;
+  const loopActive = showCanvas && isVisible && tabVisible;
 
   return (
     <div
@@ -1295,11 +1310,12 @@ export default function AboutFurniture3DCarousel() {
         <CanvasErrorBoundary onError={() => setWebglOk(false)}>
           <div className="absolute inset-0">
             <Canvas
-              shadows
-              dpr={[1, 1.5]}
+              frameloop={loopActive ? "always" : "never"}
+              shadows={initialPreset.shadows}
+              dpr={[1, initialPreset.maxDpr]}
               camera={{ position: [0, 0.72, 4.15], fov: 35, near: 0.1, far: 40 }}
               gl={{
-                antialias: true,
+                antialias: initialPreset.antialias,
                 powerPreference: "high-performance",
                 toneMapping: THREE.ACESFilmicToneMapping,
                 toneMappingExposure: 1.04,

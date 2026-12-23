@@ -2246,58 +2246,91 @@ export default function Showroom3DScene(props: Showroom3DSceneProps) {
   const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
   const initialTier = useMemo(() => detectInitialQuality(), []);
   const initialPreset = QUALITY_PRESETS[initialTier];
+  const hostRef = useRef<HTMLDivElement>(null);
   const onContextLostRef = useRef(props.onContextLost);
   const onContextRestoredRef = useRef(props.onContextRestored);
+  const [inView, setInView] = useState(true);
+  const [tabVisible, setTabVisible] = useState(true);
 
   useEffect(() => {
     onContextLostRef.current = props.onContextLost;
     onContextRestoredRef.current = props.onContextRestored;
   }, [props.onContextLost, props.onContextRestored]);
 
+  // Pause WebGL render loop automatically when scrolled past the 3D hero or tab is hidden
+  useEffect(() => {
+    const node = hostRef.current;
+    const onVis = () => setTabVisible(document.visibilityState === "visible");
+    onVis();
+    document.addEventListener("visibilitychange", onVis);
+
+    let observer: IntersectionObserver | null = null;
+    if (node && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) setInView(entry.isIntersecting);
+        },
+        { rootMargin: "160px 0px" },
+      );
+      observer.observe(node);
+    }
+
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      observer?.disconnect();
+    };
+  }, []);
+
+  const loopActive = inView && tabVisible;
+
   return (
-    <Canvas
-      shadows={initialPreset.shadows ? { type: THREE.PCFShadowMap } : false}
-      dpr={[1, initialPreset.maxDpr]}
-      camera={{
-        fov: isMobile ? 75 : 55,
-        position: [0, 3.05, isMobile ? 40.5 : 29.5],
-        near: 0.1,
-        far: 240,
-      }}
-      gl={{
-        antialias: initialPreset.antialias,
-        powerPreference: isMobile ? "default" : "high-performance",
-        toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.05,
-      }}
-      style={{ touchAction: "pan-y" }}
-      onCreated={({ gl }) => {
-        gl.domElement.style.touchAction = "pan-y";
-        gl.domElement.addEventListener(
-          "webglcontextlost",
-          (e) => {
-            e.preventDefault();
-            onContextLostRef.current?.();
-          },
-          false,
-        );
-        gl.domElement.addEventListener(
-          "webglcontextrestored",
-          () => {
-            onContextRestoredRef.current?.();
-          },
-          false,
-        );
-      }}
-      onPointerMissed={() => props.onSelectHotspot(null)}
-      className="h-full w-full"
-    >
-      <ShowroomWorld
-        {...props}
-        initialTier={initialTier}
-        initialTexSize={initialPreset.textureSize}
-        isMobile={isMobile}
-      />
-    </Canvas>
+    <div ref={hostRef} className="h-full w-full">
+      <Canvas
+        frameloop={loopActive ? "always" : "never"}
+        shadows={initialPreset.shadows ? { type: THREE.PCFShadowMap } : false}
+        dpr={[1, initialPreset.maxDpr]}
+        camera={{
+          fov: isMobile ? 75 : 55,
+          position: [0, 3.05, isMobile ? 40.5 : 29.5],
+          near: 0.1,
+          far: 240,
+        }}
+        gl={{
+          antialias: initialPreset.antialias,
+          powerPreference: isMobile ? "default" : "high-performance",
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.05,
+        }}
+        style={{ touchAction: "pan-y" }}
+        onCreated={({ gl }) => {
+          gl.domElement.style.touchAction = "pan-y";
+          gl.domElement.addEventListener(
+            "webglcontextlost",
+            (e) => {
+              e.preventDefault();
+              onContextLostRef.current?.();
+            },
+            false,
+          );
+          gl.domElement.addEventListener(
+            "webglcontextrestored",
+            () => {
+              onContextRestoredRef.current?.();
+            },
+            false,
+          );
+        }}
+        onPointerMissed={() => props.onSelectHotspot(null)}
+        className="h-full w-full"
+      >
+        <ShowroomWorld
+          {...props}
+          initialTier={initialTier}
+          initialTexSize={initialPreset.textureSize}
+          isMobile={isMobile}
+        />
+      </Canvas>
+    </div>
   );
 }

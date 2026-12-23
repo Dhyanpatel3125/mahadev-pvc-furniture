@@ -29,11 +29,19 @@ function ShowroomSideFlowRail({
 }) {
   const [visible, setVisible] = useState(false);
   const [activeId, setActiveId] = useState<string>("about");
-  const [progress, setProgress] = useState(0);
+  const topBarRef = useRef<HTMLDivElement>(null);
+  const railBarRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef(0);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     let rafId: number | null = null;
+    const applyProgress = (p: number) => {
+      progressRef.current = p;
+      if (topBarRef.current) topBarRef.current.style.transform = `scaleX(${p})`;
+      if (railBarRef.current) railBarRef.current.style.transform = `scaleY(${p})`;
+    };
+
     const update = () => {
       rafId = null;
       const el = containerRef.current;
@@ -41,12 +49,12 @@ function ShowroomSideFlowRail({
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 900;
       const entered = rect.top < vh * 0.65;
-      setVisible(entered);
+      setVisible((prev) => (prev === entered ? prev : entered));
 
       if (!entered) return;
       const total = Math.max(1, el.offsetHeight - vh * 0.7);
       const passed = Math.max(0, Math.min(total, vh * 0.35 - rect.top));
-      setProgress(passed / total);
+      applyProgress(passed / total);
 
       let current: string = FLOW_CHAPTERS[0].id;
       for (const ch of FLOW_CHAPTERS) {
@@ -56,7 +64,7 @@ function ShowroomSideFlowRail({
           current = ch.id;
         }
       }
-      setActiveId(current);
+      setActiveId((prev) => (prev === current ? prev : current));
     };
 
     const onScroll = () => {
@@ -84,7 +92,7 @@ function ShowroomSideFlowRail({
     <AnimatePresence>
       {visible && (
         <>
-          {/* Minimal post-3D scroll progress filament along the viewport top */}
+          {/* Minimal post-3D scroll progress filament along the viewport top (GPU ref, 0 React re-renders) */}
           <motion.div
             key="cinema-progress-top"
             aria-hidden="true"
@@ -95,8 +103,9 @@ function ShowroomSideFlowRail({
             className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent"
           >
             <div
+              ref={topBarRef}
               style={{
-                transform: `scaleX(${progress})`,
+                transform: `scaleX(${progressRef.current})`,
                 transformOrigin: "left center",
               }}
               className="h-full w-full bg-gradient-to-r from-[#2F4E37] via-[#C9A46C] to-[#A94B25]"
@@ -118,9 +127,13 @@ function ShowroomSideFlowRail({
                 aria-hidden="true"
                 className="pointer-events-none absolute top-2 bottom-2 left-1/2 w-[1.5px] -translate-x-1/2 bg-[#2B1C14]/12"
               />
-              <motion.div
+              <div
+                ref={railBarRef}
                 aria-hidden="true"
-                style={{ scaleY: progress, transformOrigin: "top center" }}
+                style={{
+                  transform: `scaleY(${progressRef.current})`,
+                  transformOrigin: "top center",
+                }}
                 className="pointer-events-none absolute top-2 bottom-2 left-1/2 w-[1.5px] -translate-x-1/2 bg-gradient-to-b from-[#2F4E37] via-[#C9A46C] to-[#A94B25]"
               />
 
