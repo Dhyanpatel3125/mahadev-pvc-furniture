@@ -330,6 +330,7 @@ export function ShowroomTvAd({
 
   useEffect(() => {
     let active = true;
+    const photos = photosRef.current;
 
     void loadSharedMahadevLogo().then((img) => {
       if (active && img) logoRef.current = img;
@@ -343,7 +344,7 @@ export function ShowroomTvAd({
       img.crossOrigin = "anonymous";
       img.onload = () => {
         if (!active) return;
-        photosRef.current.set(src, img);
+        photos.set(src, img);
       };
       img.src = src;
       loadedImages.push(img);
@@ -354,15 +355,20 @@ export function ShowroomTvAd({
       loadedImages.forEach((im) => {
         im.onload = null;
       });
-      photosRef.current.clear();
+      photos.clear();
       tvTexture.dispose();
     };
   }, [tvTexture]);
 
-  useFrame((_, rawDelta) => {
+  useFrame(({ camera }, rawDelta) => {
     const delta = Math.min(rawDelta, 0.08);
     elapsedRef.current += delta;
     const elapsed = elapsedRef.current;
+
+    // Skip expensive CanvasTexture redraws when camera is far from the living-room TV
+    const dz = camera.position.z - -12.5;
+    const dx = camera.position.x - 5.68;
+    if (dx * dx + dz * dz > 28 * 28) return;
 
     // Update OLED commercial canvas smoothly at ~18 fps for crisp motion with low CPU cost
     if (elapsed - lastDrawRef.current < 0.055) return;

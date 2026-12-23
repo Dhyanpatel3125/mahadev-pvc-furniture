@@ -1261,10 +1261,12 @@ export default function AboutFurniture3DCarousel() {
   }, [activeIndex, hasEntered, webglOk]);
 
   const handleNext = useCallback(() => {
+    dragSpinRef.current = 0;
     setActiveIndex((prev) => (prev + 1) % SHOWCASE_ITEMS.length);
   }, []);
 
   const handlePrev = useCallback(() => {
+    dragSpinRef.current = 0;
     setActiveIndex((prev) => (prev - 1 + SHOWCASE_ITEMS.length) % SHOWCASE_ITEMS.length);
   }, []);
 

@@ -20,7 +20,7 @@ const navLinks: readonly NavItem[] = [
 
 export function Navbar({ overHero = false }: { overHero?: boolean }) {
   const [past3DModel, setPast3DModel] = useState(!overHero);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
@@ -29,29 +29,53 @@ export function Navbar({ overHero = false }: { overHero?: boolean }) {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    let rafId: number | null = null;
+    let cachedMaxScroll = 1;
+
+    const recalcBounds = () => {
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+
     const updateScroll = () => {
+      rafId = null;
       const y = window.scrollY;
       if (overHero) {
         const heroEl = document.querySelector<HTMLElement>(".homepage-hero");
         if (heroEl) {
           // GSAP ScrollTrigger wraps pinned sections inside .pin-spacer; check its bottom for exact 3D exit
           const boundary = heroEl.closest<HTMLElement>(".pin-spacer") ?? heroEl;
-          setPast3DModel(boundary.getBoundingClientRect().bottom <= 100);
+          const passed = boundary.getBoundingClientRect().bottom <= 100;
+          setPast3DModel((prev) => (prev === passed ? prev : passed));
         } else {
-          setPast3DModel(y > window.innerHeight * 0.85);
+          const passed = y > window.innerHeight * 0.85;
+          setPast3DModel((prev) => (prev === passed ? prev : passed));
         }
       } else {
-        setPast3DModel(true);
+        setPast3DModel((prev) => (prev ? prev : true));
       }
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+      if (progressBarRef.current) {
+        const p = Math.min(1, Math.max(0, y / cachedMaxScroll));
+        progressBarRef.current.style.transform = `scaleX(${p})`;
+      }
     };
+
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateScroll);
+    };
+    const onResize = () => {
+      recalcBounds();
+      onScroll();
+    };
+
+    recalcBounds();
     updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     return () => {
-      window.removeEventListener("scroll", updateScroll);
-      window.removeEventListener("resize", updateScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, [overHero]);
 
@@ -347,8 +371,9 @@ export function Navbar({ overHero = false }: { overHero?: boolean }) {
             className="pointer-events-none absolute right-5 bottom-0 left-5 h-[1.5px] overflow-hidden rounded-full bg-[#2B1C14]/8"
           >
             <div
-              style={{ transform: `scaleX(${scrollProgress})` }}
-              className="h-full w-full origin-left bg-gradient-to-r from-[#1F422D] via-[#C9A46C] to-[#1F422D] transition-transform duration-150 ease-out"
+              ref={progressBarRef}
+              style={{ transform: "scaleX(0)" }}
+              className="h-full w-full origin-left bg-gradient-to-r from-[#1F422D] via-[#C9A46C] to-[#1F422D]"
             />
           </div>
         </motion.div>
