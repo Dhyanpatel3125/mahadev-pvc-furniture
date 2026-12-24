@@ -59,14 +59,12 @@ export function useCollectionsMotion(scope: RefObject<HTMLElement | null>) {
         if (rootEl.querySelector("[data-col-hero-text] > *")) {
           gsap.fromTo(
             "[data-col-hero-text] > *",
-            { y: desktop ? 28 : 18, opacity: 0, force3D: true },
+            { y: desktop ? 18 : 10, force3D: true },
             {
               y: 0,
-              opacity: 1,
-              duration: desktop ? 0.95 : 0.72,
-              stagger: 0.1,
+              duration: desktop ? 0.72 : 0.5,
+              stagger: 0.06,
               ease: "expo.out",
-              delay: 0.1,
               clearProps: "transform",
             },
           );
@@ -86,11 +84,20 @@ export function useCollectionsMotion(scope: RefObject<HTMLElement | null>) {
           });
         }
 
-        // Batched wave reveal for smooth GPU card cascades on both phones and laptops
-        const revealItems = gsap.utils.toArray<HTMLElement>("[data-col-reveal]");
-        if (revealItems.length > 0) {
-          gsap.set(revealItems, { y: slideY, scale: 0.972, opacity: 0, force3D: true });
-          ScrollTrigger.batch(revealItems, {
+        // Batched wave reveal for smooth GPU card cascades (never hide above-the-fold LCP content)
+        const vh = window.innerHeight || 900;
+        const allRevealItems = gsap.utils.toArray<HTMLElement>("[data-col-reveal]");
+        const belowFoldItems: HTMLElement[] = [];
+        for (const node of allRevealItems) {
+          if (node.getBoundingClientRect().top < vh * 0.95) {
+            pendingNodes.delete(node);
+          } else {
+            belowFoldItems.push(node);
+          }
+        }
+        if (belowFoldItems.length > 0) {
+          gsap.set(belowFoldItems, { y: slideY, scale: 0.972, opacity: 0, force3D: true });
+          ScrollTrigger.batch(belowFoldItems, {
             start: "top 92%",
             once: true,
             interval: 0.06,
