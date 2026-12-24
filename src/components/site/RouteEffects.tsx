@@ -1,6 +1,6 @@
 import { useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 /**
  * Global navigation progress bar (Forest Green -> Champagne Gold -> Soft Saffron)
@@ -45,13 +45,18 @@ export function RouteEffects() {
 export function PageFlowWrapper({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const reduceMotion = useReducedMotion();
+  const hasMountedRef = useRef(false);
+
+  useEffect(() => {
+    hasMountedRef.current = true;
+  }, []);
 
   return (
     <motion.div
       key={pathname}
-      initial={reduceMotion ? false : { opacity: 0.01 }}
+      initial={reduceMotion || !hasMountedRef.current ? false : { opacity: 0.25 }}
       animate={{ opacity: 1 }}
-      transition={reduceMotion ? { duration: 0 } : { duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
       className="min-h-screen"
     >
       {children}

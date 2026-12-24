@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef } from "react";
 import { CategoryRail } from "@/components/collections/CategoryRail";
 import { CollectionSections } from "@/components/collections/CollectionSections";
@@ -30,20 +30,28 @@ export const Route = createFileRoute("/collections/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [
+      {
+        rel: "preload",
+        as: "image",
+        type: "image/webp",
+        href: "/images/col-kitchen.webp",
+        fetchPriority: "high",
+      },
+    ],
   }),
   component: CollectionsPage,
 });
 
 function CollectionsPage() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
   useCollectionsMotion(rootRef);
 
   return (
     <div ref={rootRef} className="min-h-screen overflow-x-clip bg-[#F6F3ED] text-[#351B0B]">
       <Navbar />
       <motion.main
-        initial={reduceMotion ? false : { opacity: 0 }}
+        initial={false}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
       >

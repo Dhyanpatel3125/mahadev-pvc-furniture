@@ -26,7 +26,7 @@ const TV_SLIDES: readonly TvSlide[] = [
   },
   {
     kind: "photo",
-    src: "/images/service-pvc-kitchen-editorial.jpg",
+    src: "/images/service-pvc-kitchen-editorial.webp",
     tag: "01 \u2022 MODULAR KITCHENS",
     title: "PVC Modular Kitchen",
     subtitle: "100% Waterproof & Termite-Proof \u2022 KAKA PVC Profile",
@@ -36,7 +36,7 @@ const TV_SLIDES: readonly TvSlide[] = [
   },
   {
     kind: "photo",
-    src: "/images/service-editorial-cnc.jpg",
+    src: "/images/service-editorial-cnc.webp",
     tag: "02 \u2022 ARCHITECTURAL ART",
     title: "CNC Jali Partitions",
     subtitle: "Precision-Carved Backlit Panels & Dividers",
@@ -46,7 +46,7 @@ const TV_SLIDES: readonly TvSlide[] = [
   },
   {
     kind: "photo",
-    src: "/images/service-editorial-aluminium-door.jpg",
+    src: "/images/service-editorial-aluminium-door.webp",
     tag: "03 \u2022 MODERN OPENINGS",
     title: "Aluminium Doors & Windows",
     subtitle: "Sleek, Rust-Free & Weather-Resistant Craft",
@@ -56,7 +56,7 @@ const TV_SLIDES: readonly TvSlide[] = [
   },
   {
     kind: "photo",
-    src: "/images/service-editorial-pvc.jpg",
+    src: "/images/service-editorial-pvc.webp",
     tag: "04 \u2022 CUSTOM INTERIORS",
     title: "PVC Furniture Solutions",
     subtitle: "Wardrobes, TV Units & Made-to-Measure Storage",
@@ -66,7 +66,7 @@ const TV_SLIDES: readonly TvSlide[] = [
   },
   {
     kind: "photo",
-    src: "/images/service-wooden-kitchen-premium.jpg",
+    src: "/images/service-wooden-kitchen-premium.webp",
     tag: "05 \u2022 BESPOKE WORKMANSHIP",
     title: "Wooden & Fabrication Works",
     subtitle: "Warm Walnut Finishes & Turnkey Interior Fit-Outs",

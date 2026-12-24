@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCollectionsMotion } from "@/components/collections/useCollectionsMotion";
@@ -15,6 +15,15 @@ export const Route = createFileRoute("/gallery")({
       {
         name: "description",
         content: `Browse luxury modular kitchens, PVC furniture, CNC partitions, aluminium doors, dining spaces, and custom interior photography from ${BRAND_NAME}.`,
+      },
+    ],
+    links: [
+      {
+        rel: "preload",
+        as: "image",
+        type: "image/webp",
+        href: "/images/tour-living.webp",
+        fetchPriority: "high",
       },
     ],
   }),
@@ -56,7 +65,7 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
   },
   {
     id: "interior-foyer",
-    src: "/images/col-interior-foyer.jpg",
+    src: "/images/col-interior-foyer.webp",
     title: "Double-Height Staircase & Fluted Wall Panels",
     category: "Home Interiors",
     linkTo: "/collections/home-interiors",
@@ -70,49 +79,49 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
   },
   {
     id: "decor-niche",
-    src: "/images/col-decor-accent.jpg",
+    src: "/images/col-decor-accent.webp",
     title: "Turned Walnut Stools & Ivory Entryway Bench",
     category: "Home Interiors",
     linkTo: "/collections/home-interiors",
   },
   {
     id: "kitchen-modular",
-    src: "/images/col-kitchen.jpg",
+    src: "/images/col-kitchen.webp",
     title: "Fluted Walnut Modular Kitchen & Stone Island",
     category: "Kitchens",
     linkTo: "/collections/kitchen-furniture",
   },
   {
     id: "kitchen-pantry",
-    src: "/images/col-wardrobe-sliding.jpg",
+    src: "/images/col-wardrobe-sliding.webp",
     title: "Flush Timber Tall Storage Cabinetry",
     category: "Kitchens",
     linkTo: "/collections/kitchen-furniture",
   },
   {
     id: "cnc-partition-jaali",
-    src: "/images/service-cnc-partition.png",
+    src: "/images/service-cnc-partition.webp",
     title: "Backlit CNC Jali Partition",
     category: "Doors & Partitions",
     linkTo: "/collections/home-interiors",
   },
   {
     id: "aluminium-glass-door",
-    src: "/images/service-aluminium-door.png",
+    src: "/images/service-aluminium-door.webp",
     title: "Aluminium & Fluted Glass Door",
     category: "Doors & Partitions",
     linkTo: "/collections/home-interiors",
   },
   {
     id: "wooden-flush-door",
-    src: "/images/service-wooden-door.png",
+    src: "/images/service-wooden-door.webp",
     title: "Wooden Panel & Flush Door",
     category: "Doors & Partitions",
     linkTo: "/collections/home-interiors",
   },
   {
     id: "interior-wardrobe",
-    src: "/images/col-wardrobe-dressing.jpg",
+    src: "/images/col-wardrobe-dressing.webp",
     title: "Fluted Walnut Wardrobe & Dressing Console",
     category: "Home Interiors",
     linkTo: "/collections/home-interiors",
@@ -133,7 +142,7 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
   },
   {
     id: "dining-chairs",
-    src: "/images/col-dining-chair.jpg",
+    src: "/images/col-dining-chair.webp",
     title: "Sculpted Walnut Dining Chairs",
     category: "Dining & Tables",
     linkTo: "/collections/chairs",
@@ -154,14 +163,14 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
   },
   {
     id: "office-boardroom",
-    src: "/images/col-conference.jpg",
+    src: "/images/col-conference.webp",
     title: "Boardroom Conference Table & Workstations",
     category: "Office & Craft",
     linkTo: "/collections/office-furniture",
   },
   {
     id: "office-chair",
-    src: "/images/col-office-chair.jpg",
+    src: "/images/col-office-chair.webp",
     title: "Cognac Leather & Walnut Office Chair",
     category: "Office & Craft",
     linkTo: "/collections/chairs",
@@ -184,7 +193,6 @@ const GALLERY_PHOTOS: readonly GalleryPhoto[] = [
 
 function GalleryPage() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
   useCollectionsMotion(rootRef);
 
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>("All");
@@ -225,7 +233,7 @@ function GalleryPage() {
     <div ref={rootRef} className="min-h-screen overflow-x-clip bg-[#F6F3ED] text-[#25221E]">
       <Navbar />
       <motion.main
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
       >
@@ -288,7 +296,9 @@ function GalleryPage() {
                   <img
                     src={photo.src}
                     alt={photo.title}
-                    loading="lazy"
+                    loading={index < 2 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                    decoding={index === 0 ? "sync" : "async"}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
                   <span className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#2F4E37]/90 px-3.5 py-1.5 font-nav text-[10px] font-semibold tracking-[0.18em] text-[#FFFFFF] uppercase opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">

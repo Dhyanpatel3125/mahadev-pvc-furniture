@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -37,6 +37,15 @@ export const Route = createFileRoute("/contact")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [
+      {
+        rel: "preload",
+        as: "image",
+        type: "image/webp",
+        href: "/images/tour-exterior.webp",
+        fetchPriority: "high",
+      },
+    ],
   }),
   component: Contact,
 });
@@ -53,7 +62,6 @@ const schema = z.object({
 
 function Contact() {
   const { product } = Route.useSearch();
-  const reduceMotion = useReducedMotion();
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const input =
@@ -81,7 +89,7 @@ function Contact() {
     <div className="min-h-screen overflow-x-clip bg-[#F6F3ED] text-[#25221E]">
       <Navbar />
       <motion.main
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
         className="mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-32 sm:pb-16 lg:pt-40 lg:pb-28"
@@ -154,7 +162,9 @@ function Contact() {
                 <img
                   src="/images/tour-exterior.webp"
                   alt={`${BRAND_NAME} workshop exterior in Manjalpur, Vadodara`}
-                  loading="lazy"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
                   className="h-full w-full object-cover"
                 />
               </div>

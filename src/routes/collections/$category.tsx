@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { HorizontalGallery } from "@/components/collections/HorizontalGallery";
@@ -27,6 +27,19 @@ export const Route = createFileRoute("/collections/$category")({
             "Explore luxury handcrafted furniture collections at MAHADEV P.V.C. FURNITURE in Manjalpur, Vadodara.",
         },
       ],
+      ...(cat
+        ? {
+            links: [
+              {
+                rel: "preload",
+                as: "image",
+                type: "image/webp",
+                href: cat.bannerImg,
+                fetchPriority: "high" as const,
+              },
+            ],
+          }
+        : {}),
     };
   },
   component: CategoryDetailPage,
@@ -36,7 +49,6 @@ function CategoryDetailPage() {
   const { category: slug } = Route.useParams();
   const category = getCategoryBySlug(slug);
   const rootRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
   useCollectionsMotion(rootRef);
 
   if (!category) {
@@ -69,7 +81,7 @@ function CategoryDetailPage() {
     <div ref={rootRef} className="min-h-screen overflow-x-clip bg-[#F6F3ED] text-[#25221E]">
       <Navbar overHero />
       <motion.main
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
       >
@@ -83,6 +95,9 @@ function CategoryDetailPage() {
               data-col-hero-img
               src={category.bannerImg}
               alt={category.bannerAlt}
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
               className="h-full w-full object-cover"
             />
           </div>

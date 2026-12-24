@@ -6,16 +6,16 @@ import { HorizontalGallery } from "./HorizontalGallery";
 import { ProductCard } from "./ProductCard";
 
 const SAFE_EDITORIAL_IMAGE_MAP: Record<string, { img: string; alt?: string }> = {
-  "/images/col-coffee-table.jpg": {
+  "/images/col-coffee-table.webp": {
     img: "/images/diningtable.webp",
     alt: "Solid wood centerpiece dining and living table crafted in warm natural finish",
   },
-  "/images/col-travertine-table.jpg": {
+  "/images/col-travertine-table.webp": {
     img: "/images/tour-living.webp",
     alt: "Solid walnut center table framed by sculptural curved timber armchairs",
   },
-  "/images/col-interior-foyer.jpg": {
-    img: "/images/service-editorial-pvc.jpg",
+  "/images/col-interior-foyer.webp": {
+    img: "/images/service-editorial-pvc.webp",
     alt: "Bespoke fluted walnut and matte cream modular wall cabinetry with warm lighting",
   },
 };

@@ -64,6 +64,18 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [
+      {
+        rel: "preload",
+        as: "image",
+        type: "image/webp",
+        href: "/images/mahadev_pvc_furniture_logo_splash.webp",
+        imageSrcSet:
+          "/images/mahadev_pvc_furniture_logo_splash-sm.webp 420w, /images/mahadev_pvc_furniture_logo_splash.webp 640w",
+        imageSizes: "(max-width: 639px) 200px, (max-width: 1023px) 300px, 325px",
+        fetchPriority: "high",
+      },
+    ],
   }),
   component: Index,
 });
@@ -143,7 +155,7 @@ function AboutSection() {
             fallback={
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-[#EDE4DB]">
                 <img
-                  src="/images/about-showroom-luxury.jpg"
+                  src="/images/about-showroom-luxury.webp"
                   alt={`${BRAND_NAME} luxury modular kitchen, aluminium partition, and CNC jali showroom in Manjalpur, Vadodara`}
                   loading="lazy"
                   className="h-full w-full object-cover"
@@ -522,7 +534,7 @@ function CraftsmanshipSection() {
             className="flow-sheen group mt-5 aspect-[3/4] overflow-hidden rounded-2xl shadow-xl ring-1 ring-[#C9A46C]/20 transition-all duration-500 hover:shadow-[0_32px_68px_-20px_rgba(0,0,0,0.65)] hover:ring-[#C9A46C]/65 sm:mt-8 lg:mt-10"
           >
             <img
-              src="/images/col-dining-chair.jpg"
+              src="/images/col-dining-chair.webp"
               alt="Finished sculpted walnut dining chairs"
               loading="lazy"
               className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
@@ -537,9 +549,9 @@ function CraftsmanshipSection() {
 /* 5. INTERIOR GALLERY */
 const galleryShowcase = [
   { img: "/images/tour-living.webp", title: "Home Hall & Designer Chairs", cat: "chairs" },
-  { img: "/images/col-kitchen.jpg", title: "Modular Walnut Kitchen", cat: "kitchen-furniture" },
+  { img: "/images/col-kitchen.webp", title: "Modular Walnut Kitchen", cat: "kitchen-furniture" },
   {
-    img: "/images/col-interior-foyer.jpg",
+    img: "/images/col-interior-foyer.webp",
     title: "Fluted Wall Panels & Custom Interiors",
     cat: "home-interiors",
   },

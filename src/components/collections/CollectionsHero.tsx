@@ -100,8 +100,11 @@ export function CollectionsHero() {
               <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE2D6]">
                 <img
                   data-col-hero-img
-                  src="/images/col-kitchen.jpg"
+                  src="/images/col-kitchen.webp"
                   alt="MAHADEV P.V.C. FURNITURE modular walnut kitchen island and interior joinery"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
                   className="h-full w-full object-cover"
                 />
               </div>

@@ -102,16 +102,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       {
-        rel: "preload",
-        as: "image",
-        type: "image/webp",
-        href: "/images/mahadev_pvc_furniture_logo_splash.webp",
-        imageSrcSet:
-          "/images/mahadev_pvc_furniture_logo_splash-sm.webp 420w, /images/mahadev_pvc_furniture_logo_splash.webp 640w",
-        imageSizes: "(max-width: 639px) 200px, (max-width: 1023px) 300px, 325px",
-        fetchPriority: "high",
-      },
-      {
         rel: "stylesheet",
         href: appCss,
       },

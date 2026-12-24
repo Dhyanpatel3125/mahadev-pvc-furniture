@@ -889,13 +889,13 @@ function ShowroomWorld({
 
   // Progressive architectural backdrop textures
   const kitchenWallMat = useLoadedTexture(
-    "/images/col-kitchen.jpg",
+    "/images/col-kitchen.webp",
     kitchenLoaded,
     preset.anisotropy,
   );
   const diningWallMat = useLoadedTexture("/images/dining.webp", kitchenLoaded, preset.anisotropy);
   const suiteArtMat = useLoadedTexture(
-    "/images/col-interior-foyer.jpg",
+    "/images/col-interior-foyer.webp",
     upperSuiteLoaded,
     preset.anisotropy,
   );

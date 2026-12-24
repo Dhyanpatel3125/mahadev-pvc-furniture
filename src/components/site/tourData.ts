@@ -44,7 +44,7 @@ export const HERO_HOTSPOTS: Record<string, HotspotData> = {
     categorySlug: "home-interiors",
     material: "Warm cream woven upholstery & solid walnut plinth",
     productSlug: "fluted-walnut-tv-unit",
-    img: "/images/col-sofa-minimalist.jpg",
+    img: "/images/col-sofa-minimalist.webp",
   },
   "designer-chair": {
     id: "designer-chair",
@@ -66,7 +66,7 @@ export const HERO_HOTSPOTS: Record<string, HotspotData> = {
     categorySlug: "tables",
     material: "Honed Carrara marble & warm brushed bronze",
     productSlug: "turned-walnut-side-table",
-    img: "/images/col-travertine-table.jpg",
+    img: "/images/col-travertine-table.webp",
   },
   "tv-unit": {
     id: "tv-unit",
@@ -77,7 +77,7 @@ export const HERO_HOTSPOTS: Record<string, HotspotData> = {
     categorySlug: "home-interiors",
     material: "Seasoned walnut veneer & brushed champagne accents",
     productSlug: "fluted-walnut-tv-unit",
-    img: "/images/col-decor-accent.jpg",
+    img: "/images/col-decor-accent.webp",
   },
   "kitchen-island": {
     id: "kitchen-island",
@@ -88,7 +88,7 @@ export const HERO_HOTSPOTS: Record<string, HotspotData> = {
     categorySlug: "kitchen-furniture",
     material: "Fluted walnut cabinetry, beige lacquer & marble",
     productSlug: "modular-fluted-kitchen-units",
-    img: "/images/col-kitchen.jpg",
+    img: "/images/col-kitchen.webp",
   },
   "fluted-interiors": {
     id: "fluted-interiors",
@@ -99,7 +99,7 @@ export const HERO_HOTSPOTS: Record<string, HotspotData> = {
     categorySlug: "home-interiors",
     material: "Fluted walnut wall paneling, marble & carved hardwood",
     productSlug: "fluted-wall-panels-and-custom-interiors",
-    img: "/images/col-interior-foyer.jpg",
+    img: "/images/col-interior-foyer.webp",
   },
   "wardrobe-vanity": {
     id: "wardrobe-vanity",
@@ -110,6 +110,6 @@ export const HERO_HOTSPOTS: Record<string, HotspotData> = {
     categorySlug: "home-interiors",
     material: "Solid walnut, champagne gold frame & PVC/timber joinery",
     productSlug: "fluted-walnut-wardrobes-and-vanity",
-    img: "/images/col-wardrobe-dressing.jpg",
+    img: "/images/col-wardrobe-dressing.webp",
   },
 };

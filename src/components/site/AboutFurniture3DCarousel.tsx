@@ -1300,7 +1300,7 @@ export default function AboutFurniture3DCarousel() {
       className="relative aspect-[4/5] w-full cursor-grab overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_80%_75%_at_50%_40%,#FAF6F0_0%,#EDE4DB_68%,#DFD2C0_100%)] select-none active:cursor-grabbing"
     >
       <img
-        src="/images/about-showroom-luxury.jpg"
+        src="/images/about-showroom-luxury.webp"
         alt="MAHADEV P.V.C. FURNITURE luxury modular kitchen, aluminium partition, and CNC jali showroom"
         loading="lazy"
         className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${

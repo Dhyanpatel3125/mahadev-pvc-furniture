@@ -26,6 +26,10 @@ export function Footer() {
             <img
               src={BRAND_LOGO}
               alt={BRAND_NAME}
+              width={48}
+              height={48}
+              loading="lazy"
+              decoding="async"
               className="h-12 w-12 shrink-0 rounded-lg bg-[#F7EFE7] object-contain shadow-xs ring-1 ring-[#D99A28]/70"
             />
             <div>

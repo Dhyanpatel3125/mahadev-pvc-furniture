@@ -71,10 +71,10 @@ export const CATEGORIES: CategoryCollection[] = [
         tagline: "Dining Chairs",
         description:
           "Ergonomically curved solid wood backrests paired with tailored seat pads built for unhurried family meals.",
-        img: "/images/col-dining-chair.jpg",
+        img: "/images/col-dining-chair.webp",
         alt: "Two sculpted walnut dining chairs with oatmeal seats beside a wooden dining table",
         gallery: [
-          { src: "/images/col-dining-chair.jpg", alt: "Sculpted Dining Chairs" },
+          { src: "/images/col-dining-chair.webp", alt: "Sculpted Dining Chairs" },
           { src: "/images/craft.webp", alt: "Curved solid timber craftsmanship" },
         ],
         materials: ["Walnut wood frame", "Textured upholstered seat"],
@@ -125,10 +125,10 @@ export const CATEGORIES: CategoryCollection[] = [
         tagline: "Office Chairs",
         description:
           "Supportive high-back office seating combining cognac upholstery, a curved timber shell, and a balanced swivel base.",
-        img: "/images/col-office-chair.jpg",
+        img: "/images/col-office-chair.webp",
         alt: "Cognac leather and curved walnut office chair beside a wooden study desk",
         gallery: [
-          { src: "/images/col-office-chair.jpg", alt: "Executive Leather Office Chair" },
+          { src: "/images/col-office-chair.webp", alt: "Executive Leather Office Chair" },
           { src: "/images/craft.webp", alt: "Timber frame detailing" },
         ],
         materials: ["Curved timber shell", "Cognac upholstery", "Brushed metal swivel base"],
@@ -233,7 +233,7 @@ export const CATEGORIES: CategoryCollection[] = [
     subtitle: "Modular Units, Cabinets, Storage & Accessories",
     description:
       "Architectural modular kitchen cabinetry, honed stone islands, smart storage units, and solid wood counter seating crafted for daily flow.",
-    bannerImg: "/images/col-kitchen.jpg",
+    bannerImg: "/images/col-kitchen.webp",
     bannerAlt:
       "Modern luxury modular kitchen with fluted walnut cabinets, stone island, and wooden stools",
     theme: "walnut",
@@ -247,10 +247,10 @@ export const CATEGORIES: CategoryCollection[] = [
         tagline: "Modular Kitchen Units",
         description:
           "Architectural vertical-fluted timber cabinetry paired with a monolithic stone waterfall island for effortless cooking and entertaining.",
-        img: "/images/col-kitchen.jpg",
+        img: "/images/col-kitchen.webp",
         alt: "Fluted walnut modular kitchen units and monolithic travertine kitchen island",
         gallery: [
-          { src: "/images/col-kitchen.jpg", alt: "Modular Fluted Kitchen Units" },
+          { src: "/images/col-kitchen.webp", alt: "Modular Fluted Kitchen Units" },
           { src: "/images/dining.webp", alt: "Adjacent kitchen dining furniture" },
         ],
         materials: ["Fluted walnut cabinetry", "Stone counter island", "Solid wood counter stools"],
@@ -265,11 +265,11 @@ export const CATEGORIES: CategoryCollection[] = [
         tagline: "Kitchen Cabinets & Storage",
         description:
           "Full-height pantry cabinets, under-counter organizers, and warm timber sideboards designed to keep culinary spaces clutter-free.",
-        img: "/images/col-wardrobe-sliding.jpg",
+        img: "/images/col-wardrobe-sliding.webp",
         alt: "Flush wooden tall storage cabinetry with warm integrated perimeter lighting",
         gallery: [
-          { src: "/images/col-wardrobe-sliding.jpg", alt: "Tall wooden storage cabinetry" },
-          { src: "/images/col-kitchen.jpg", alt: "Complete modular kitchen setting" },
+          { src: "/images/col-wardrobe-sliding.webp", alt: "Tall wooden storage cabinetry" },
+          { src: "/images/col-kitchen.webp", alt: "Complete modular kitchen setting" },
         ],
         materials: ["Warm walnut cabinetry", "Recessed hardware & soft-close tracks"],
         customizationNote:
@@ -283,11 +283,11 @@ export const CATEGORIES: CategoryCollection[] = [
         tagline: "Kitchen Accessories & Seating",
         description:
           "Sculpted counter stools, breakfast tables, and warm timber serving accessories harmonizing kitchen islands with dining zones.",
-        img: "/images/col-dining-chair.jpg",
+        img: "/images/col-dining-chair.webp",
         alt: "Solid walnut and upholstered kitchen dining seating",
         gallery: [
-          { src: "/images/col-dining-chair.jpg", alt: "Walnut kitchen & dining seating" },
-          { src: "/images/col-kitchen.jpg", alt: "Island counter stools in modern kitchen" },
+          { src: "/images/col-dining-chair.webp", alt: "Walnut kitchen & dining seating" },
+          { src: "/images/col-kitchen.webp", alt: "Island counter stools in modern kitchen" },
         ],
         materials: ["Solid walnut frames", "Easy-care woven upholstery"],
         customizationNote:
@@ -322,7 +322,7 @@ export const CATEGORIES: CategoryCollection[] = [
         alt: "Modern executive office with solid walnut desk and wall-to-wall bookshelves",
         gallery: [
           { src: "/images/office.webp", alt: "Executive Desk & Storage Wall" },
-          { src: "/images/col-conference.jpg", alt: "Adjoining conference and workstation space" },
+          { src: "/images/col-conference.webp", alt: "Adjoining conference and workstation space" },
         ],
         materials: ["Walnut veneer & solid wood", "Integrated shelving cabinetry"],
         customizationNote:
@@ -336,10 +336,10 @@ export const CATEGORIES: CategoryCollection[] = [
         tagline: "Conference Tables & Workstations",
         description:
           "Long-span boardroom tables and studio workstations surrounded by tailored armchairs and flush architectural credenzas.",
-        img: "/images/col-conference.jpg",
+        img: "/images/col-conference.webp",
         alt: "Architectural boardroom with solid walnut conference table, armchairs, and workstations",
         gallery: [
-          { src: "/images/col-conference.jpg", alt: "Conference Table & Workstations" },
+          { src: "/images/col-conference.webp", alt: "Conference Table & Workstations" },
           { src: "/images/office.webp", alt: "Private executive study" },
         ],
         materials: ["Solid walnut table top", "Flush credenza & open shelving"],
@@ -354,10 +354,10 @@ export const CATEGORIES: CategoryCollection[] = [
         tagline: "Office Chairs",
         description:
           "Tailored ergonomic posture support wrapped in warm cognac upholstery and curved walnut backs for long hours of focused work.",
-        img: "/images/col-office-chair.jpg",
+        img: "/images/col-office-chair.webp",
         alt: "Cognac leather and walnut ergonomic office chair in a sunlit workspace",
         gallery: [
-          { src: "/images/col-office-chair.jpg", alt: "Ergonomic Office Chair" },
+          { src: "/images/col-office-chair.webp", alt: "Ergonomic Office Chair" },
           { src: "/images/office.webp", alt: "Executive chair at walnut desk" },
         ],
         materials: ["Curved timber shell", "Full-grain style upholstery", "Swivel base"],
@@ -375,7 +375,7 @@ export const CATEGORIES: CategoryCollection[] = [
     subtitle: "Wardrobes, TV Units, Wall Panels, Storage & Custom Interiors",
     description:
       "Bespoke architectural interiors uniting floor-to-ceiling wardrobes, TV console walls, fluted wall panels, storage cabinets, and custom furniture.",
-    bannerImg: "/images/col-interior-foyer.jpg",
+    bannerImg: "/images/col-interior-foyer.webp",
     bannerAlt:
       "Sunlit double-height residence featuring fluted walnut wall panels and custom seating",
     theme: "walnut",
@@ -389,11 +389,11 @@ export const CATEGORIES: CategoryCollection[] = [
         tagline: "Wardrobes & Storage Cabinets",
         description:
           "Floor-to-ceiling vertical fluted timber wardrobes with brushed-brass handles paired with integrated dressing consoles.",
-        img: "/images/col-wardrobe-dressing.jpg",
+        img: "/images/col-wardrobe-dressing.webp",
         alt: "Fluted walnut wardrobe with brass pulls beside an arched mirror dressing table",
         gallery: [
-          { src: "/images/col-wardrobe-dressing.jpg", alt: "Fluted Walnut Wardrobe & Vanity" },
-          { src: "/images/col-wardrobe-sliding.jpg", alt: "Sliding alcove wardrobe" },
+          { src: "/images/col-wardrobe-dressing.webp", alt: "Fluted Walnut Wardrobe & Vanity" },
+          { src: "/images/col-wardrobe-sliding.webp", alt: "Sliding alcove wardrobe" },
         ],
         materials: ["Fluted walnut cabinetry", "Brushed brass pulls"],
         customizationNote:
@@ -407,10 +407,10 @@ export const CATEGORIES: CategoryCollection[] = [
         tagline: "Wall Panels & Custom Interior Furniture",
         description:
           "Architectural fluted walnut wall paneling, CNC partitions, and cohesive room joinery tailored to contemporary homes.",
-        img: "/images/col-interior-foyer.jpg",
+        img: "/images/col-interior-foyer.webp",
         alt: "Double-height luxury home interior with tall fluted walnut wall paneling",
         gallery: [
-          { src: "/images/col-interior-foyer.jpg", alt: "Fluted Wall Panels & Custom Interiors" },
+          { src: "/images/col-interior-foyer.webp", alt: "Fluted Wall Panels & Custom Interiors" },
           { src: "/images/hero-bg.webp", alt: "Sunlit plaster hall and oak flooring" },
         ],
         materials: ["Fluted walnut wall paneling", "Oak & stone architectural finishes"],
@@ -425,10 +425,10 @@ export const CATEGORIES: CategoryCollection[] = [
         tagline: "TV Units & Storage Cabinets",
         description:
           "Streamlined timber media consoles, entryway benches, and turned accent stools that bring character to every wall.",
-        img: "/images/col-decor-accent.jpg",
+        img: "/images/col-decor-accent.webp",
         alt: "Upholstered bench, turned walnut stools, and brass lamp in an ivory plaster arch",
         gallery: [
-          { src: "/images/col-decor-accent.jpg", alt: "Custom entryway bench and accent stools" },
+          { src: "/images/col-decor-accent.webp", alt: "Custom entryway bench and accent stools" },
           { src: "/images/decor.webp", alt: "Walnut media and entryway console" },
         ],
         materials: ["Solid walnut joinery", "Ivory bouclé upholstery", "Brushed brass accents"],

@@ -25,6 +25,19 @@ export const Route = createFileRoute("/products/$slug")({
             "Explore handcrafted furniture pieces at MAHADEV P.V.C. FURNITURE in Manjalpur, Vadodara.",
         },
       ],
+      ...(product
+        ? {
+            links: [
+              {
+                rel: "preload",
+                as: "image",
+                type: "image/webp",
+                href: product.gallery[0]?.src ?? product.img,
+                fetchPriority: "high" as const,
+              },
+            ],
+          }
+        : {}),
     };
   },
   component: ProductDetailsPage,
@@ -76,7 +89,7 @@ function ProductDetailsPage() {
     <div className="min-h-screen overflow-x-clip bg-[#F6F3ED] text-[#25221E]">
       <Navbar />
       <motion.main
-        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
         className="mx-auto max-w-7xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-28"
@@ -111,11 +124,14 @@ function ProductDetailsPage() {
           <div className="lg:col-span-7">
             <div className="overflow-hidden rounded-3xl border border-[#E0D7C8] bg-[#EAE4DA] p-3 shadow-[0_24px_56px_-28px_rgba(37,34,30,0.2)] sm:p-4">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#DDD5C7] sm:aspect-[5/4]">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.img
                     key={activeImage.src}
                     src={activeImage.src}
                     alt={activeImage.alt}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="sync"
                     initial={reduceMotion ? false : { opacity: 0.4, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
                     {...(!reduceMotion ? { exit: { opacity: 0.4 } } : {})}

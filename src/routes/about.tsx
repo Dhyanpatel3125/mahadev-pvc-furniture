@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Gem, Hammer, HeartHandshake, Ruler } from "lucide-react";
 import { lazy, Suspense, useRef } from "react";
 import { useCollectionsMotion } from "@/components/collections/useCollectionsMotion";
@@ -25,6 +25,15 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content: `${BRAND_NAME} owned by ${OWNER_NAME} in Manjalpur, Vadodara — ${TAGLINE_PRIMARY}. ${TAGLINE_SECONDARY}.`,
+      },
+    ],
+    links: [
+      {
+        rel: "preload",
+        as: "image",
+        type: "image/webp",
+        href: "/images/craft.webp",
+        fetchPriority: "high",
       },
     ],
   }),
@@ -56,14 +65,13 @@ const pillars = [
 
 function AboutPage() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
   useCollectionsMotion(rootRef);
 
   return (
     <div ref={rootRef} className="min-h-screen overflow-x-clip bg-[#F6F3ED] text-[#25221E]">
       <Navbar overHero />
       <motion.main
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.2, 0.7, 0.2, 1] }}
       >
@@ -77,6 +85,9 @@ function AboutPage() {
               data-col-hero-img
               src="/images/craft.webp"
               alt={`Artisan hand-finishing a curved solid wooden chair frame at ${BRAND_NAME}`}
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
               className="h-full w-full object-cover"
             />
           </div>
@@ -117,7 +128,7 @@ function AboutPage() {
                 fallback={
                   <div className="aspect-[4/5] overflow-hidden bg-[#EAE4DA]">
                     <img
-                      src="/images/about-showroom-luxury.jpg"
+                      src="/images/about-showroom-luxury.webp"
                       alt={`${BRAND_NAME} modular kitchen, aluminium door, and custom furniture showroom`}
                       loading="lazy"
                       className="h-full w-full object-cover"
@@ -241,7 +252,7 @@ function AboutPage() {
               <div className="aspect-[16/10] overflow-hidden bg-[#322B24]">
                 <img
                   data-col-parallax
-                  src="/images/col-interior-foyer.jpg"
+                  src="/images/col-interior-foyer.webp"
                   alt="Custom residential interior with fluted walnut paneling and bespoke seating"
                   loading="lazy"
                   className="h-[115%] w-full object-cover"

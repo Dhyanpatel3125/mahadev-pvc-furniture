@@ -129,6 +129,9 @@ export function Navbar({ overHero = false }: { overHero?: boolean }) {
             <img
               src={BRAND_LOGO}
               alt={BRAND_NAME}
+              width={44}
+              height={44}
+              decoding="async"
               className="h-9 w-9 object-contain sm:h-11 sm:w-11"
             />
           </div>
