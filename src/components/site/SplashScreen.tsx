@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { BRAND_NAME } from "@/lib/site";
 
 export const SPLASH_SEEN_KEY = "mahadev_pvc_splash_v2";
-export const SPLASH_LOGO = "/images/mahadev_pvc_furniture_logo_splash.png";
+export const SPLASH_LOGO = "/images/mahadev_pvc_furniture_logo_splash.webp";
+export const SPLASH_LOGO_SM = "/images/mahadev_pvc_furniture_logo_splash-sm.webp";
 
 export const SPLASH_CATEGORIES = [
   "MODULAR KITCHENS",
@@ -46,6 +47,7 @@ export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProp
   const bgParallaxRef = useRef<HTMLDivElement>(null);
   const ambientLightRef = useRef<HTMLDivElement>(null);
   const logoWrapRef = useRef<HTMLDivElement>(null);
+  const logoImgRef = useRef<HTMLImageElement>(null);
   const sheenRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
@@ -110,13 +112,12 @@ export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProp
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, [forceShow]);
 
-  // Preload splash transparent emblem & reflect real readiness
+  // Reflect real readiness from the primary splash emblem without issuing a duplicate fetch
   useEffect(() => {
     if (dismissed || typeof window === "undefined") return;
-    const img = new Image();
-    img.onload = () => setLogoLoaded(true);
-    img.onerror = () => setLogoLoaded(true);
-    img.src = SPLASH_LOGO;
+    if (logoImgRef.current?.complete) {
+      setLogoLoaded(true);
+    }
   }, [dismissed]);
 
   // Lock page scrolling while splash screen is displayed
@@ -244,25 +245,22 @@ export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProp
         );
       }
 
-      // Phase 2 — Divine reveal (0.4 – 1.2s): subtle upward motion, scale 0.96 -> 1.0 & soft mask reveal
+      // Phase 2 — Divine reveal: keep emblem immediately paintable for instant LCP while
+      // performing a refined upward settle & subtle scale 0.96 -> 1.0 entrance
       if (logoWrapRef.current) {
         master.fromTo(
           logoWrapRef.current,
           {
-            opacity: 0,
             scale: 0.96,
-            y: 16,
-            clipPath: "inset(14% 0% 0% 0%)",
+            y: 12,
           },
           {
-            opacity: 1,
             scale: 1,
             y: 0,
-            clipPath: "inset(0% 0% 0% 0%)",
             duration: 0.85,
             ease: "power3.out",
           },
-          0.4,
+          0,
         );
       }
 
@@ -408,18 +406,23 @@ export function SplashScreen({ forceShow = false, onFinished }: SplashScreenProp
 
       {/* Center Stage: Seamless Masked Logo Emblem + Refined Luxury Typography */}
       <main className="relative z-20 flex flex-1 flex-col items-center justify-center px-6 text-center">
-        {/* Emblem Container (stationary for calm, monumental authority) */}
+        {/* Emblem Container (immediately paintable for fast LCP; subtle settle animation) */}
         <div
           ref={logoWrapRef}
           className="relative flex w-[200px] items-center justify-center sm:w-[260px] md:w-[300px] lg:w-[325px]"
-          style={{
-            opacity: reducedMotion ? 1 : 0,
-          }}
         >
           <img
+            ref={logoImgRef}
             src={SPLASH_LOGO}
+            srcSet={`${SPLASH_LOGO_SM} 420w, ${SPLASH_LOGO} 640w`}
+            sizes="(max-width: 639px) 200px, (max-width: 1023px) 300px, 325px"
+            width={325}
+            height={325}
             alt={BRAND_NAME}
+            fetchPriority="high"
+            decoding="sync"
             onLoad={() => setLogoLoaded(true)}
+            onError={() => setLogoLoaded(true)}
             draggable={false}
             className="h-auto w-full select-none object-contain drop-shadow-[0_14px_24px_rgba(43,28,20,0.08)]"
           />

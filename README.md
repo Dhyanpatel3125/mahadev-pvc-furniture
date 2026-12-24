@@ -1,20 +1,10 @@
-# Website Creator
+# MAHADEV P.V.C. FURNITURE
 
-create the website
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/bdcbc23d-7f0d-4f71-8264-c4fa1a2fa715).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Official website for **MAHADEV P.V.C. FURNITURE** — Kitchen Point & Aluminium Furniture, Wooden Furniture & All Fabrication Works in Manjalpur, Vadodara, Gujarat.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm installed locally.
 
 ```sh
 git clone <this-repository-url>
@@ -22,3 +12,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Scripts
+
+- `npm run dev` — start the development server
+- `npm run build` — create the production build
+- `npm run preview` — preview the production build locally
+- `npm test` — run tests with Vitest
+- `npm run lint` — run ESLint

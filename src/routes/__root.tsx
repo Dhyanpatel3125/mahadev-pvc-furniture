@@ -15,7 +15,6 @@ import { PageFlowWrapper, RouteEffects } from "@/components/site/RouteEffects";
 import { SPLASH_SEEN_KEY, SplashScreen } from "@/components/site/SplashScreen";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -42,9 +41,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -108,7 +104,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "preload",
         as: "image",
-        href: "/images/mahadev_pvc_furniture_logo_splash.png",
+        type: "image/webp",
+        href: "/images/mahadev_pvc_furniture_logo_splash.webp",
+        imageSrcSet:
+          "/images/mahadev_pvc_furniture_logo_splash-sm.webp 420w, /images/mahadev_pvc_furniture_logo_splash.webp 640w",
+        imageSizes: "(max-width: 639px) 200px, (max-width: 1023px) 300px, 325px",
         fetchPriority: "high",
       },
       {
@@ -163,14 +163,20 @@ function RootComponent() {
       setIntroComplete(true);
       return;
     }
-    void import("@/components/site/Showroom3DScene");
     try {
       if (window.sessionStorage.getItem(SPLASH_SEEN_KEY) === "1") {
         setIntroComplete(true);
+        void import("@/components/site/Showroom3DScene");
+        return;
       }
     } catch {
       // Allow splash screen to run cleanly if sessionStorage is unavailable
     }
+    // Defer 3D showroom preload briefly so it never competes with the splash LCP image on slow networks
+    const preloadTimer = window.setTimeout(() => {
+      void import("@/components/site/Showroom3DScene");
+    }, 1200);
+    return () => window.clearTimeout(preloadTimer);
   }, [isHome]);
 
   const handleSplashFinished = useCallback(() => {

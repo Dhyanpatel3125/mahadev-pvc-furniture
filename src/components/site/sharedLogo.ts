@@ -15,7 +15,7 @@ export function loadSharedMahadevLogo(): Promise<HTMLImageElement | null> {
         resolve(img);
       };
       img.onerror = () => resolve(null);
-      img.src = "/images/mahadev_pvc_furniture_logo_splash.png";
+      img.src = "/images/mahadev_pvc_furniture_logo_splash.webp";
     });
   }
   return sharedLogoPromise;
